@@ -1,2189 +1,332 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <meta name="description"
-          content="HAICO Poetry Admin Dashboard">
-
-    <meta name="theme-color"
-          content="#111827">
-
-    <title>Dashboard | HAICO Poetry Admin</title>
-
-    <!-- Google Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-
-    <link rel="preconnect"
-          href="https://fonts.googleapis.com"
-          crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet">
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-
-    <style>
-
-        /* =========================================
-           GLOBAL
-        ========================================== */
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary: #7c3aed;
-            --primary-dark: #5b21b6;
-            --primary-light: #f3e8ff;
-
-            --dark: #111827;
-            --dark-2: #1f2937;
-
-            --text: #111827;
-            --muted: #6b7280;
-
-            --bg: #f6f7fb;
-            --white: #ffffff;
-
-            --border: #e5e7eb;
-
-            --success: #16a34a;
-            --warning: #d97706;
-            --danger: #dc2626;
-            --info: #2563eb;
-
-            --sidebar-width: 260px;
-
-            --shadow:
-                0 8px 30px rgba(15, 23, 42, 0.06);
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            min-height: 100vh;
-            font-family: "Inter", sans-serif;
-            background: var(--bg);
-            color: var(--text);
-        }
-
-        button,
-        input {
-            font-family: inherit;
-        }
-
-        button {
-            cursor: pointer;
-        }
-
-        a {
-            text-decoration: none;
-        }
-
-
-        /* =========================================
-           APP
-        ========================================== */
-
-        .app {
-            min-height: 100vh;
-        }
-
-
-        /* =========================================
-           SIDEBAR
-        ========================================== */
-
-        .sidebar {
-            position: fixed;
-
-            left: 0;
-            top: 0;
-            bottom: 0;
-
-            width: var(--sidebar-width);
-
-            background:
-                linear-gradient(
-                    180deg,
-                    #111827 0%,
-                    #171329 100%
-                );
-
-            color: white;
-
-            z-index: 1000;
-
-            display: flex;
-            flex-direction: column;
-
-            transition: 0.3s ease;
-
-            overflow-y: auto;
-        }
-
-
-        /* BRAND */
-
-        .sidebar-brand {
-            height: 76px;
-
-            padding: 0 20px;
-
-            display: flex;
-            align-items: center;
-
-            gap: 12px;
-
-            border-bottom:
-                1px solid
-                rgba(255,255,255,0.08);
-        }
-
-        .brand-icon {
-            width: 40px;
-            height: 40px;
-
-            border-radius: 12px;
-
-            background:
-                rgba(255,255,255,0.1);
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            color: #c4b5fd;
-
-            font-size: 17px;
-        }
-
-        .brand-name strong {
-            display: block;
-
-            font-size: 15px;
-
-            font-weight: 800;
-        }
-
-        .brand-name span {
-            display: block;
-
-            margin-top: 2px;
-
-            font-size: 9px;
-
-            color:
-                rgba(255,255,255,0.5);
-
-            text-transform: uppercase;
-
-            letter-spacing: 0.7px;
-        }
-
-
-        /* NAVIGATION */
-
-        .sidebar-nav {
-            padding: 18px 12px;
-
-            flex: 1;
-        }
-
-        .nav-label {
-            padding: 10px 12px 8px;
-
-            font-size: 9px;
-
-            font-weight: 700;
-
-            color:
-                rgba(255,255,255,0.35);
-
-            text-transform: uppercase;
-
-            letter-spacing: 1px;
-        }
-
-        .nav-link {
-            display: flex;
-            align-items: center;
-
-            gap: 12px;
-
-            width: 100%;
-
-            padding: 11px 12px;
-
-            margin-bottom: 3px;
-
-            color:
-                rgba(255,255,255,0.65);
-
-            border-radius: 10px;
-
-            font-size: 12px;
-
-            font-weight: 500;
-
-            transition: 0.2s ease;
-        }
-
-        .nav-link i {
-            width: 18px;
-
-            text-align: center;
-
-            font-size: 13px;
-        }
-
-        .nav-link:hover {
-            background:
-                rgba(255,255,255,0.07);
-
-            color: white;
-        }
-
-        .nav-link.active {
-            background:
-                linear-gradient(
-                    135deg,
-                    rgba(124,58,237,0.95),
-                    rgba(91,33,182,0.95)
-                );
-
-            color: white;
-
-            box-shadow:
-                0 6px 16px
-                rgba(124,58,237,0.22);
-        }
-
-
-        /* SIDEBAR FOOTER */
-
-        .sidebar-footer {
-            padding: 15px 12px;
-
-            border-top:
-                1px solid
-                rgba(255,255,255,0.08);
-        }
-
-        .admin-mini {
-            display: flex;
-            align-items: center;
-
-            gap: 10px;
-
-            padding: 9px;
-
-            border-radius: 10px;
-
-            background:
-                rgba(255,255,255,0.05);
-        }
-
-        .admin-mini img {
-            width: 34px;
-            height: 34px;
-
-            border-radius: 50%;
-
-            object-fit: cover;
-
-            border:
-                2px solid
-                rgba(255,255,255,0.15);
-        }
-
-        .admin-mini-info {
-            min-width: 0;
-        }
-
-        .admin-mini-info strong {
-            display: block;
-
-            color: white;
-
-            font-size: 11px;
-
-            white-space: nowrap;
-
-            overflow: hidden;
-
-            text-overflow: ellipsis;
-        }
-
-        .admin-mini-info span {
-            color:
-                rgba(255,255,255,0.45);
-
-            font-size: 9px;
-        }
-
-
-        /* =========================================
-           MAIN
-        ========================================== */
-
-        .main {
-            margin-left:
-                var(--sidebar-width);
-
-            min-height: 100vh;
-        }
-
-
-        /* =========================================
-           TOPBAR
-        ========================================== */
-
-        .topbar {
-            height: 76px;
-
-            background: white;
-
-            border-bottom:
-                1px solid var(--border);
-
-            display: flex;
-            align-items: center;
-
-            justify-content: space-between;
-
-            padding: 0 30px;
-
-            position: sticky;
-
-            top: 0;
-
-            z-index: 100;
-        }
-
-        .topbar-left {
-            display: flex;
-            align-items: center;
-
-            gap: 15px;
-        }
-
-        .menu-button {
-            display: none;
-
-            width: 38px;
-            height: 38px;
-
-            border: 1px solid var(--border);
-
-            border-radius: 10px;
-
-            background: white;
-
-            color: var(--text);
-
-            transition:
-                0.2s ease;
-        }
-
-        .menu-button:hover {
-            color: var(--primary);
-
-            border-color:
-                #ddd6fe;
-
-            background:
-                #faf5ff;
-        }
-
-        .menu-button i {
-            font-size: 16px;
-
-            transition:
-                transform 0.2s ease;
-        }
-
-        .page-title h1 {
-            font-size: 20px;
-
-            letter-spacing: -0.5px;
-        }
-
-        .page-title p {
-            font-size: 11px;
-
-            color: var(--muted);
-
-            margin-top: 3px;
-        }
-
-
-        .topbar-right {
-            display: flex;
-            align-items: center;
-
-            gap: 12px;
-        }
-
-
-        .icon-button {
-            width: 38px;
-            height: 38px;
-
-            border: 1px solid var(--border);
-
-            border-radius: 10px;
-
-            background: white;
-
-            color: var(--muted);
-
-            position: relative;
-
-            transition: 0.2s;
-        }
-
-        .icon-button:hover {
-            color: var(--primary);
-
-            border-color:
-                #ddd6fe;
-        }
-
-        .notification-dot {
-            position: absolute;
-
-            top: 8px;
-            right: 8px;
-
-            width: 6px;
-            height: 6px;
-
-            border-radius: 50%;
-
-            background: var(--danger);
-
-            border: 1px solid white;
-        }
-
-
-        .view-site {
-            height: 38px;
-
-            padding: 0 13px;
-
-            border: 1px solid #ddd6fe;
-
-            background: var(--primary-light);
-
-            color: var(--primary);
-
-            border-radius: 10px;
-
-            font-size: 11px;
-
-            font-weight: 600;
-        }
-
-
-        /* =========================================
-           CONTENT
-        ========================================== */
-
-        .content {
-            padding: 30px;
-        }
-
-
-        /* =========================================
-           WELCOME
-        ========================================== */
-
-        .welcome {
-            background:
-                linear-gradient(
-                    135deg,
-                    #ffffff,
-                    #faf5ff
-                );
-
-            border:
-                1px solid #ede9fe;
-
-            border-radius: 18px;
-
-            padding: 24px;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
-
-            gap: 20px;
-
-            margin-bottom: 25px;
-
-            box-shadow: var(--shadow);
-        }
-
-        .welcome-text h2 {
-            font-size: 21px;
-
-            letter-spacing: -0.6px;
-
-            margin-bottom: 7px;
-        }
-
-        .welcome-text h2 span {
-            color: var(--primary);
-        }
-
-        .welcome-text p {
-            color: var(--muted);
-
-            font-size: 12px;
-
-            line-height: 1.6;
-        }
-
-
-        .welcome-profile {
-            display: flex;
-            align-items: center;
-
-            gap: 13px;
-
-            min-width: 230px;
-        }
-
-        .welcome-profile img {
-            width: 58px;
-            height: 58px;
-
-            border-radius: 50%;
-
-            object-fit: cover;
-
-            border:
-                3px solid white;
-
-            box-shadow:
-                0 5px 15px
-                rgba(0,0,0,0.08);
-        }
-
-        .profile-details strong {
-            display: block;
-
-            font-size: 13px;
-
-            margin-bottom: 3px;
-        }
-
-        .profile-details span {
-            display: block;
-
-            font-size: 10px;
-
-            color: var(--muted);
-
-            line-height: 1.5;
-        }
-
-        .edit-profile {
-            display: inline-flex;
-
-            align-items: center;
-
-            gap: 5px;
-
-            margin-top: 7px;
-
-            color: var(--primary);
-
-            font-size: 10px;
-
-            font-weight: 600;
-        }
-
-
-        /* =========================================
-           STAT CARDS
-        ========================================== */
-
-        .stats-grid {
-            display: grid;
-
-            grid-template-columns:
-                repeat(3, 1fr);
-
-            gap: 17px;
-
-            margin-bottom: 25px;
-        }
-
-        .stat-card {
-            background: white;
-
-            border:
-                1px solid var(--border);
-
-            border-radius: 15px;
-
-            padding: 18px;
-
-            box-shadow: var(--shadow);
-
-            transition: 0.2s ease;
-        }
-
-        .stat-card:hover {
-            transform:
-                translateY(-2px);
-
-            box-shadow:
-                0 12px 35px
-                rgba(15,23,42,0.08);
-        }
-
-        .stat-top {
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
-
-            margin-bottom: 16px;
-        }
-
-        .stat-icon {
-            width: 40px;
-            height: 40px;
-
-            border-radius: 11px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            font-size: 14px;
-        }
-
-        .icon-purple {
-            background: #f3e8ff;
-            color: var(--primary);
-        }
-
-        .icon-blue {
-            background: #eff6ff;
-            color: var(--info);
-        }
-
-        .icon-green {
-            background: #f0fdf4;
-            color: var(--success);
-        }
-
-        .stat-change {
-            font-size: 9px;
-
-            font-weight: 600;
-
-            padding: 5px 7px;
-
-            border-radius: 20px;
-
-            background: #f0fdf4;
-
-            color: var(--success);
-        }
-
-        .stat-card h3 {
-            font-size: 25px;
-
-            letter-spacing: -1px;
-
-            margin-bottom: 4px;
-        }
-
-        .stat-card p {
-            color: var(--muted);
-
-            font-size: 10px;
-        }
-
-
-        /* =========================================
-           MAIN GRID
-        ========================================== */
-
-        .dashboard-grid {
-            display: grid;
-
-            grid-template-columns:
-                1.5fr 1fr;
-
-            gap: 20px;
-
-            margin-bottom: 25px;
-        }
-
-
-        .card {
-            background: white;
-
-            border:
-                1px solid var(--border);
-
-            border-radius: 15px;
-
-            box-shadow: var(--shadow);
-
-            overflow: hidden;
-        }
-
-        .card-header {
-            padding: 18px 20px;
-
-            border-bottom:
-                1px solid var(--border);
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
-
-            gap: 15px;
-        }
-
-        .card-header h3 {
-            font-size: 13px;
-        }
-
-        .card-header span {
-            font-size: 10px;
-
-            color: var(--muted);
-        }
-
-        .card-action {
-            color: var(--primary);
-
-            font-size: 10px;
-
-            font-weight: 600;
-        }
-
-
-        /* =========================================
-           RECENT POEMS
-        ========================================== */
-
-        .poem-list {
-            padding: 5px 20px;
-        }
-
-        .poem-item {
-            display: flex;
-
-            align-items: center;
-
-            gap: 12px;
-
-            padding: 14px 0;
-
-            border-bottom:
-                1px solid #f1f5f9;
-        }
-
-        .poem-item:last-child {
-            border-bottom: none;
-        }
-
-        .poem-icon {
-            width: 38px;
-            height: 38px;
-
-            flex-shrink: 0;
-
-            border-radius: 10px;
-
-            background: #f5f3ff;
-
-            color: var(--primary);
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .poem-info {
-            flex: 1;
-
-            min-width: 0;
-        }
-
-        .poem-info strong {
-            display: block;
-
-            font-size: 11px;
-
-            white-space: nowrap;
-
-            overflow: hidden;
-
-            text-overflow: ellipsis;
-        }
-
-        .poem-info span {
-            display: block;
-
-            color: var(--muted);
-
-            font-size: 9px;
-
-            margin-top: 3px;
-        }
-
-        .status {
-            padding: 5px 8px;
-
-            border-radius: 20px;
-
-            font-size: 8px;
-
-            font-weight: 600;
-        }
-
-        .status.published {
-            color: var(--success);
-
-            background: #f0fdf4;
-        }
-
-        .status.draft {
-            color: var(--warning);
-
-            background: #fff7ed;
-        }
-
-
-        /* =========================================
-           ACTIVITY
-        ========================================== */
-
-        .activity-list {
-            padding: 10px 20px;
-        }
-
-        .activity-item {
-            display: flex;
-
-            gap: 12px;
-
-            padding: 13px 0;
-        }
-
-        .activity-icon {
-            width: 32px;
-            height: 32px;
-
-            border-radius: 50%;
-
-            background: #f5f3ff;
-
-            color: var(--primary);
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            font-size: 10px;
-
-            flex-shrink: 0;
-        }
-
-        .activity-content {
-            flex: 1;
-        }
-
-        .activity-content p {
-            font-size: 10px;
-
-            line-height: 1.5;
-
-            color: var(--text);
-        }
-
-        .activity-content span {
-            display: block;
-
-            color: var(--muted);
-
-            font-size: 8px;
-
-            margin-top: 3px;
-        }
-
-
-        /* =========================================
-           QUICK ACTIONS
-        ========================================== */
-
-        .quick-grid {
-            display: grid;
-
-            grid-template-columns:
-                repeat(3, 1fr);
-
-            gap: 12px;
-
-            padding: 20px;
-        }
-
-        .quick-action {
-            min-height: 90px;
-
-            border:
-                1px solid var(--border);
-
-            border-radius: 12px;
-
-            background: #fafafa;
-
-            display: flex;
-
-            flex-direction: column;
-
-            align-items: center;
-
-            justify-content: center;
-
-            gap: 8px;
-
-            color: var(--text);
-
-            transition: 0.2s;
-        }
-
-        .quick-action:hover {
-            border-color:
-                #ddd6fe;
-
-            background:
-                #faf5ff;
-
-            color: var(--primary);
-
-            transform:
-                translateY(-2px);
-        }
-
-        .quick-action i {
-            font-size: 16px;
-        }
-
-        .quick-action span {
-            font-size: 9px;
-
-            font-weight: 600;
-        }
-
-
-        /* =========================================
-           OVERLAY
-        ========================================== */
-
-        .sidebar-overlay {
-            display: none;
-
-            position: fixed;
-
-            inset: 0;
-
-            background:
-                rgba(15,23,42,0.45);
-
-            z-index: 900;
-        }
-
-
-        /* =========================================
-           RESPONSIVE
-        ========================================== */
-
-        @media (max-width: 1100px) {
-
-            .stats-grid {
-                grid-template-columns:
-                    repeat(3, 1fr);
-            }
-
-            .dashboard-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .quick-grid {
-                grid-template-columns:
-                    repeat(3, 1fr);
-            }
-        }
-
-
-        @media (max-width: 800px) {
-
-            :root {
-                --sidebar-width: 250px;
-            }
-
-            .sidebar {
-                transform:
-                    translateX(-100%);
-            }
-
-            .sidebar.open {
-                transform:
-                    translateX(0);
-            }
-
-            .sidebar-overlay.show {
-                display: block;
-            }
-
-            .main {
-                margin-left: 0;
-            }
-
-            .menu-button {
-                display: block;
-            }
-
-            .topbar {
-                padding: 0 18px;
-            }
-
-            .content {
-                padding: 20px 16px;
-            }
-
-            .view-site {
-                display: none;
-            }
-        }
-
-
-        @media (max-width: 600px) {
-
-            .topbar {
-                height: 68px;
-            }
-
-            .page-title h1 {
-                font-size: 17px;
-            }
-
-            .page-title p {
-                display: none;
-            }
-
-            .topbar-right {
-                gap: 7px;
-            }
-
-            .icon-button {
-                width: 35px;
-                height: 35px;
-            }
-
-
-            .welcome {
-                flex-direction: column;
-
-                align-items: flex-start;
-
-                padding: 18px;
-            }
-
-            .welcome-profile {
-                width: 100%;
-
-                min-width: 0;
-            }
-
-
-            .stats-grid {
-                grid-template-columns:
-                    repeat(2, 1fr);
-
-                gap: 10px;
-            }
-
-            .stat-card {
-                padding: 14px;
-            }
-
-            .stat-card h3 {
-                font-size: 21px;
-            }
-
-            .stat-icon {
-                width: 35px;
-                height: 35px;
-            }
-
-            .stat-change {
-                display: none;
-            }
-
-
-            .quick-grid {
-                grid-template-columns:
-                    repeat(2, 1fr);
-
-                padding: 15px;
-            }
-
-            .quick-action {
-                min-height: 80px;
-            }
-        }
-
-
-        @media (max-width: 380px) {
-
-            .content {
-                padding: 16px 12px;
-            }
-
-            .stats-grid {
-                gap: 8px;
-            }
-
-            .stat-card {
-                padding: 12px;
-            }
-
-            .stat-card h3 {
-                font-size: 19px;
-            }
-
-            .welcome-text h2 {
-                font-size: 18px;
-            }
-
-            .quick-grid {
-                gap: 8px;
-            }
-        }
-
-    </style>
-</head>
-
-
-<body>
-
-<div class="app">
-
-
-    <!-- =========================================
-         SIDEBAR
-    ========================================== -->
-
-    <aside class="sidebar" id="sidebar">
-
-        <!-- BRAND -->
-
-        <div class="sidebar-brand">
-
-            <div class="brand-icon">
-                <i class="fa-solid fa-feather-pointed"></i>
-            </div>
-
-            <div class="brand-name">
-
-                <strong>HAICO Poetry</strong>
-
-                <span>Admin Portal</span>
-
-            </div>
-
-        </div>
-
-
-        <!-- NAVIGATION -->
-
-        <nav class="sidebar-nav">
-
-            <div class="nav-label">
-                Main
-            </div>
-
-            <a href="dashboard.html"
-               class="nav-link active">
-
-                <i class="fa-solid fa-grid-2"></i>
-
-                <span>Dashboard</span>
-
-            </a>
-
-
-            <div class="nav-label">
-                Content
-            </div>
-
-            <a href="poems.html"
-               class="nav-link">
-
-                <i class="fa-solid fa-feather"></i>
-
-                <span>Poems</span>
-
-            </a>
-
-            <a href="categories.html"
-               class="nav-link">
-
-                <i class="fa-solid fa-folder"></i>
-
-                <span>Categories</span>
-
-            </a>
-
-            <a href="authors.html"
-               class="nav-link">
-
-                <i class="fa-solid fa-pen-nib"></i>
-
-                <span>Authors</span>
-
-            </a>
-
-            <a href="featured.html"
-               class="nav-link">
-
-                <i class="fa-solid fa-star"></i>
-
-                <span>Featured Poems</span>
-
-            </a>
-
-
-            <div class="nav-label">
-                System
-            </div>
-
-            <a href="settings.html"
-               class="nav-link">
-
-                <i class="fa-solid fa-gear"></i>
-
-                <span>Settings</span>
-
-            </a>
-
-        </nav>
-
-
-        <!-- SIDEBAR FOOTER -->
-
-        <div class="sidebar-footer">
-
-            <div class="admin-mini">
-
-                <img
-                    id="sidebarAdminImage"
-                    src="assets/images/ibn-haico.jpeg"
-                    alt="Admin">
-
-                <div class="admin-mini-info">
-
-                    <strong id="sidebarAdminName">
-                        HAICO Admin
-                    </strong>
-
-                    <span>
-                        Administrator
-                    </span>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </aside>
-
-
-    <!-- OVERLAY -->
-
-    <div
-        class="sidebar-overlay"
-        id="sidebarOverlay">
-    </div>
-
-
-    <!-- =========================================
-         MAIN
-    ========================================== -->
-
-    <main class="main">
-
-
-        <!-- =====================================
-             TOPBAR
-        ====================================== -->
-
-        <header class="topbar">
-
-            <div class="topbar-left">
-
-                <button
-                    class="menu-button"
-                    id="menuButton"
-                    aria-label="Open menu"
-                    title="Open menu">
-
-                    <i class="fa-solid fa-bars"></i>
-
-                </button>
-
-                <div class="page-title">
-
-                    <h1>Dashboard</h1>
-
-                    <p>
-                        Manage your HAICO Poetry platform
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <div class="topbar-right">
-
-                <a
-                    href="https://mrhaico.github.io/Haico-Mashairi/"
-                    class="view-site"
-                    target="_blank"
-                    rel="noopener noreferrer">
-
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-
-                    View Site
-
-                </a>
-
-            </div>
-
-        </header>
-
-
-        <!-- =====================================
-             CONTENT
-        ====================================== -->
-
-        <div class="content">
-
-
-            <!-- =================================
-                 WELCOME
-            ================================== -->
-
-            <section class="welcome">
-
-                <div class="welcome-text">
-
-                    <h2>
-                        Welcome back,
-                        <span id="welcomeName">
-                            Admin
-                        </span> 👋
-                    </h2>
-
-                    <p>
-                        Manage poems, categories, authors,
-                        featured content and everything
-                        across HAICO Poetry.
-                    </p>
-
-                </div>
-
-
-                <div class="welcome-profile">
-
-                    <img
-                        id="adminImage"
-                        src="assets/images/ibn-haico.jpeg"
-                        alt="Ibn Haico">
-
-                    <div class="profile-details">
-
-                        <strong id="adminName">
-                            HAICO Admin
-                        </strong>
-
-                        <span id="adminDescription">
-                            Managing creativity,
-                            poetry and digital expression
-                            through HAICO Poetry.
-                        </span>
-
-                        <a
-                            href="settings.html"
-                            class="edit-profile">
-
-                            <i class="fa-solid fa-pen"></i>
-
-                            Edit profile
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- =================================
-                 STATISTICS
-            ================================== -->
-
-            <section class="stats-grid">
-
-
-                <!-- POEMS -->
-
-                <div class="stat-card">
-
-                    <div class="stat-top">
-
-                        <div
-                            class="stat-icon icon-purple">
-
-                            <i class="fa-solid fa-feather"></i>
-
-                        </div>
-
-                        <span class="stat-change">
-                            +12%
-                        </span>
-
-                    </div>
-
-                    <h3 id="totalPoems">
-                        0
-                    </h3>
-
-                    <p>
-                        Total Poems
-                    </p>
-
-                </div>
-
-
-                <!-- CATEGORIES -->
-
-                <div class="stat-card">
-
-                    <div class="stat-top">
-
-                        <div
-                            class="stat-icon icon-blue">
-
-                            <i class="fa-solid fa-folder"></i>
-
-                        </div>
-
-                        <span class="stat-change">
-                            Active
-                        </span>
-
-                    </div>
-
-                    <h3 id="totalCategories">
-                        0
-                    </h3>
-
-                    <p>
-                        Categories
-                    </p>
-
-                </div>
-
-
-                <!-- AUTHORS -->
-
-                <div class="stat-card">
-
-                    <div class="stat-top">
-
-                        <div
-                            class="stat-icon icon-green">
-
-                            <i class="fa-solid fa-pen-nib"></i>
-
-                        </div>
-
-                        <span class="stat-change">
-                            +8%
-                        </span>
-
-                    </div>
-
-                    <h3 id="totalAuthors">
-                        0
-                    </h3>
-
-                    <p>
-                        Authors
-                    </p>
-
-                </div>
-
-            </section>
-
-
-            <!-- =================================
-                 DASHBOARD GRID
-            ================================== -->
-
-            <section class="dashboard-grid">
-
-
-                <!-- RECENT POEMS -->
-
-                <div class="card">
-
-                    <div class="card-header">
-
-                        <div>
-
-                            <h3>
-                                Recent Poems
-                            </h3>
-
-                            <span>
-                                Latest platform content
-                            </span>
-
-                        </div>
-
-                        <a
-                            href="poems.html"
-                            class="card-action">
-
-                            View all
-
-                        </a>
-
-                    </div>
-
-
-                    <div class="poem-list">
-
-                        <div class="poem-item">
-
-                            <div class="poem-icon">
-
-                                <i class="fa-solid fa-feather-pointed"></i>
-
-                            </div>
-
-                            <div class="poem-info">
-
-                                <strong>
-                                    No poems loaded yet
-                                </strong>
-
-                                <span>
-                                    Connect Supabase to load poems
-                                </span>
-
-                            </div>
-
-                            <span class="status draft">
-                                Waiting
-                            </span>
-
-                        </div>
-
-
-                        <div class="poem-item">
-
-                            <div class="poem-icon">
-
-                                <i class="fa-solid fa-book-open"></i>
-
-                            </div>
-
-                            <div class="poem-info">
-
-                                <strong>
-                                    Your latest poems
-                                </strong>
-
-                                <span>
-                                    Will appear here automatically
-                                </span>
-
-                            </div>
-
-                            <span class="status draft">
-                                Database
-                            </span>
-
-                        </div>
-
-
-                        <div class="poem-item">
-
-                            <div class="poem-icon">
-
-                                <i class="fa-solid fa-star"></i>
-
-                            </div>
-
-                            <div class="poem-info">
-
-                                <strong>
-                                    Featured content
-                                </strong>
-
-                                <span>
-                                    Managed from Featured Poems
-                                </span>
-
-                            </div>
-
-                            <span class="status published">
-                                Ready
-                            </span>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <!-- RECENT ACTIVITY -->
-
-                <div class="card">
-
-                    <div class="card-header">
-
-                        <div>
-
-                            <h3>
-                                Recent Activity
-                            </h3>
-
-                            <span>
-                                Platform activity
-                            </span>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="activity-list">
-
-                        <div class="activity-item">
-
-                            <div class="activity-icon">
-
-                                <i class="fa-solid fa-shield-halved"></i>
-
-                            </div>
-
-                            <div class="activity-content">
-
-                                <p>
-                                    Admin dashboard initialized.
-                                </p>
-
-                                <span>
-                                    Just now
-                                </span>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="activity-item">
-
-                            <div class="activity-icon">
-
-                                <i class="fa-solid fa-database"></i>
-
-                            </div>
-
-                            <div class="activity-content">
-
-                                <p>
-                                    Waiting for Supabase connection.
-                                </p>
-
-                                <span>
-                                    System
-                                </span>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="activity-item">
-
-                            <div class="activity-icon">
-
-                                <i class="fa-solid fa-gear"></i>
-
-                            </div>
-
-                            <div class="activity-content">
-
-                                <p>
-                                    Admin profile can be managed
-                                    from Settings.
-                                </p>
-
-                                <span>
-                                    System
-                                </span>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- =================================
-                 QUICK ACTIONS
-            ================================== -->
-
-            <section class="card">
-
-                <div class="card-header">
-
-                    <div>
-
-                        <h3>
-                            Quick Actions
-                        </h3>
-
-                        <span>
-                            Frequently used tools
-                        </span>
-
-                    </div>
-
-                </div>
-
-
-                <div class="quick-grid">
-
-                    <a
-                        href="add-poem.html"
-                        class="quick-action">
-
-                        <i class="fa-solid fa-plus"></i>
-
-                        <span>
-                            Add Poem
-                        </span>
-
-                    </a>
-
-
-                    <a
-                        href="categories.html"
-                        class="quick-action">
-
-                        <i class="fa-solid fa-folder-plus"></i>
-
-                        <span>
-                            Add Category
-                        </span>
-
-                    </a>
-
-
-                    <a
-                        href="authors.html"
-                        class="quick-action">
-
-                        <i class="fa-solid fa-user-plus"></i>
-
-                        <span>
-                            Add Author
-                        </span>
-
-                    </a>
-
-                </div>
-
-            </section>
-
-
-        </div>
-
-    </main>
-
-</div>
-
-
-<!-- =========================================
-     JAVASCRIPT
-========================================== -->
-
-<script>
-
-    /* ========================================
-       ELEMENTS
-    ========================================= */
-
-    const menuButton =
-        document.getElementById("menuButton");
-
-    const sidebar =
-        document.getElementById("sidebar");
-
-    const sidebarOverlay =
-        document.getElementById("sidebarOverlay");
-
-
-    /* ========================================
-       OPEN SIDEBAR
-    ========================================= */
-
-    function openSidebar() {
-
-        sidebar.classList.add("open");
-
-        sidebarOverlay.classList.add("show");
-
-        /* Change hamburger to X */
-        menuButton.innerHTML =
-            '<i class="fa-solid fa-xmark"></i>';
-
-        menuButton.setAttribute(
-            "aria-label",
-            "Close menu"
-        );
-
-        menuButton.setAttribute(
-            "title",
-            "Close menu"
-        );
-    }
-
-
-    /* ========================================
-       CLOSE SIDEBAR
-    ========================================= */
-
-    function closeSidebar() {
-
-        sidebar.classList.remove("open");
-
-        sidebarOverlay.classList.remove("show");
-
-        /* Change X back to hamburger */
-        menuButton.innerHTML =
-            '<i class="fa-solid fa-bars"></i>';
-
-        menuButton.setAttribute(
-            "aria-label",
-            "Open menu"
-        );
-
-        menuButton.setAttribute(
-            "title",
-            "Open menu"
-        );
-    }
-
-
-    /* ========================================
-       MENU BUTTON TOGGLE
-    ========================================= */
-
-    menuButton.addEventListener(
-        "click",
-        function() {
-
-            if (
-                sidebar.classList.contains("open")
-            ) {
-
-                closeSidebar();
-
-            } else {
-
-                openSidebar();
-
-            }
-
-        }
-    );
-
-
-    /* ========================================
-       OVERLAY CLOSE
-    ========================================= */
-
-    sidebarOverlay.addEventListener(
-        "click",
-        function() {
-
-            closeSidebar();
-
-        }
-    );
-
-
-    /* ========================================
-       CLOSE MENU AFTER NAVIGATION
-    ======================================== */
-
-    document
-        .querySelectorAll(".nav-link")
-        .forEach(function(link) {
-
-            link.addEventListener(
-                "click",
-                function() {
-
-                    if (
-                        window.innerWidth <= 800
-                    ) {
-
-                        closeSidebar();
-
-                    }
-
-                }
-            );
-
-        });
-
-
-    /* ========================================
-       PROFILE DATA
-    ========================================= */
-
-    const adminProfile = {
-
-        name: "HAICO Admin",
-
-        description:
-            "Managing creativity, poetry and digital expression through HAICO Poetry.",
-
-        image:
-            "assets/images/ibn-haico.jpeg"
-
-    };
-
-
-    /* ========================================
-       DISPLAY PROFILE
-    ======================================== */
-
-    document.getElementById(
-        "adminName"
-    ).textContent =
-        adminProfile.name;
-
-
-    document.getElementById(
-        "welcomeName"
-    ).textContent =
-        adminProfile.name;
-
-
-    document.getElementById(
-        "adminDescription"
-    ).textContent =
-        adminProfile.description;
-
-
-    document.getElementById(
-        "adminImage"
-    ).src =
-        adminProfile.image;
-
-
-    document.getElementById(
-        "sidebarAdminImage"
-    ).src =
-        adminProfile.image;
-
-
-    document.getElementById(
-        "sidebarAdminName"
-    ).textContent =
-        adminProfile.name;
-
-
-    /* ========================================
-       DASHBOARD STATISTICS
-    ========================================= */
-
-    const dashboardStats = {
-
-        poems: 0,
-
-        categories: 0,
-
-        authors: 0
-
-    };
-
-
-    document.getElementById(
-        "totalPoems"
-    ).textContent =
-        dashboardStats.poems;
-
-
-    document.getElementById(
-        "totalCategories"
-    ).textContent =
-        dashboardStats.categories;
-
-
-    document.getElementById(
-        "totalAuthors"
-    ).textContent =
-        dashboardStats.authors;
-
-
-    /* ========================================
-       PROFILE IMAGE ERROR CHECK
-    ========================================= */
-
-    const profileImages = [
-
-        document.getElementById(
-            "adminImage"
-        ),
-
-        document.getElementById(
-            "sidebarAdminImage"
-        )
-
-    ];
-
-
-    profileImages.forEach(
-        function(image) {
-
-            image.addEventListener(
-                "error",
-                function() {
-
-                    console.warn(
-                        "Profile image not found. Check: assets/images/ibn-haico.jpeg"
-                    );
-
-                }
-            );
-
-        }
-    );
-
-
-    /* ========================================
-       FUTURE SUPABASE STRUCTURE
-    =========================================
-
-       admin_profiles
-       ----------------
-       id
-       name
-       description
-       image_url
-       email
-       updated_at
-
-
-       poems
-       ----------------
-       id
-       title
-       content
-       author_id
-       category_id
-       status
-       featured
-       views
-       created_at
-
-
-       categories
-       ----------------
-       id
-       name
-       description
-
-
-       authors
-       ----------------
-       id
-       name
-       bio
-       image_url
-
-
-       featured
-       ----------------
-       id
-       poem_id
-       author_id
-       created_at
-
-    ========================================= */
-
-
-    console.log(
-        "HAICO Poetry Admin Dashboard loaded successfully."
-    );
-
-    console.log(
-        "Profile image: assets/images/ibn-haico.jpeg"
-    );
-
-</script>
-
-
-<!-- Supabase integration: configure js/supabase-config.js first -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | IBN HAICO Admin</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../js/supabase-config.js"></script>
-<script src="../js/supabase-integration.js"></script>
+<style>
+:root{--bg:#f5f6fa;--white:#fff;--dark:#17172b;--muted:#88889b;--purple:#7652d8;--border:#ececf2;--green:#159b69}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--dark)}
+button,a{font:inherit}
+a{text-decoration:none;color:inherit}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:250px;background:#19182c;color:#fff;padding:25px 17px;position:fixed;inset:0 auto 0 0;z-index:10;overflow-y:auto}
+.brand{padding:8px 12px 28px;border-bottom:1px solid #ffffff18}
+.brand h2{font-size:21px;letter-spacing:1px}.brand span{color:#b59cff}
+.brand small{display:block;color:#aaa6bd;font-size:10px;margin-top:7px;letter-spacing:2px}
+.nav-title{font-size:10px;color:#89869f;margin:25px 12px 10px;letter-spacing:1.5px}
+.nav a{display:flex;align-items:center;gap:12px;padding:12px;border-radius:9px;color:#c2bfd0;font-size:13px;margin:4px 0;transition:.2s}
+.nav a:hover,.nav a.active{background:#7652d8;color:white}
+.nav a span{width:19px;text-align:center;font-size:16px}
+.sidebar-bottom{margin-top:35px;border-top:1px solid #ffffff18;padding-top:17px}
+.sidebar-bottom a{display:block;padding:12px;color:#c2bfd0;font-size:13px}
+.main{margin-left:250px;width:calc(100% - 250px);padding:28px 35px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:32px}
+.menu-btn{display:none;border:0;background:white;padding:10px;border-radius:8px;font-size:20px}
+.topbar h1{font-size:25px}.topbar p{color:var(--muted);font-size:13px;margin-top:6px}
+.admin-info{display:flex;align-items:center;gap:10px;font-size:13px}
+.avatar{width:39px;height:39px;border-radius:50%;background:#7652d8;color:white;display:grid;place-items:center;font-weight:bold}
+.welcome{background:linear-gradient(115deg,#6945c6,#9472ed);color:white;padding:27px 30px;border-radius:16px;margin-bottom:25px}
+.welcome h2{font-size:22px;margin-bottom:8px}.welcome p{font-size:13px;color:#eee6ff}
+.section-heading{font-size:16px;margin:25px 0 15px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.stat{background:white;border:1px solid var(--border);border-radius:13px;padding:20px}
+.stat-top{display:flex;justify-content:space-between;align-items:center}
+.stat-icon{width:39px;height:39px;border-radius:10px;background:#f0ebff;display:grid;place-items:center;font-size:19px}
+.stat-label{color:var(--muted);font-size:12px}
+.stat-number{font-size:27px;font-weight:750;margin-top:15px}
+.stat-note{font-size:11px;color:var(--muted);margin-top:5px}
+.content-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+.panel{background:white;border:1px solid var(--border);border-radius:13px;padding:20px;min-width:0}
+.panel-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.panel-header h3{font-size:15px}
+.panel-header a{font-size:12px;color:var(--purple)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:400px}
+th{text-align:left;color:var(--muted);font-size:11px;font-weight:500;padding:11px 8px;border-bottom:1px solid var(--border)}
+td{font-size:12px;padding:14px 8px;border-bottom:1px solid var(--border)}
+.status{padding:5px 9px;border-radius:20px;font-size:10px;background:#e4f7ef;color:#12865b}
+.draft{background:#fff1db;color:#a36a13}
+.activity-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.activity-icon{width:33px;height:33px;border-radius:9px;background:#f0ebff;display:grid;place-items:center}
+.activity-item strong{font-size:12px;display:block;margin-bottom:5px}
+.activity-item small{color:var(--muted);font-size:10px}
+.quick-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:18px}
+.quick-actions a{padding:17px;background:white;border:1px solid var(--border);border-radius:12px;font-size:12px;transition:.2s}
+.quick-actions a:hover{border-color:var(--purple);transform:translateY(-2px)}
+.quick-actions span{display:block;font-size:22px;margin-bottom:9px}
+.message{padding:20px;text-align:center;color:var(--muted);font-size:12px}
+.error{color:#c33}
+#toast{position:fixed;bottom:20px;right:20px;background:#222;color:white;padding:12px 18px;border-radius:9px;font-size:12px;display:none;z-index:30}
+.overlay{display:none}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}}
+@media(max-width:700px){
+.sidebar{transform:translateX(-100%);transition:.25s}
+.sidebar.open{transform:translateX(0)}
+.overlay.show{display:block;position:fixed;inset:0;background:#0008;z-index:9}
+.main{margin-left:0;width:100%;padding:20px 15px}
+.menu-btn{display:block}
+.topbar{align-items:flex-start}
+.topbar h1{font-size:21px}
+.admin-info .admin-name{display:none}
+.welcome{padding:23px 20px}
+.quick-actions{grid-template-columns:1fr}
+}
+@media(max-width:390px){.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<div class="brand">
+<h2>IBN <span>HAICO</span></h2>
+<small>POETRY ADMIN PANEL</small>
+</div>
+
+<div class="nav-title">MAIN MENU</div>
+<nav class="nav">
+<a href="dashboard.html" class="active"><span>▦</span> Dashboard</a>
+<a href="poems.html"><span>✍</span> Manage Poems</a>
+<a href="categories.html"><span>▤</span> Categories</a>
+<a href="authors.html"><span>♙</span> Authors</a>
+<a href="featured.html"><span>★</span> Featured Poems</a>
+</nav>
+
+<div class="nav-title">COMMUNITY</div>
+<nav class="nav">
+<a href="users.html"><span>♧</span> Users</a>
+<a href="requests.html"><span>✉</span> Poem Requests</a>
+<a href="comments.html"><span>☷</span> Comments</a>
+<a href="notifications.html"><span>♧</span> Notifications</a>
+</nav>
+
+<div class="nav-title">SYSTEM</div>
+<nav class="nav">
+<a href="reports.html"><span>▥</span> Reports</a>
+<a href="settings.html"><span>⚙</span> Settings</a>
+</nav>
+
+<div class="sidebar-bottom">
+<a href="../index.html">↗ View Public Website</a>
+<a href="#" onclick="logout()">⇥ Logout</a>
+</div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+<div style="display:flex;align-items:center;gap:13px">
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+<div>
+<h1>Dashboard</h1>
+<p>Welcome back to your poetry management panel.</p>
+</div>
+</div>
+<div class="admin-info">
+<div class="avatar">IH</div>
+<div class="admin-name"><strong>IBN HAICO</strong><br><small style="color:#888">Administrator</small></div>
+</div>
+</header>
+
+<section class="welcome">
+<h2>Welcome, Ibn Haico 👋</h2>
+<p>Manage your poetry, authors and creative community from one place.</p>
+</section>
+
+<h3 class="section-heading">Overview Statistics</h3>
+<section class="stats">
+<div class="stat">
+<div class="stat-top"><span class="stat-label">Total Poems</span><span class="stat-icon">✍</span></div>
+<div class="stat-number" id="totalPoems">—</div>
+<div class="stat-note">All poems in database</div>
+</div>
+<div class="stat">
+<div class="stat-top"><span class="stat-label">Published Poems</span><span class="stat-icon">🌐</span></div>
+<div class="stat-number" id="publishedPoems">—</div>
+<div class="stat-note">Visible to public</div>
+</div>
+<div class="stat">
+<div class="stat-top"><span class="stat-label">Draft Poems</span><span class="stat-icon">📝</span></div>
+<div class="stat-number" id="draftPoems">—</div>
+<div class="stat-note">Not yet published</div>
+</div>
+<div class="stat">
+<div class="stat-top"><span class="stat-label">Authors</span><span class="stat-icon">♙</span></div>
+<div class="stat-number" id="totalAuthors">—</div>
+<div class="stat-note">Unique poem authors</div>
+</div>
+</section>
+
+<h3 class="section-heading">Content Management</h3>
+<div class="content-grid">
+<section class="panel">
+<div class="panel-header">
+<h3>Recent Poems</h3>
+<a href="poems.html">Manage all →</a>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>TITLE</th><th>AUTHOR</th><th>STATUS</th></tr></thead>
+<tbody id="recentPoems">
+<tr><td colspan="3" class="message">Loading poems...</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="panel">
+<div class="panel-header"><h3>Recent Activity</h3></div>
+<div id="activity">
+<div class="message">Loading activity...</div>
+</div>
+</section>
+</div>
+
+<h3 class="section-heading">Quick Actions</h3>
+<section class="quick-actions">
+<a href="poems.html"><span>➕</span><strong>Manage Poems</strong><br><small style="color:#888">Add or edit poetry</small></a>
+<a href="featured.html"><span>⭐</span><strong>Featured Poems</strong><br><small style="color:#888">Manage featured content</small></a>
+<a href="../index.html"><span>🌐</span><strong>View Website</strong><br><small style="color:#888">Visit public platform</small></a>
+</section>
+
+<p id="loadStatus" style="font-size:11px;color:#888;margin-top:25px">Connecting to database...</p>
+</main>
+</div>
+
+<div id="toast"></div>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("open");
+ document.getElementById("overlay").classList.toggle("show");
+}
+
+function showToast(message){
+ const toast=document.getElementById("toast");
+ toast.textContent=message;
+ toast.style.display="block";
+ setTimeout(()=>toast.style.display="none",3000);
+}
+
+async function logout(){
+ try{
+  const client=window.supabaseClient || window.IBN_HAICO_SUPABASE_CLIENT;
+  if(client) await client.auth.signOut();
+  else if(window.IbnHaicoBackend?.client) await window.IbnHaicoBackend.client.auth.signOut();
+ }catch(error){console.error(error)}
+ window.location.href="index.html";
+}
+
+function setText(id,value){
+ document.getElementById(id).textContent=value;
+}
+
+function renderRecentPoems(poems){
+ const tbody=document.getElementById("recentPoems");
+ if(!poems.length){
+  tbody.innerHTML='<tr><td colspan="3" class="message">No poems found.</td></tr>';
+  return;
+ }
+ tbody.innerHTML="";
+ poems.slice(0,6).forEach(poem=>{
+  const tr=document.createElement("tr");
+  const title=document.createElement("td");
+  const author=document.createElement("td");
+  const status=document.createElement("td");
+  title.textContent=poem.title || "Untitled";
+  author.textContent=poem.author || "Ibn Haico";
+  const badge=document.createElement("span");
+  badge.className="status "+(poem.status==="draft"?"draft":"");
+  badge.textContent=poem.status || "unknown";
+  status.appendChild(badge);
+  tr.append(title,author,status);
+  tbody.appendChild(tr);
+ });
+}
+
+function renderActivity(poems){
+ const container=document.getElementById("activity");
+ if(!poems.length){
+  container.innerHTML='<div class="message">No activity available yet.</div>';
+  return;
+ }
+ container.innerHTML="";
+ poems.slice(0,4).forEach(poem=>{
+  const item=document.createElement("div");
+  item.className="activity-item";
+  const icon=document.createElement("div");
+  icon.className="activity-icon";
+  icon.textContent=poem.status==="published"?"🌐":"📝";
+  const details=document.createElement("div");
+  const strong=document.createElement("strong");
+  strong.textContent=(poem.status==="published"?"Published: ":"Created: ")+(poem.title||"Untitled");
+  const small=document.createElement("small");
+  small.textContent=poem.created_at?new Date(poem.created_at).toLocaleString():"Date unavailable";
+  details.append(strong,small);
+  item.append(icon,details);
+  container.appendChild(item);
+ });
+}
+
+async function loadDashboard(){
+ const status=document.getElementById("loadStatus");
+ try{
+  const backend=window.IbnHaicoBackend;
+  const client=backend?.client || window.supabaseClient || window.IBN_HAICO_SUPABASE_CLIENT;
+
+  if(!client){
+   throw new Error("Supabase client haijapatikana. Hakikisha supabase-config.js na integration scripts zimepakiwa.");
+  }
+
+  // Confirm that an authenticated admin session exists.
+  const {data:sessionData,error:sessionError}=await client.auth.getSession();
+  if(sessionError) throw sessionError;
+  if(!sessionData.session){
+   window.location.href="index.html";
+   return;
+  }
+
+  // Fetch all poem records. RLS must allow authenticated admins to read all rows.
+  const {data:poems,error}=await client
+   .from("poems")
+   .select("id,title,author,category,status,created_at,published_at")
+   .order("created_at",{ascending:false});
+
+  if(error) throw error;
+
+  const all=poems||[];
+  const published=all.filter(p=>p.status==="published");
+  const drafts=all.filter(p=>p.status==="draft");
+  const authors=new Set(all.map(p=>(p.author||"").trim()).filter(Boolean));
+
+  setText("totalPoems",all.length);
+  setText("publishedPoems",published.length);
+  setText("draftPoems",drafts.length);
+  setText("totalAuthors",authors.size);
+
+  renderRecentPoems(all);
+  renderActivity(all);
+
+  status.textContent="Database connected successfully • Last updated: "+new Date().toLocaleTimeString();
+ }catch(error){
+  console.error("Dashboard error:",error);
+  status.textContent="Could not load dashboard: "+(error.message||"Unknown error");
+  status.classList.add("error");
+  document.getElementById("recentPoems").innerHTML=
+   '<tr><td colspan="3" class="message error">Unable to load poems. Check Supabase connection and admin permissions.</td></tr>';
+  document.getElementById("activity").innerHTML=
+   '<div class="message error">Activity could not be loaded.</div>';
+  ["totalPoems","publishedPoems","draftPoems","totalAuthors"].forEach(id=>setText(id,"!"));
+ }
+}
+
+document.addEventListener("DOMContentLoaded",loadDashboard);
+</script>
 </body>
 </html>
