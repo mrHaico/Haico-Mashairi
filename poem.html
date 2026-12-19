@@ -1563,7 +1563,7 @@
 
     <script>
 
-        document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", async function () {
 
             const loading = document.getElementById("poemLoading");
             const notFound = document.getElementById("poemNotFound");
@@ -1710,55 +1710,61 @@
 
 
             /* =================================================
-               GET POEM ID
+               GET POEM FROM SUPABASE
             ================================================= */
 
-            const params =
-                new URLSearchParams(
-                    window.location.search
-                );
-
-            const poemId =
-                params.get("id");
-
-
-            /* =================================================
-               GET POEM
-            ================================================= */
+            const params = new URLSearchParams(window.location.search);
+            const poemId = params.get("id");
 
             let poem = null;
 
-            if (
-                window.IbnHaicoPoems &&
-                typeof window.IbnHaicoPoems.getById === "function"
-            ) {
+            try {
 
-                poem =
-                    window.IbnHaicoPoems.getById(poemId);
+                if (!poemId) {
+                    throw new Error("No poem ID found in URL.");
+                }
 
-            } else if (Array.isArray(window.POEMS)) {
+                // Wait for Supabase to load published poems
+                if (
+                    window.IbnHaicoBackend &&
+                    typeof window.IbnHaicoBackend.loadPoems === "function"
+                ) {
 
-                poem =
-                    window.POEMS.find(
-                        item =>
-                            String(item.id) ===
-                            String(poemId)
+                    const loadedPoems =
+                        await window.IbnHaicoBackend.loadPoems();
+
+                    poem = (loadedPoems || []).find(
+                        item => String(item.id) === String(poemId)
                     );
 
-            }
+                } else if (
+                    window.IbnHaicoPoems &&
+                    typeof window.IbnHaicoPoems.getById === "function"
+                ) {
 
+                    poem = window.IbnHaicoPoems.getById(poemId);
+
+                } else if (Array.isArray(window.POEMS)) {
+
+                    poem = window.POEMS.find(
+                        item => String(item.id) === String(poemId)
+                    );
+
+                }
+
+            } catch (error) {
+
+                console.error("Poem loading error:", error);
+
+            }
 
             /* =================================================
                CHECK POEM
             ================================================= */
 
-            if (
-                !poem ||
-                poem.status !== "published"
-            ) {
+            if (!poem || poem.status !== "published") {
 
                 loading.style.display = "none";
-
                 notFound.style.display = "flex";
 
                 return;
