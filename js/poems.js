@@ -1088,7 +1088,7 @@
 
         getById: function (id) {
             return POEMS.find(
-                poem => Number(poem.id) === Number(id)
+                poem => String(poem.id) === String(id)
             );
         },
 
