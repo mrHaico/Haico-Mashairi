@@ -1,0 +1,2326 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Kuhusu Ibn Haico Poetry — jukwaa la kidijitali la kusoma, kusikiliza na kugundua mashairi ya Kiswahili.">
+
+    <meta name="keywords"
+          content="Ibn Haico Poetry, mashairi ya Kiswahili, ushairi, mashairi, poetry Tanzania">
+
+    <meta name="author"
+          content="Ibn Haico">
+
+    <meta name="theme-color"
+          content="#0f172a">
+
+    <title>Kuhusu Jukwaa | Ibn Haico Poetry</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Responsive CSS -->
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        /* =====================================================
+           ABOUT PLATFORM PAGE
+        ===================================================== */
+
+        .platform-page {
+            overflow: hidden;
+        }
+
+        .platform-container {
+            width: min(1180px, calc(100% - 32px));
+            margin: 0 auto;
+        }
+
+        /* HERO */
+        .platform-hero {
+            position: relative;
+            padding: 100px 0 90px;
+            background:
+                radial-gradient(
+                    circle at 10% 20%,
+                    rgba(37, 99, 235, .12),
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at 90% 80%,
+                    rgba(124, 58, 237, .10),
+                    transparent 35%
+                );
+        }
+
+        .platform-hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .platform-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 15px;
+            border-radius: 999px;
+            background: rgba(37, 99, 235, .10);
+            color: #2563eb;
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .platform-badge i {
+            font-size: 12px;
+        }
+
+        .platform-hero h1 {
+            margin: 0 0 22px;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(42px, 6vw, 72px);
+            line-height: 1.04;
+            letter-spacing: -1.8px;
+        }
+
+        .platform-hero h1 span {
+            color: #2563eb;
+        }
+
+        .platform-hero-description {
+            max-width: 680px;
+            margin: 0 0 30px;
+            color: #64748b;
+            font-size: 18px;
+            line-height: 1.85;
+        }
+
+        .platform-hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+        }
+
+        .platform-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 48px;
+            padding: 0 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 800;
+            transition: .25s ease;
+        }
+
+        .platform-btn-primary {
+            background: #2563eb;
+            color: #fff;
+            box-shadow: 0 12px 28px rgba(37, 99, 235, .20);
+        }
+
+        .platform-btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .platform-btn-secondary {
+            border: 1px solid #e2e8f0;
+            color: #0f172a;
+            background: #fff;
+        }
+
+        .platform-btn-secondary:hover {
+            border-color: #2563eb;
+            color: #2563eb;
+        }
+
+        /* HERO VISUAL */
+        .platform-visual {
+            position: relative;
+            min-height: 430px;
+            display: grid;
+            place-items: center;
+        }
+
+        .platform-orbit {
+            position: absolute;
+            width: 360px;
+            height: 360px;
+            border: 1px dashed rgba(37, 99, 235, .22);
+            border-radius: 50%;
+        }
+
+        .platform-orbit::before {
+            content: "";
+            position: absolute;
+            inset: 35px;
+            border: 1px solid rgba(124, 58, 237, .14);
+            border-radius: 50%;
+        }
+
+        .platform-main-card {
+            position: relative;
+            z-index: 2;
+            width: min(360px, 100%);
+            padding: 32px;
+            border: 1px solid #e2e8f0;
+            border-radius: 28px;
+            background: rgba(255,255,255,.94);
+            box-shadow: 0 30px 80px rgba(15,23,42,.12);
+            text-align: center;
+        }
+
+        .platform-logo-large {
+            width: 82px;
+            height: 82px;
+            margin: 0 auto 20px;
+            display: grid;
+            place-items: center;
+            border-radius: 24px;
+            background: linear-gradient(135deg,#1e3a8a,#2563eb);
+            color: #fff;
+            font-family: "Playfair Display", serif;
+            font-size: 29px;
+            font-weight: 800;
+            box-shadow: 0 18px 35px rgba(37,99,235,.25);
+        }
+
+        .platform-main-card h3 {
+            margin: 0 0 9px;
+            font-family: "Playfair Display", serif;
+            font-size: 28px;
+        }
+
+        .platform-main-card p {
+            margin: 0;
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        .platform-floating-card {
+            position: absolute;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            border-radius: 14px;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 15px 40px rgba(15,23,42,.10);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .platform-floating-card i {
+            color: #2563eb;
+        }
+
+        .platform-floating-one {
+            top: 35px;
+            right: 5px;
+        }
+
+        .platform-floating-two {
+            bottom: 45px;
+            left: 0;
+        }
+
+        /* SECTION */
+        .platform-section {
+            padding: 90px 0;
+        }
+
+        .platform-section.alt {
+            background: #f8fafc;
+        }
+
+        .platform-section-heading {
+            max-width: 720px;
+            margin: 0 auto 48px;
+            text-align: center;
+        }
+
+        .platform-section-heading .eyebrow {
+            display: inline-block;
+            margin-bottom: 12px;
+            color: #2563eb;
+            font-size: 12px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .platform-section-heading h2 {
+            margin: 0 0 15px;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(32px, 5vw, 48px);
+            line-height: 1.15;
+        }
+
+        .platform-section-heading p {
+            margin: 0;
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        /* MISSION */
+        .platform-mission {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .platform-mission-visual {
+            min-height: 360px;
+            padding: 35px;
+            border-radius: 28px;
+            background:
+                linear-gradient(
+                    145deg,
+                    #0f172a,
+                    #1e3a8a
+                );
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .platform-mission-visual::after {
+            content: "“";
+            position: absolute;
+            right: 15px;
+            top: -50px;
+            font-family: Georgia, serif;
+            font-size: 220px;
+            opacity: .08;
+        }
+
+        .platform-mission-visual i {
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+        .platform-mission-visual h3 {
+            margin: 0 0 12px;
+            font-family: "Playfair Display", serif;
+            font-size: 30px;
+        }
+
+        .platform-mission-visual p {
+            margin: 0;
+            color: rgba(255,255,255,.78);
+            line-height: 1.8;
+        }
+
+        .platform-mission-content h3 {
+            margin: 0 0 17px;
+            font-size: 28px;
+        }
+
+        .platform-mission-content > p {
+            color: #64748b;
+            line-height: 1.85;
+        }
+
+        .platform-check-list {
+            list-style: none;
+            margin: 25px 0 0;
+            padding: 0;
+            display: grid;
+            gap: 15px;
+        }
+
+        .platform-check-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .platform-check-list i {
+            color: #2563eb;
+            margin-top: 4px;
+        }
+
+        /* FEATURES */
+        .platform-features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .platform-feature-card {
+            padding: 27px;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            background: #fff;
+            transition: .25s ease;
+        }
+
+        .platform-feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 45px rgba(15,23,42,.08);
+            border-color: rgba(37,99,235,.25);
+        }
+
+        .platform-feature-icon {
+            width: 52px;
+            height: 52px;
+            display: grid;
+            place-items: center;
+            border-radius: 15px;
+            background: rgba(37,99,235,.10);
+            color: #2563eb;
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .platform-feature-card h3 {
+            margin: 0 0 9px;
+            font-size: 18px;
+        }
+
+        .platform-feature-card p {
+            margin: 0;
+            color: #64748b;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        /* CATEGORIES */
+        .platform-category-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .platform-category {
+            padding: 22px 18px;
+            border-radius: 18px;
+            border: 1px solid #e2e8f0;
+            background: #fff;
+            text-decoration: none;
+            color: #0f172a;
+            transition: .25s ease;
+        }
+
+        .platform-category:hover {
+            transform: translateY(-3px);
+            border-color: #2563eb;
+        }
+
+        .platform-category i {
+            color: #2563eb;
+            font-size: 20px;
+            margin-bottom: 13px;
+        }
+
+        .platform-category strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .platform-category span {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* HOW IT WORKS */
+        .platform-process {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .platform-step {
+            position: relative;
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            background: #fff;
+        }
+
+        .platform-step-number {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: #0f172a;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 900;
+            margin-bottom: 18px;
+        }
+
+        .platform-step h3 {
+            margin: 0 0 9px;
+            font-size: 17px;
+        }
+
+        .platform-step p {
+            margin: 0;
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* VOICE */
+        .platform-voice {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .platform-voice-card {
+            padding: 32px;
+            border-radius: 25px;
+            background: #0f172a;
+            color: #fff;
+        }
+
+        .platform-voice-card i {
+            font-size: 30px;
+            margin-bottom: 18px;
+        }
+
+        .platform-voice-card h3 {
+            margin: 0 0 10px;
+            font-family: "Playfair Display", serif;
+            font-size: 28px;
+        }
+
+        .platform-voice-card p {
+            margin: 0;
+            color: rgba(255,255,255,.72);
+            line-height: 1.8;
+        }
+
+        .platform-voice-info {
+            padding: 32px;
+            border-radius: 25px;
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+        }
+
+        .platform-voice-info h3 {
+            margin: 0 0 12px;
+            font-size: 23px;
+        }
+
+        .platform-voice-info p {
+            margin: 0;
+            color: #475569;
+            line-height: 1.8;
+        }
+
+        /* CUSTOM SERVICE */
+        .platform-service {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .platform-service-item {
+            padding: 22px;
+            border-radius: 18px;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+        }
+
+        .platform-service-item i {
+            color: #2563eb;
+            margin-right: 8px;
+        }
+
+        .platform-service-item strong {
+            font-size: 15px;
+        }
+
+        /* VISION */
+        .platform-vision {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .platform-vision p {
+            color: #64748b;
+            line-height: 1.9;
+            font-size: 17px;
+        }
+
+        .platform-vision-points {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .platform-vision-points span {
+            padding: 10px 15px;
+            border-radius: 999px;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* CTA */
+        .platform-cta {
+            padding: 90px 0;
+        }
+
+        .platform-cta-box {
+            position: relative;
+            overflow: hidden;
+            padding: 60px 35px;
+            border-radius: 30px;
+            background: linear-gradient(135deg,#0f172a,#1e3a8a);
+            color: #fff;
+            text-align: center;
+        }
+
+        .platform-cta-box::before {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border: 1px solid rgba(255,255,255,.10);
+            border-radius: 50%;
+            top: -150px;
+            right: -80px;
+        }
+
+        .platform-cta-box h2 {
+            position: relative;
+            margin: 0 0 15px;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(32px,5vw,48px);
+        }
+
+        .platform-cta-box p {
+            position: relative;
+            max-width: 650px;
+            margin: 0 auto 27px;
+            color: rgba(255,255,255,.75);
+            line-height: 1.8;
+        }
+
+        .platform-cta-actions {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .platform-cta .platform-btn-primary {
+            background: #fff;
+            color: #0f172a;
+        }
+
+        .platform-cta .platform-btn-secondary {
+            background: transparent;
+            color: #fff;
+            border-color: rgba(255,255,255,.25);
+        }
+
+        /* DARK MODE */
+        body.dark-mode .platform-hero-description,
+        body.dark-mode .platform-section-heading p,
+        body.dark-mode .platform-mission-content > p,
+        body.dark-mode .platform-feature-card p,
+        body.dark-mode .platform-category span,
+        body.dark-mode .platform-step p,
+        body.dark-mode .platform-vision p,
+        body.dark-mode .platform-voice-info p {
+            color: #94a3b8;
+        }
+
+        body.dark-mode .platform-section.alt {
+            background: #0b1120;
+        }
+
+        body.dark-mode .platform-main-card,
+        body.dark-mode .platform-feature-card,
+        body.dark-mode .platform-category,
+        body.dark-mode .platform-step,
+        body.dark-mode .platform-service-item {
+            background: #111827;
+            border-color: #1f2937;
+            color: #f8fafc;
+        }
+
+        body.dark-mode .platform-btn-secondary {
+            background: #111827;
+            border-color: #1f2937;
+            color: #f8fafc;
+        }
+
+        body.dark-mode .platform-floating-card {
+            background: #111827;
+            border-color: #1f2937;
+            color: #f8fafc;
+        }
+
+        body.dark-mode .platform-check-list li {
+            color: #cbd5e1;
+        }
+
+        body.dark-mode .platform-vision-points span {
+            background: #111827;
+            border-color: #1f2937;
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .platform-voice-info {
+            background: #172554;
+            border-color: #1e3a8a;
+        }
+
+        /* MOBILE */
+        @media (max-width: 900px) {
+            .platform-hero {
+                padding: 70px 0;
+            }
+
+            .platform-hero-grid,
+            .platform-mission,
+            .platform-voice {
+                grid-template-columns: 1fr;
+            }
+
+            .platform-visual {
+                min-height: 390px;
+            }
+
+            .platform-features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .platform-category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .platform-process {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .platform-service {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .platform-container {
+                width: min(100% - 24px, 1180px);
+            }
+
+            .platform-hero {
+                padding: 55px 0;
+            }
+
+            .platform-hero h1 {
+                font-size: 43px;
+                letter-spacing: -1px;
+            }
+
+            .platform-hero-description {
+                font-size: 16px;
+            }
+
+            .platform-hero-actions,
+            .platform-cta-actions {
+                flex-direction: column;
+            }
+
+            .platform-btn {
+                width: 100%;
+            }
+
+            .platform-visual {
+                min-height: 350px;
+            }
+
+            .platform-orbit {
+                width: 280px;
+                height: 280px;
+            }
+
+            .platform-main-card {
+                padding: 25px 20px;
+                border-radius: 22px;
+            }
+
+            .platform-floating-one {
+                top: 10px;
+                right: 0;
+            }
+
+            .platform-floating-two {
+                bottom: 10px;
+                left: 0;
+            }
+
+            .platform-section {
+                padding: 65px 0;
+            }
+
+            .platform-section-heading {
+                margin-bottom: 32px;
+            }
+
+            .platform-features-grid,
+            .platform-category-grid,
+            .platform-process,
+            .platform-service {
+                grid-template-columns: 1fr;
+            }
+
+            .platform-mission-visual,
+            .platform-voice-card,
+            .platform-voice-info {
+                padding: 25px;
+            }
+
+            .platform-cta {
+                padding: 65px 0;
+            }
+
+            .platform-cta-box {
+                padding: 45px 22px;
+                border-radius: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body class="platform-page">
+
+    <!-- =====================================================
+         HEADER
+    ===================================================== -->
+
+    <header class="site-header" id="siteHeader">
+
+        <div class="header-container">
+
+            <!-- Brand -->
+            <a href="index.html" class="site-brand">
+
+                <span class="brand-logo">
+                    IH
+                </span>
+
+                <span class="brand-text">
+                    <strong>Ibn Haico</strong>
+                    <small>Poetry Platform</small>
+                </span>
+
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="main-nav">
+
+                <a href="index.html">
+                    <i class="fa-solid fa-house"></i>
+                    Home
+                </a>
+
+                <a href="poems.html">
+                    <i class="fa-solid fa-book-open"></i>
+                    Poems
+                </a>
+
+                <a href="categories.html">
+                    <i class="fa-solid fa-layer-group"></i>
+                    Categories
+                </a>
+
+                <a href="collections.html">
+                    <i class="fa-solid fa-folder-open"></i>
+                    Collections
+                </a>
+
+                <a href="about.html">
+                    <i class="fa-solid fa-user"></i>
+                    About
+                </a>
+
+                <a href="contact.html">
+                    <i class="fa-solid fa-envelope"></i>
+                    Contact
+                </a>
+
+            </nav>
+
+            <!-- Header Actions -->
+            <div class="header-actions">
+
+                <button
+                    type="button"
+                    class="icon-button"
+                    id="searchButton"
+                    aria-label="Tafuta">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                </button>
+
+                <a
+                    href="favorites.html"
+                    class="icon-button"
+                    aria-label="Vipendwa">
+
+                    <i class="fa-solid fa-heart"></i>
+
+                </a>
+
+                <button
+                    type="button"
+                    class="icon-button"
+                    id="themeButton"
+                    aria-label="Badili mandhari">
+
+                    <i class="fa-solid fa-moon"></i>
+
+                </button>
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                    aria-label="Fungua menu">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         SEARCH OVERLAY
+    ===================================================== -->
+
+    <div class="search-overlay" id="searchOverlay">
+
+        <div class="search-overlay-inner">
+
+            <button
+                type="button"
+                class="search-close"
+                id="closeSearch"
+                aria-label="Funga utafutaji">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+            <span class="search-label">
+                Tafuta kwenye Ibn Haico Poetry
+            </span>
+
+            <form id="homeSearchForm">
+
+                <div class="search-input-wrapper">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="search"
+                        id="homeSearchInput"
+                        placeholder="Tafuta shairi, mada au neno..."
+                        autocomplete="off">
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         MOBILE MENU
+    ===================================================== -->
+
+    <div
+        class="mobile-menu-overlay"
+        id="mobileMenuOverlay">
+    </div>
+
+    <aside class="mobile-menu" id="mobileMenu">
+
+        <div class="mobile-menu-header">
+
+            <div class="mobile-menu-brand">
+
+                <span class="mobile-menu-logo">
+                    IH
+                </span>
+
+                <div>
+                    <strong>Ibn Haico</strong>
+                    <small>Poetry Platform</small>
+                </div>
+
+            </div>
+
+            <button
+                type="button"
+                class="mobile-menu-close"
+                id="closeMenu"
+                aria-label="Funga menu">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <div class="mobile-menu-body">
+
+            <nav class="mobile-nav">
+
+                <a
+                    href="index.html"
+                    class="mobile-nav-link">
+
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+
+                </a>
+
+                <a
+                    href="poems.html"
+                    class="mobile-nav-link">
+
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Mashairi</span>
+
+                </a>
+
+                <a
+                    href="categories.html"
+                    class="mobile-nav-link">
+
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Makundi</span>
+
+                </a>
+
+                <a
+                    href="collections.html"
+                    class="mobile-nav-link">
+
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span>Makusanyo</span>
+
+                </a>
+
+                <a
+                    href="about.html"
+                    class="mobile-nav-link">
+
+                    <i class="fa-solid fa-user"></i>
+                    <span>Kuhusu Ibn Haico</span>
+
+                </a>
+
+                <a
+                    href="about-platform.html"
+                    class="mobile-nav-link active">
+
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>Kuhusu Jukwaa</span>
+
+                </a>
+
+                <a
+                    href="contact.html"
+                    class="mobile-nav-link">
+
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>Wasiliana</span>
+
+                </a>
+
+                <a
+                    href="favorites.html"
+                    class="mobile-nav-link">
+
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Vipendwa</span>
+
+                </a>
+
+            </nav>
+
+            <div class="mobile-menu-actions">
+
+                <button
+                    type="button"
+                    class="mobile-action"
+                    id="mobileSearchButton">
+
+                    <span>
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        Tafuta
+                    </span>
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                </button>
+
+                <button
+                    type="button"
+                    class="mobile-action"
+                    id="mobileThemeButton">
+
+                    <span>
+
+                        <i
+                            class="fa-solid fa-moon"
+                            id="mobileThemeIcon">
+                        </i>
+
+                        <span id="mobileThemeText">
+                            Dark Mode
+                        </span>
+
+                    </span>
+
+                    <span
+                        class="theme-status"
+                        id="mobileThemeStatus">
+
+                        Off
+
+                    </span>
+
+                </button>
+
+            </div>
+
+            <div class="mobile-contact-box">
+
+                <small>
+                    Ungana na Ibn Haico
+                </small>
+
+                <a
+                    href="https://wa.me/255718170176"
+                    target="_blank"
+                    rel="noopener">
+
+                    <i class="fa-brands fa-whatsapp"></i>
+                    WhatsApp
+
+                </a>
+
+                <a href="mailto:ayoubhafidhi1@gmail.com">
+
+                    <i class="fa-solid fa-envelope"></i>
+                    Barua Pepe
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="mobile-menu-footer">
+
+            <span>
+                © <span id="mobileYear"></span> Ibn Haico
+            </span>
+
+            <span>
+                Mashairi • Maneno • Maisha
+            </span>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ===================================================== -->
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="platform-hero">
+
+            <div class="platform-container">
+
+                <div class="platform-hero-grid">
+
+                    <div>
+
+                        <span class="platform-badge">
+
+                            <i class="fa-solid fa-feather-pointed"></i>
+
+                            Kuhusu Ibn Haico Poetry
+
+                        </span>
+
+                        <h1>
+
+                            Mahali ambapo
+                            <span>maneno</span>
+                            yanapata sauti.
+
+                        </h1>
+
+                        <p class="platform-hero-description">
+
+                            Ibn Haico Poetry ni jukwaa la kidijitali
+                            lililoundwa kwa ajili ya kuhifadhi,
+                            kusoma, kusikiliza na kugundua mashairi
+                            kwa njia rahisi, ya kisasa na yenye uzoefu
+                            mzuri kwa msomaji.
+
+                        </p>
+
+                        <div class="platform-hero-actions">
+
+                            <a
+                                href="poems.html"
+                                class="platform-btn platform-btn-primary">
+
+                                <i class="fa-solid fa-book-open"></i>
+
+                                Anza Kusoma
+
+                            </a>
+
+                            <a
+                                href="categories.html"
+                                class="platform-btn platform-btn-secondary">
+
+                                <i class="fa-solid fa-layer-group"></i>
+
+                                Gundua Makundi
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- VISUAL -->
+
+                    <div class="platform-visual">
+
+                        <div class="platform-orbit"></div>
+
+                        <div class="platform-floating-card platform-floating-one">
+
+                            <i class="fa-solid fa-headphones"></i>
+
+                            Sauti ya Ibn Haico
+
+                        </div>
+
+                        <div class="platform-main-card">
+
+                            <div class="platform-logo-large">
+                                IH
+                            </div>
+
+                            <h3>
+                                Ibn Haico Poetry
+                            </h3>
+
+                            <p>
+                                Mashairi ya moyo,
+                                maisha na dunia
+                                yanayokuzunguka.
+                            </p>
+
+                        </div>
+
+                        <div class="platform-floating-card platform-floating-two">
+
+                            <i class="fa-solid fa-heart"></i>
+
+                            Hifadhi Mashairi Unayoyapenda
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             MISSION
+        ================================================= -->
+
+        <section class="platform-section">
+
+            <div class="platform-container">
+
+                <div class="platform-section-heading">
+
+                    <span class="eyebrow">
+                        Dhamira Yetu
+                    </span>
+
+                    <h2>
+                        Jukwaa lililojengwa kwa ajili ya nguvu ya maneno.
+                    </h2>
+
+                    <p>
+                        Tunataka ushairi usibaki kwenye karatasi pekee.
+                        Unapaswa kufikika, kusomeka, kusikika na
+                        kuhifadhiwa katika ulimwengu wa kidijitali.
+                    </p>
+
+                </div>
+
+                <div class="platform-mission">
+
+                    <div class="platform-mission-visual">
+
+                        <i class="fa-solid fa-feather-pointed"></i>
+
+                        <h3>
+                            Maneno yanaweza kubeba maisha.
+                        </h3>
+
+                        <p>
+                            Shairi moja linaweza kueleza hisia,
+                            kumbukumbu, maumivu, matumaini au ndoto
+                            ambazo wakati mwingine ni vigumu kueleza
+                            kwa mazungumzo ya kawaida.
+                        </p>
+
+                    </div>
+
+                    <div class="platform-mission-content">
+
+                        <h3>
+                            Kwa nini Ibn Haico Poetry?
+                        </h3>
+
+                        <p>
+                            Jukwaa hili limeundwa kuleta uzoefu
+                            wa ushairi karibu na msomaji. Badala ya
+                            kutafuta mashairi katika sehemu mbalimbali,
+                            msomaji anaweza kuyapata katika mazingira
+                            moja yaliyoandaliwa kwa ajili ya ushairi.
+                        </p>
+
+                        <ul class="platform-check-list">
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>
+                                    Kusoma mashairi kwa urahisi kupitia simu,
+                                    tablet au kompyuta.
+                                </span>
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>
+                                    Kusikiliza mashairi yakisomwa kwa sauti
+                                    ya Ibn Haico.
+                                </span>
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>
+                                    Kugundua mashairi kwa makundi na makusanyo.
+                                </span>
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>
+                                    Kuhifadhi mashairi unayoyapenda kwa urahisi.
+                                </span>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             FEATURES
+        ================================================= -->
+
+        <section class="platform-section alt">
+
+            <div class="platform-container">
+
+                <div class="platform-section-heading">
+
+                    <span class="eyebrow">
+                        Kinachopatikana
+                    </span>
+
+                    <h2>
+                        Zaidi ya ukurasa wa mashairi.
+                    </h2>
+
+                    <p>
+                        Ibn Haico Poetry imeundwa kama uzoefu kamili
+                        wa kidijitali kwa mtu anayependa kusoma,
+                        kusikiliza na kugundua ushairi.
+                    </p>
+
+                </div>
+
+                <div class="platform-features-grid">
+
+                    <article class="platform-feature-card">
+
+                        <div class="platform-feature-icon">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+
+                        <h3>
+                            Maktaba ya Mashairi
+                        </h3>
+
+                        <p>
+                            Soma mashairi mbalimbali yaliyoandaliwa
+                            katika maktaba rahisi kutumia.
+                        </p>
+
+                    </article>
+
+
+                    <article class="platform-feature-card">
+
+                        <div class="platform-feature-icon">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </div>
+
+                        <h3>
+                            Utafutaji
+                        </h3>
+
+                        <p>
+                            Tafuta shairi kwa jina, mada, hisia
+                            au maneno muhimu.
+                        </p>
+
+                    </article>
+
+
+                    <article class="platform-feature-card">
+
+                        <div class="platform-feature-icon">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+
+                        <h3>
+                            Makundi
+                        </h3>
+
+                        <p>
+                            Pata mashairi kwa makundi kama Mapenzi,
+                            Maisha, Hamasa, Hisia na mengine.
+                        </p>
+
+                    </article>
+
+
+                    <article class="platform-feature-card">
+
+                        <div class="platform-feature-icon">
+                            <i class="fa-solid fa-folder-open"></i>
+                        </div>
+
+                        <h3>
+                            Makusanyo
+                        </h3>
+
+                        <p>
+                            Gundua makusanyo maalumu yanayounganisha
+                            mashairi yenye wazo au hisia zinazofanana.
+                        </p>
+
+                    </article>
+
+
+                    <article class="platform-feature-card">
+
+                        <div class="platform-feature-icon">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+
+                        <h3>
+                            Vipendwa
+                        </h3>
+
+                        <p>
+                            Hifadhi mashairi unayoyapenda ili uweze
+                            kuyarejea kwa urahisi.
+                        </p>
+
+                    </article>
+
+
+                    <article class="platform-feature-card">
+
+                        <div class="platform-feature-icon">
+                            <i class="fa-solid fa-moon"></i>
+                        </div>
+
+                        <h3>
+                            Dark & Light Mode
+                        </h3>
+
+                        <p>
+                            Chagua mandhari inayokufaa wakati wa
+                            kusoma mchana au usiku.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             CATEGORIES
+        ================================================= -->
+
+        <section class="platform-section">
+
+            <div class="platform-container">
+
+                <div class="platform-section-heading">
+
+                    <span class="eyebrow">
+                        Makundi ya Mashairi
+                    </span>
+
+                    <h2>
+                        Chagua hisia au mada inayokuita.
+                    </h2>
+
+                    <p>
+                        Mashairi yamepangwa katika makundi mbalimbali
+                        ili kukurahisishia kugundua aina ya maandishi
+                        unayotaka kusoma.
+                    </p>
+
+                </div>
+
+                <div class="platform-category-grid">
+
+                    <a
+                        href="poems.html?category=Mapenzi"
+                        class="platform-category">
+
+                        <i class="fa-solid fa-heart"></i>
+
+                        <strong>
+                            Mapenzi
+                        </strong>
+
+                        <span>
+                            Upendo, mahusiano na moyo.
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="poems.html?category=Maisha"
+                        class="platform-category">
+
+                        <i class="fa-solid fa-seedling"></i>
+
+                        <strong>
+                            Maisha
+                        </strong>
+
+                        <span>
+                            Safari, changamoto na ukuaji.
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="poems.html?category=Hamasa"
+                        class="platform-category">
+
+                        <i class="fa-solid fa-fire"></i>
+
+                        <strong>
+                            Hamasa
+                        </strong>
+
+                        <span>
+                            Ndoto, nguvu na mafanikio.
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="poems.html?category=Hisia"
+                        class="platform-category">
+
+                        <i class="fa-solid fa-heart-pulse"></i>
+
+                        <strong>
+                            Hisia
+                        </strong>
+
+                        <span>
+                            Hisia za ndani na tafakari.
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="poems.html?category=Jamii"
+                        class="platform-category">
+
+                        <i class="fa-solid fa-people-group"></i>
+
+                        <strong>
+                            Jamii
+                        </strong>
+
+                        <span>
+                            Watu, jamii na dunia.
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="poems.html?category=Imani"
+                        class="platform-category">
+
+                        <i class="fa-solid fa-star-and-crescent"></i>
+
+                        <strong>
+                            Imani
+                        </strong>
+
+                        <span>
+                            Tumaini, roho na tafakari.
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="poems.html?category=Ushairi"
+                        class="platform-category">
+
+                        <i class="fa-solid fa-pen-nib"></i>
+
+                        <strong>
+                            Ushairi
+                        </strong>
+
+                        <span>
+                            Kalamu, ubunifu na maandishi.
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="collections.html"
+                        class="platform-category">
+
+                        <i class="fa-solid fa-compass"></i>
+
+                        <strong>
+                            Gundua Zaidi
+                        </strong>
+
+                        <span>
+                            Tazama makusanyo yote.
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             HOW IT WORKS
+        ================================================= -->
+
+        <section class="platform-section alt">
+
+            <div class="platform-container">
+
+                <div class="platform-section-heading">
+
+                    <span class="eyebrow">
+                        Jinsi ya Kutumia
+                    </span>
+
+                    <h2>
+                        Safari yako kwenye jukwaa.
+                    </h2>
+
+                    <p>
+                        Uzoefu wa Ibn Haico Poetry umejengwa kuwa
+                        rahisi kuanzia unapofungua jukwaa mpaka
+                        unapomaliza kusoma au kusikiliza shairi.
+                    </p>
+
+                </div>
+
+                <div class="platform-process">
+
+                    <article class="platform-step">
+
+                        <div class="platform-step-number">
+                            01
+                        </div>
+
+                        <h3>
+                            Tafuta
+                        </h3>
+
+                        <p>
+                            Tumia utafutaji au makundi kupata shairi
+                            linalokuvutia.
+                        </p>
+
+                    </article>
+
+
+                    <article class="platform-step">
+
+                        <div class="platform-step-number">
+                            02
+                        </div>
+
+                        <h3>
+                            Soma
+                        </h3>
+
+                        <p>
+                            Fungua shairi na lisome katika mazingira
+                            yaliyoundwa kwa ajili ya usomaji.
+                        </p>
+
+                    </article>
+
+
+                    <article class="platform-step">
+
+                        <div class="platform-step-number">
+                            03
+                        </div>
+
+                        <h3>
+                            Sikiliza
+                        </h3>
+
+                        <p>
+                            Ikiwa sauti inapatikana, sikiliza shairi
+                            likisomwa na Ibn Haico.
+                        </p>
+
+                    </article>
+
+
+                    <article class="platform-step">
+
+                        <div class="platform-step-number">
+                            04
+                        </div>
+
+                        <h3>
+                            Hifadhi & Shiriki
+                        </h3>
+
+                        <p>
+                            Hifadhi shairi unalolipenda au mshirikishe
+                            mtu mwingine.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             IBN HAICO VOICE
+        ================================================= -->
+
+        <section class="platform-section">
+
+            <div class="platform-container">
+
+                <div class="platform-section-heading">
+
+                    <span class="eyebrow">
+                        Ibn Haico Voice
+                    </span>
+
+                    <h2>
+                        Mashairi hayahitaji kusomwa tu — yanaweza kusikika.
+                    </h2>
+
+                    <p>
+                        Baadhi ya mashairi yanaweza kuwa na rekodi ya
+                        sauti ya Ibn Haico ili msomaji apate uzoefu
+                        wa kipekee zaidi.
+                    </p>
+
+                </div>
+
+                <div class="platform-voice">
+
+                    <div class="platform-voice-card">
+
+                        <i class="fa-solid fa-microphone-lines"></i>
+
+                        <h3>
+                            Sauti ya Mshairi
+                        </h3>
+
+                        <p>
+                            Sikiliza maneno yakitoka kwenye maandishi
+                            na kwenda kwenye sauti. Hii inaleta hisia
+                            tofauti katika namna shairi linavyopokelewa.
+                        </p>
+
+                    </div>
+
+
+                    <div class="platform-voice-info">
+
+                        <h3>
+                            Uzoefu wa kusikiliza
+                        </h3>
+
+                        <p>
+                            Mashairi yenye sauti yana player maalumu
+                            unaokuwezesha kucheza, kusitisha, kubadilisha
+                            kasi ya sauti na kufuatilia maendeleo ya
+                            usikilizaji. Baadhi ya mashairi yanaweza
+                            pia kuwa na muziki wa nyuma wa hiari.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             CUSTOM POETRY SERVICES
+        ================================================= -->
+
+        <section class="platform-section alt">
+
+            <div class="platform-container">
+
+                <div class="platform-section-heading">
+
+                    <span class="eyebrow">
+                        Huduma Maalumu
+                    </span>
+
+                    <h2>
+                        Unahitaji shairi lililoandikwa kwa ajili yako?
+                    </h2>
+
+                    <p>
+                        Jukwaa pia linaweza kukusaidia kupata shairi
+                        maalumu kulingana na wazo, tukio, hisia au
+                        ujumbe unaotaka kuwasilisha.
+                    </p>
+
+                </div>
+
+                <div class="platform-service">
+
+                    <div class="platform-service-item">
+
+                        <i class="fa-solid fa-heart"></i>
+
+                        <strong>
+                            Mapenzi & Mahusiano
+                        </strong>
+
+                    </div>
+
+                    <div class="platform-service-item">
+
+                        <i class="fa-solid fa-graduation-cap"></i>
+
+                        <strong>
+                            Graduation & Mafanikio
+                        </strong>
+
+                    </div>
+
+                    <div class="platform-service-item">
+
+                        <i class="fa-solid fa-calendar-days"></i>
+
+                        <strong>
+                            Matukio & Sherehe
+                        </strong>
+
+                    </div>
+
+                    <div class="platform-service-item">
+
+                        <i class="fa-solid fa-briefcase"></i>
+
+                        <strong>
+                            Biashara & Brand
+                        </strong>
+
+                    </div>
+
+                    <div class="platform-service-item">
+
+                        <i class="fa-solid fa-people-group"></i>
+
+                        <strong>
+                            Jamii & Ujumbe
+                        </strong>
+
+                    </div>
+
+                    <div class="platform-service-item">
+
+                        <i class="fa-solid fa-pen-fancy"></i>
+
+                        <strong>
+                            Ubunifu wa Maandishi
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             FUTURE VISION
+        ================================================= -->
+
+        <section class="platform-section">
+
+            <div class="platform-container">
+
+                <div class="platform-vision">
+
+                    <div class="platform-section-heading">
+
+                        <span class="eyebrow">
+                            Maono ya Baadaye
+                        </span>
+
+                        <h2>
+                            Kujenga nyumba ya ushairi katika ulimwengu wa kidijitali.
+                        </h2>
+
+                    </div>
+
+                    <p>
+                        Ibn Haico Poetry inalenga kukua zaidi ya kuwa
+                        sehemu ya kusoma mashairi. Maono ni kujenga
+                        jukwaa lenye maktaba kubwa ya mashairi,
+                        vitabu vya mashairi, ushairi wa sauti,
+                        makusanyo maalumu na uzoefu bora zaidi
+                        kwa wasomaji wa Kiswahili.
+                    </p>
+
+                    <div class="platform-vision-points">
+
+                        <span>
+                            <i class="fa-solid fa-book"></i>
+                            Vitabu vya Mashairi
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-headphones"></i>
+                            Audio Poetry
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-layer-group"></i>
+                            Makusanyo
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-mobile-screen"></i>
+                            Mobile Experience
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-globe"></i>
+                            Wasomaji Zaidi
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             CTA
+        ================================================= -->
+
+        <section class="platform-cta">
+
+            <div class="platform-container">
+
+                <div class="platform-cta-box">
+
+                    <h2>
+                        Kuna shairi linakusubiri.
+                    </h2>
+
+                    <p>
+                        Ingia kwenye maktaba ya Ibn Haico Poetry,
+                        chagua unachopenda, soma, sikiliza na
+                        shiriki nguvu ya maneno.
+                    </p>
+
+                    <div class="platform-cta-actions">
+
+                        <a
+                            href="poems.html"
+                            class="platform-btn platform-btn-primary">
+
+                            <i class="fa-solid fa-book-open"></i>
+
+                            Soma Mashairi
+
+                        </a>
+
+                        <a
+                            href="contact.html"
+                            class="platform-btn platform-btn-secondary">
+
+                            <i class="fa-solid fa-feather-pointed"></i>
+
+                            Omba Shairi Maalumu
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+    ===================================================== -->
+
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="site-brand">
+
+                    <span class="brand-logo">
+                        IH
+                    </span>
+
+                    <span class="brand-text">
+
+                        <strong>Ibn Haico</strong>
+
+                        <small>
+                            Poetry Platform
+                        </small>
+
+                    </span>
+
+                </a>
+
+                <p>
+                    Mahali ambapo maneno yanapata sauti,
+                    hisia zinapata nafasi na mashairi
+                    yanaendelea kuishi.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h4>
+                    Jukwaa
+                </h4>
+
+                <a href="poems.html">
+                    Mashairi
+                </a>
+
+                <a href="categories.html">
+                    Makundi
+                </a>
+
+                <a href="collections.html">
+                    Makusanyo
+                </a>
+
+                <a href="favorites.html">
+                    Vipendwa
+                </a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h4>
+                    Kuhusu
+                </h4>
+
+                <a href="about.html">
+                    Kuhusu Ibn Haico
+                </a>
+
+                <a href="about-platform.html">
+                    Kuhusu Jukwaa
+                </a>
+
+                <a href="contact.html">
+                    Wasiliana Nasi
+                </a>
+
+                <a href="privacy.html">
+                    Faragha
+                </a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h4>
+                    Mawasiliano
+                </h4>
+
+                <a href="https://wa.me/255718170176"
+                   target="_blank"
+                   rel="noopener">
+
+                    <i class="fa-brands fa-whatsapp"></i>
+                    WhatsApp
+
+                </a>
+
+                <a href="mailto:ayoubhafidhi1@gmail.com">
+
+                    <i class="fa-solid fa-envelope"></i>
+                    Email
+
+                </a>
+
+                <a href="tel:+255718170176">
+
+                    <i class="fa-solid fa-phone"></i>
+                    +255 718 170 176
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <span>
+                © <span id="footerYear"></span>
+                Ibn Haico Poetry.
+                Haki zote zimehifadhiwa.
+            </span>
+
+            <span>
+                Mashairi • Maneno • Maisha
+            </span>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================================
+         TOAST
+    ===================================================== -->
+
+    <div
+        class="toast"
+        id="toast"
+        aria-live="polite">
+    </div>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ===================================================== -->
+
+    <script src="js/poems.js"></script>
+
+    <script src="js/app.js"></script>
+
+    <script src="js/player.js"></script>
+
+    <script src="js/search.js"></script>
+
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            /* Footer year */
+            const footerYear =
+                document.getElementById("footerYear");
+
+            const mobileYear =
+                document.getElementById("mobileYear");
+
+            const year = new Date().getFullYear();
+
+            if (footerYear) {
+                footerYear.textContent = year;
+            }
+
+            if (mobileYear) {
+                mobileYear.textContent = year;
+            }
+
+
+            /* Smooth scrolling */
+            document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+
+                link.addEventListener("click", function (event) {
+
+                    const targetId =
+                        this.getAttribute("href");
+
+                    if (!targetId || targetId === "#") {
+                        return;
+                    }
+
+                    const target =
+                        document.querySelector(targetId);
+
+                    if (!target) {
+                        return;
+                    }
+
+                    event.preventDefault();
+
+                    target.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start"
+                    });
+
+                });
+
+            });
+
+        });
+
+    </script>
+
+
+<!-- Supabase integration: configure js/supabase-config.js first -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/supabase-integration.js"></script>
+</body>
+</html>

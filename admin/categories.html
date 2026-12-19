@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Categories | HAICO POETRY Admin</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6c5ce7;
+            --primary-dark: #5544d4;
+            --secondary: #8e7dff;
+
+            --bg: #f5f6fa;
+            --card: #ffffff;
+
+            --text: #1f2937;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+
+            --success: #16a34a;
+            --danger: #dc2626;
+            --warning: #d97706;
+
+            --sidebar: #17142b;
+            --sidebar-hover: #252041;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        input,
+        textarea {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 260px;
+            height: 100vh;
+            background: var(--sidebar);
+            color: white;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            transition: transform .3s ease;
+        }
+
+        .brand {
+            height: 76px;
+            display: flex;
+            align-items: center;
+            padding: 0 22px;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(
+                135deg,
+                var(--primary),
+                var(--secondary)
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+        }
+
+        .brand-text h2 {
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .brand-text span {
+            display: block;
+            color: #aaa6c7;
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        .sidebar-profile {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+        }
+
+        .profile-image {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+            margin-right: 11px;
+        }
+
+        .profile-info strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .profile-info span {
+            display: block;
+            color: #aaa6c7;
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        .nav-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 12px;
+        }
+
+        .nav-title {
+            color: #77728f;
+            font-size: 10px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 8px 12px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            margin-bottom: 4px;
+            border-radius: 10px;
+            color: #b9b5cd;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .nav-link i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .nav-link:hover {
+            background: var(--sidebar-hover);
+            color: white;
+        }
+
+        .nav-link.active {
+            background: linear-gradient(
+                135deg,
+                var(--primary),
+                var(--secondary)
+            );
+            color: white;
+        }
+
+        .sidebar-bottom {
+            padding: 15px;
+            border-top: 1px solid rgba(255,255,255,.08);
+        }
+
+        .view-site {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px;
+            border-radius: 10px;
+            background: rgba(255,255,255,.07);
+            color: #ddd9ed;
+            font-size: 12px;
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 260px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 2500;
+            height: 76px;
+            background: rgba(255,255,255,.96);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 28px;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .page-title h1 {
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .page-title p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        .top-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 13px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .top-link:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .menu-button {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: 10px;
+            background: var(--primary);
+            color: white;
+            font-size: 18px;
+            position: relative;
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.55);
+            z-index: 1500;
+            display: none;
+        }
+
+        .sidebar-overlay.show {
+            display: block;
+        }
+
+        /* CONTENT */
+
+        .content {
+            padding: 28px;
+            max-width: 1450px;
+            margin: auto;
+        }
+
+        .top-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .section-heading h2 {
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 9px;
+            padding: 11px 15px;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-light {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .btn-edit {
+            background: #ede9fe;
+            color: var(--primary);
+        }
+
+        .btn-delete {
+            background: #fee2e2;
+            color: var(--danger);
+        }
+
+        /* SEARCH */
+
+        .toolbar {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 15px;
+            margin-bottom: 18px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .search-box {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .search-input {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 11px 13px 11px 38px;
+            outline: none;
+            font-size: 12px;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+        }
+
+        .status-filter {
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 11px 12px;
+            outline: none;
+            font-size: 12px;
+            background: white;
+        }
+
+        /* STATS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 17px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .stat-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 11px;
+            background: #ede9fe;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stat-info span {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .stat-info strong {
+            display: block;
+            font-size: 20px;
+            margin-top: 2px;
+        }
+
+        /* TABLE */
+
+        .table-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th {
+            text-align: left;
+            padding: 14px 16px;
+            background: #fafafa;
+            border-bottom: 1px solid var(--border);
+            font-size: 10px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        td {
+            padding: 15px 16px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 12px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .category-cell {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .category-icon {
+            width: 39px;
+            height: 39px;
+            border-radius: 10px;
+            background: #ede9fe;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .category-name {
+            font-weight: 700;
+        }
+
+        .category-desc {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 8px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .badge-active {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .badge-inactive {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .icon-btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* EMPTY */
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            display: none;
+        }
+
+        .empty-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            background: #ede9fe;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .empty-state h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* MODAL */
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.55);
+            z-index: 6000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 20px 60px rgba(0,0,0,.25);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            font-size: 17px;
+        }
+
+        .close-modal {
+            width: 34px;
+            height: 34px;
+            border: none;
+            border-radius: 8px;
+            background: #f3f4f6;
+            color: #555;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .input,
+        .textarea {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 11px 12px;
+            outline: none;
+            font-size: 12px;
+        }
+
+        .input:focus,
+        .textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 9px;
+            margin-top: 20px;
+        }
+
+        /* TOAST */
+
+        .toast {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 7000;
+            min-width: 280px;
+            max-width: 400px;
+            background: #17142b;
+            color: white;
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            gap: 11px;
+            transform: translateY(130px);
+            opacity: 0;
+            pointer-events: none;
+            transition: .3s;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast i {
+            color: #7ee2a5;
+        }
+
+        .toast strong {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 3px;
+        }
+
+        .toast span {
+            color: #c9c5d7;
+            font-size: 10px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:900px) {
+
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .menu-button {
+                display: flex;
+            }
+
+            .topbar {
+                padding: 0 18px;
+            }
+
+            .content {
+                padding: 20px 18px;
+            }
+        }
+
+        @media(max-width:700px) {
+
+            .page-title h1 {
+                font-size: 17px;
+            }
+
+            .page-title p {
+                display: none;
+            }
+
+            .top-link span {
+                display: none;
+            }
+
+            .top-link {
+                width: 40px;
+                height: 40px;
+                justify-content: center;
+                padding: 0;
+            }
+
+            .content {
+                padding: 16px 12px 30px;
+            }
+
+            .top-actions {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .top-actions .btn {
+                width: 100%;
+            }
+
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .toast {
+                left: 12px;
+                right: 12px;
+                bottom: 12px;
+                min-width: auto;
+            }
+        }
+
+        @media(max-width:430px) {
+
+            .content {
+                padding-left: 9px;
+                padding-right: 9px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            <i class="fa-solid fa-feather-pointed"></i>
+        </div>
+
+        <div class="brand-text">
+            <h2>HAICO POETRY</h2>
+            <span>ADMIN PORTAL</span>
+        </div>
+
+    </div>
+
+
+    <div class="sidebar-profile">
+
+        <img
+            src="assets/images/ibn-haico.jpeg"
+            alt="Admin"
+            class="profile-image"
+        >
+
+        <div class="profile-info">
+            <strong>HAICO Admin</strong>
+            <span>Administrator</span>
+        </div>
+
+    </div>
+
+
+    <div class="nav-container">
+
+        <div class="nav-title">
+            Main Menu
+        </div>
+
+        <a href="dashboard.html" class="nav-link">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="poems.html" class="nav-link">
+            <i class="fa-solid fa-feather"></i>
+            <span>Poems</span>
+        </a>
+
+        <a href="categories.html" class="nav-link active">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Categories</span>
+        </a>
+
+        <a href="authors.html" class="nav-link">
+            <i class="fa-solid fa-user-pen"></i>
+            <span>Authors</span>
+        </a>
+
+        <a href="featured.html" class="nav-link">
+            <i class="fa-solid fa-star"></i>
+            <span>Featured</span>
+        </a>
+
+
+        <div class="nav-title">
+            Management
+        </div>
+
+        <a href="users.html" class="nav-link">
+            <i class="fa-solid fa-users"></i>
+            <span>Users</span>
+        </a>
+
+        <a href="requests.html" class="nav-link">
+            <i class="fa-solid fa-inbox"></i>
+            <span>Requests</span>
+        </a>
+
+        <a href="comments.html" class="nav-link">
+            <i class="fa-solid fa-comments"></i>
+            <span>Comments</span>
+        </a>
+
+        <a href="notifications.html" class="nav-link">
+            <i class="fa-solid fa-bell"></i>
+            <span>Notifications</span>
+        </a>
+
+
+        <div class="nav-title">
+            System
+        </div>
+
+        <a href="reports.html" class="nav-link">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Reports</span>
+        </a>
+
+        <a href="settings.html" class="nav-link">
+            <i class="fa-solid fa-gear"></i>
+            <span>Settings</span>
+        </a>
+
+    </div>
+
+
+    <div class="sidebar-bottom">
+
+        <a
+            href="https://mrhaico.github.io/haico-poetry/"
+            target="_blank"
+            class="view-site"
+        >
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            View Public Site
+        </a>
+
+    </div>
+
+</aside>
+
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+<!-- MAIN -->
+
+<main class="main">
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+
+            <button
+                class="menu-button"
+                id="menuButton"
+                aria-label="Open menu"
+            >
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="page-title">
+
+                <h1>Categories</h1>
+
+                <p>
+                    Manage poetry categories
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <a
+            href="https://mrhaico.github.io/haico-poetry/"
+            target="_blank"
+            class="top-link"
+        >
+            <i class="fa-solid fa-globe"></i>
+            <span>View Site</span>
+        </a>
+
+    </header>
+
+
+    <section class="content">
+
+        <!-- HEADER -->
+
+        <div class="top-actions">
+
+            <div class="section-heading">
+
+                <h2>Poetry Categories</h2>
+
+                <p>
+                    Create and organize categories for poems.
+                </p>
+
+            </div>
+
+
+            <button
+                class="btn btn-primary"
+                id="addCategoryButton"
+            >
+                <i class="fa-solid fa-plus"></i>
+                Add Category
+            </button>
+
+        </div>
+
+
+        <!-- STATS -->
+
+        <div class="stats">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+
+                <div class="stat-info">
+                    <span>Total Categories</span>
+                    <strong id="totalCategories">0</strong>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+
+                <div class="stat-info">
+                    <span>Active Categories</span>
+                    <strong id="activeCategories">0</strong>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-feather"></i>
+                </div>
+
+                <div class="stat-info">
+                    <span>Total Poems</span>
+                    <strong id="totalPoems">0</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TOOLBAR -->
+
+        <div class="toolbar">
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-search"></i>
+
+                <input
+                    type="text"
+                    class="search-input"
+                    id="searchInput"
+                    placeholder="Search categories..."
+                >
+
+            </div>
+
+
+            <select
+                class="status-filter"
+                id="statusFilter"
+            >
+
+                <option value="all">
+                    All Status
+                </option>
+
+                <option value="active">
+                    Active
+                </option>
+
+                <option value="inactive">
+                    Inactive
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- TABLE -->
+
+        <div class="table-card">
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Category
+                            </th>
+
+                            <th>
+                                Poems
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Created
+                            </th>
+
+                            <th>
+                                Actions
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="categoryTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+
+            <div
+                class="empty-state"
+                id="emptyState"
+            >
+
+                <div class="empty-icon">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+
+                <h3>
+                    No Categories Found
+                </h3>
+
+                <p>
+                    Add your first poetry category to get started.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- CATEGORY MODAL -->
+
+<div class="modal" id="categoryModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <h2 id="modalTitle">
+                Add Category
+            </h2>
+
+            <button
+                class="close-modal"
+                id="closeModal"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="categoryName">
+                Category Name
+            </label>
+
+            <input
+                type="text"
+                id="categoryName"
+                class="input"
+                placeholder="e.g. Love"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="categoryDescription">
+                Description
+            </label>
+
+            <textarea
+                id="categoryDescription"
+                class="textarea"
+                placeholder="Describe this poetry category..."
+            ></textarea>
+
+        </div>
+
+
+        <div class="modal-footer">
+
+            <button
+                class="btn btn-light"
+                id="cancelModal"
+            >
+                Cancel
+            </button>
+
+            <button
+                class="btn btn-primary"
+                id="saveCategory"
+            >
+                <i class="fa-solid fa-save"></i>
+                Save Category
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div class="toast" id="toast">
+
+    <i class="fa-solid fa-circle-check"></i>
+
+    <div>
+
+        <strong id="toastTitle">
+            Success
+        </strong>
+
+        <span id="toastMessage">
+            Action completed.
+        </span>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    /* SIDEBAR */
+
+    const sidebar =
+        document.getElementById("sidebar");
+
+    const overlay =
+        document.getElementById("sidebarOverlay");
+
+    const menuButton =
+        document.getElementById("menuButton");
+
+
+    function openSidebar() {
+
+        sidebar.classList.add("open");
+        overlay.classList.add("show");
+
+        menuButton.innerHTML =
+            '<i class="fa-solid fa-xmark"></i>';
+
+        menuButton.setAttribute(
+            "aria-label",
+            "Close menu"
+        );
+
+    }
+
+
+    function closeSidebar() {
+
+        sidebar.classList.remove("open");
+        overlay.classList.remove("show");
+
+        menuButton.innerHTML =
+            '<i class="fa-solid fa-bars"></i>';
+
+        menuButton.setAttribute(
+            "aria-label",
+            "Open menu"
+        );
+
+    }
+
+
+    menuButton.addEventListener(
+        "click",
+        function() {
+
+            if (
+                sidebar.classList.contains("open")
+            ) {
+                closeSidebar();
+            } else {
+                openSidebar();
+            }
+
+        }
+    );
+
+
+    overlay.addEventListener(
+        "click",
+        closeSidebar
+    );
+
+
+    /* DATA */
+
+    let categories = [
+
+        {
+            id: 1,
+            name: "Love",
+            description: "Poems about love and relationships.",
+            poems: 0,
+            status: "active",
+            created: "15 Sep 2026"
+        },
+
+        {
+            id: 2,
+            name: "Life",
+            description: "Poems about life, experiences and journeys.",
+            poems: 0,
+            status: "active",
+            created: "15 Sep 2026"
+        },
+
+        {
+            id: 3,
+            name: "Motivation",
+            description: "Poems that inspire and encourage.",
+            poems: 0,
+            status: "active",
+            created: "15 Sep 2026"
+        },
+
+        {
+            id: 4,
+            name: "Sadness",
+            description: "Poems expressing emotions and sadness.",
+            poems: 0,
+            status: "active",
+            created: "15 Sep 2026"
+        },
+
+        {
+            id: 5,
+            name: "Friendship",
+            description: "Poems about friendship and connection.",
+            poems: 0,
+            status: "active",
+            created: "15 Sep 2026"
+        },
+
+        {
+            id: 6,
+            name: "Inspiration",
+            description: "Creative and inspirational poetry.",
+            poems: 0,
+            status: "active",
+            created: "15 Sep 2026"
+        }
+
+    ];
+
+
+    let editingId = null;
+
+
+    /* ELEMENTS */
+
+    const tableBody =
+        document.getElementById(
+            "categoryTableBody"
+        );
+
+    const emptyState =
+        document.getElementById(
+            "emptyState"
+        );
+
+    const searchInput =
+        document.getElementById(
+            "searchInput"
+        );
+
+    const statusFilter =
+        document.getElementById(
+            "statusFilter"
+        );
+
+
+    /* RENDER */
+
+    function renderCategories() {
+
+        const search =
+            searchInput.value
+                .toLowerCase()
+                .trim();
+
+        const status =
+            statusFilter.value;
+
+
+        const filtered =
+            categories.filter(function(category) {
+
+                const matchesSearch =
+                    category.name
+                        .toLowerCase()
+                        .includes(search) ||
+                    category.description
+                        .toLowerCase()
+                        .includes(search);
+
+
+                const matchesStatus =
+                    status === "all" ||
+                    category.status === status;
+
+
+                return (
+                    matchesSearch &&
+                    matchesStatus
+                );
+
+            });
+
+
+        tableBody.innerHTML = "";
+
+
+        if (filtered.length === 0) {
+
+            emptyState.style.display =
+                "block";
+
+            updateStats();
+
+            return;
+
+        }
+
+
+        emptyState.style.display =
+            "none";
+
+
+        filtered.forEach(function(category) {
+
+            const row =
+                document.createElement("tr");
+
+
+            row.innerHTML = `
+
+                <td>
+
+                    <div class="category-cell">
+
+                        <div class="category-icon">
+
+                            <i class="fa-solid fa-layer-group"></i>
+
+                        </div>
+
+                        <div>
+
+                            <div class="category-name">
+                                ${escapeHTML(category.name)}
+                            </div>
+
+                            <div class="category-desc">
+                                ${escapeHTML(category.description)}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </td>
+
+
+                <td>
+                    ${category.poems}
+                </td>
+
+
+                <td>
+
+                    <span class="badge ${
+                        category.status === "active"
+                        ? "badge-active"
+                        : "badge-inactive"
+                    }">
+
+                        ${
+                            category.status === "active"
+                            ? "Active"
+                            : "Inactive"
+                        }
+
+                    </span>
+
+                </td>
+
+
+                <td>
+                    ${category.created}
+                </td>
+
+
+                <td>
+
+                    <div class="actions">
+
+                        <button
+                            class="icon-btn btn-edit"
+                            title="Edit"
+                            onclick="editCategory(${category.id})"
+                        >
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+
+                        <button
+                            class="icon-btn btn-delete"
+                            title="Delete"
+                            onclick="deleteCategory(${category.id})"
+                        >
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+
+                    </div>
+
+                </td>
+
+            `;
+
+
+            tableBody.appendChild(row);
+
+        });
+
+
+        updateStats();
+
+    }
+
+
+    /* ESCAPE HTML */
+
+    function escapeHTML(value) {
+
+        return String(value)
+            .replace(/&/g,"&amp;")
+            .replace(/</g,"&lt;")
+            .replace(/>/g,"&gt;")
+            .replace(/"/g,"&quot;")
+            .replace(/'/g,"&#039;");
+
+    }
+
+
+    /* STATS */
+
+    function updateStats() {
+
+        const total =
+            categories.length;
+
+        const active =
+            categories.filter(
+                category =>
+                    category.status === "active"
+            ).length;
+
+        const poems =
+            categories.reduce(
+                (sum, category) =>
+                    sum + category.poems,
+                0
+            );
+
+
+        document.getElementById(
+            "totalCategories"
+        ).textContent = total;
+
+
+        document.getElementById(
+            "activeCategories"
+        ).textContent = active;
+
+
+        document.getElementById(
+            "totalPoems"
+        ).textContent = poems;
+
+    }
+
+
+    /* SEARCH */
+
+    searchInput.addEventListener(
+        "input",
+        renderCategories
+    );
+
+
+    statusFilter.addEventListener(
+        "change",
+        renderCategories
+    );
+
+
+    /* MODAL */
+
+    const modal =
+        document.getElementById(
+            "categoryModal"
+        );
+
+    const modalTitle =
+        document.getElementById(
+            "modalTitle"
+        );
+
+    const categoryName =
+        document.getElementById(
+            "categoryName"
+        );
+
+    const categoryDescription =
+        document.getElementById(
+            "categoryDescription"
+        );
+
+
+    function openModal() {
+
+        editingId = null;
+
+        modalTitle.textContent =
+            "Add Category";
+
+        categoryName.value = "";
+
+        categoryDescription.value = "";
+
+        modal.classList.add("show");
+
+        setTimeout(function() {
+            categoryName.focus();
+        },100);
+
+    }
+
+
+    function closeModal() {
+
+        modal.classList.remove("show");
+
+    }
+
+
+    document.getElementById(
+        "addCategoryButton"
+    ).addEventListener(
+        "click",
+        openModal
+    );
+
+
+    document.getElementById(
+        "closeModal"
+    ).addEventListener(
+        "click",
+        closeModal
+    );
+
+
+    document.getElementById(
+        "cancelModal"
+    ).addEventListener(
+        "click",
+        closeModal
+    );
+
+
+    modal.addEventListener(
+        "click",
+        function(event) {
+
+            if (event.target === modal) {
+                closeModal();
+            }
+
+        }
+    );
+
+
+    /* EDIT */
+
+    function editCategory(id) {
+
+        const category =
+            categories.find(
+                item => item.id === id
+            );
+
+        if (!category) return;
+
+
+        editingId = id;
+
+        modalTitle.textContent =
+            "Edit Category";
+
+        categoryName.value =
+            category.name;
+
+        categoryDescription.value =
+            category.description;
+
+        modal.classList.add("show");
+
+    }
+
+
+    /* SAVE */
+
+    document.getElementById(
+        "saveCategory"
+    ).addEventListener(
+        "click",
+        function() {
+
+            const name =
+                categoryName.value.trim();
+
+            const description =
+                categoryDescription.value.trim();
+
+
+            if (!name) {
+
+                showToast(
+                    "Missing Name",
+                    "Please enter a category name."
+                );
+
+                categoryName.focus();
+
+                return;
+
+            }
+
+
+            if (editingId !== null) {
+
+                const category =
+                    categories.find(
+                        item =>
+                            item.id === editingId
+                    );
+
+                category.name =
+                    name;
+
+                category.description =
+                    description;
+
+
+                showToast(
+                    "Category Updated",
+                    "Category has been updated."
+                );
+
+            } else {
+
+                categories.push({
+
+                    id: Date.now(),
+
+                    name: name,
+
+                    description:
+                        description ||
+                        "Poetry category.",
+
+                    poems: 0,
+
+                    status: "active",
+
+                    created:
+                        new Date()
+                            .toLocaleDateString(
+                                "en-GB",
+                                {
+                                    day: "2-digit",
+                                    month: "short",
+                                    year: "numeric"
+                                }
+                            )
+
+                });
+
+
+                showToast(
+                    "Category Added",
+                    "New category has been created."
+                );
+
+            }
+
+
+            closeModal();
+
+            renderCategories();
+
+        }
+    );
+
+
+    /* DELETE */
+
+    function deleteCategory(id) {
+
+        const category =
+            categories.find(
+                item => item.id === id
+            );
+
+        if (!category) return;
+
+
+        const confirmed =
+            confirm(
+                `Delete "${category.name}" category?`
+            );
+
+
+        if (!confirmed) return;
+
+
+        categories =
+            categories.filter(
+                item => item.id !== id
+            );
+
+
+        renderCategories();
+
+
+        showToast(
+            "Category Deleted",
+            "Category has been removed."
+        );
+
+    }
+
+
+    /* TOAST */
+
+    let toastTimer;
+
+
+    function showToast(
+        title,
+        message
+    ) {
+
+        document.getElementById(
+            "toastTitle"
+        ).textContent = title;
+
+        document.getElementById(
+            "toastMessage"
+        ).textContent = message;
+
+
+        const toast =
+            document.getElementById(
+                "toast"
+            );
+
+
+        toast.classList.add("show");
+
+
+        clearTimeout(toastTimer);
+
+
+        toastTimer =
+            setTimeout(
+                function() {
+
+                    toast.classList.remove(
+                        "show"
+                    );
+
+                },
+                3500
+            );
+
+    }
+
+
+    /* INITIAL */
+
+    renderCategories();
+
+</script>
+
+
+<!-- Supabase integration: configure js/supabase-config.js first -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-config.js"></script>
+<script src="../js/supabase-integration.js"></script>
+</body>
+</html>

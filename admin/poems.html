@@ -1,0 +1,2202 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Poems | HAICO Poetry Admin</title>
+
+<meta name="description"
+      content="Manage poems on HAICO Poetry Admin Portal.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet">
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+    /* ================= RESET ================= */
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: "Inter", sans-serif;
+        background: #f5f7fb;
+        color: #172033;
+        min-height: 100vh;
+    }
+
+    button,
+    input,
+    select {
+        font-family: inherit;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+
+    /* ================= SIDEBAR ================= */
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 260px;
+        height: 100vh;
+
+        background: #111827;
+        color: #fff;
+
+        z-index: 1000;
+
+        overflow-y: auto;
+
+        transition: transform .3s ease;
+    }
+
+    .brand {
+        height: 75px;
+
+        display: flex;
+        align-items: center;
+
+        padding: 0 22px;
+
+        border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .brand-icon {
+        width: 40px;
+        height: 40px;
+
+        border-radius: 12px;
+
+        background: #fff;
+        color: #111827;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        font-weight: 800;
+
+        margin-right: 12px;
+    }
+
+    .brand-text h2 {
+        font-size: 16px;
+        font-weight: 800;
+    }
+
+    .brand-text span {
+        display: block;
+
+        font-size: 11px;
+
+        color: #9ca3af;
+
+        margin-top: 2px;
+    }
+
+
+    /* ================= NAVIGATION ================= */
+
+    .nav-section {
+        padding: 20px 14px 8px;
+
+        color: #6b7280;
+
+        font-size: 11px;
+        font-weight: 700;
+
+        text-transform: uppercase;
+    }
+
+    .nav-link {
+        display: flex;
+        align-items: center;
+
+        gap: 13px;
+
+        padding: 12px 14px;
+
+        margin: 3px 10px;
+
+        border-radius: 10px;
+
+        color: #cbd5e1;
+
+        font-size: 13px;
+        font-weight: 500;
+
+        transition: .2s;
+    }
+
+    .nav-link i {
+        width: 18px;
+        text-align: center;
+    }
+
+    .nav-link:hover {
+        background: rgba(255,255,255,.07);
+        color: #fff;
+    }
+
+    .nav-link.active {
+        background: #fff;
+        color: #111827;
+        font-weight: 700;
+    }
+
+
+    /* ================= SIDEBAR PROFILE ================= */
+
+    .sidebar-profile {
+        margin: 18px 14px;
+
+        padding: 14px;
+
+        border-top: 1px solid rgba(255,255,255,.08);
+
+        display: flex;
+        align-items: center;
+
+        gap: 10px;
+    }
+
+    .sidebar-profile img {
+        width: 40px;
+        height: 40px;
+
+        object-fit: cover;
+
+        border-radius: 50%;
+    }
+
+    .sidebar-profile strong {
+        display: block;
+
+        font-size: 12px;
+    }
+
+    .sidebar-profile span {
+        display: block;
+
+        font-size: 10px;
+
+        color: #9ca3af;
+
+        margin-top: 3px;
+    }
+
+
+    /* ================= OVERLAY ================= */
+
+    .sidebar-overlay {
+        position: fixed;
+
+        inset: 0;
+
+        background: rgba(0,0,0,.5);
+
+        z-index: 900;
+
+        opacity: 0;
+
+        visibility: hidden;
+
+        transition: .3s;
+    }
+
+    .sidebar-overlay.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+
+    /* ================= MAIN ================= */
+
+    .main {
+        margin-left: 260px;
+
+        min-height: 100vh;
+    }
+
+
+    /* ================= TOPBAR ================= */
+
+    .topbar {
+        height: 75px;
+
+        background: #fff;
+
+        border-bottom: 1px solid #e5e7eb;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        padding: 0 28px;
+
+        position: sticky;
+
+        top: 0;
+
+        /*
+         * Important:
+         * This keeps the mobile menu button
+         * above the sidebar.
+         */
+        z-index: 2500;
+    }
+
+    .topbar-left {
+        display: flex;
+        align-items: center;
+
+        gap: 15px;
+    }
+
+    .topbar-left h1 {
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    .topbar-left p {
+        color: #6b7280;
+
+        font-size: 12px;
+
+        margin-top: 3px;
+    }
+
+
+    /* ================= MOBILE MENU BUTTON ================= */
+
+    .menu-button {
+        display: none;
+
+        position: relative;
+
+        z-index: 3000;
+
+        border: none;
+
+        background: #111827;
+
+        color: #fff;
+
+        width: 42px;
+        height: 42px;
+
+        min-width: 42px;
+
+        border-radius: 10px;
+
+        cursor: pointer;
+
+        font-size: 18px;
+
+        align-items: center;
+        justify-content: center;
+
+        box-shadow:
+            0 4px 12px rgba(0,0,0,.15);
+
+        transition:
+            background .2s ease,
+            transform .2s ease;
+    }
+
+    .menu-button:hover {
+        background: #1f2937;
+    }
+
+    .menu-button:active {
+        transform: scale(.95);
+    }
+
+    .menu-button i {
+        pointer-events: none;
+    }
+
+
+    /* ================= VIEW SITE ================= */
+
+    .view-site {
+        display: flex;
+        align-items: center;
+
+        gap: 8px;
+
+        padding: 10px 14px;
+
+        border: 1px solid #e5e7eb;
+
+        border-radius: 9px;
+
+        color: #374151;
+
+        font-size: 12px;
+        font-weight: 600;
+
+        background: #fff;
+    }
+
+    .view-site:hover {
+        background: #f9fafb;
+    }
+
+
+    /* ================= CONTENT ================= */
+
+    .content {
+        padding: 28px;
+    }
+
+
+    /* ================= PAGE HEADING ================= */
+
+    .page-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+
+        gap: 20px;
+
+        margin-bottom: 25px;
+    }
+
+    .page-heading h2 {
+        font-size: 25px;
+        font-weight: 800;
+    }
+
+    .page-heading p {
+        color: #6b7280;
+
+        font-size: 13px;
+
+        margin-top: 6px;
+    }
+
+    .add-btn {
+        border: none;
+
+        background: #111827;
+
+        color: #fff;
+
+        padding: 12px 17px;
+
+        border-radius: 10px;
+
+        font-size: 13px;
+        font-weight: 700;
+
+        cursor: pointer;
+
+        display: flex;
+        align-items: center;
+
+        gap: 8px;
+    }
+
+    .add-btn:hover {
+        background: #1f2937;
+    }
+
+
+    /* ================= STATS ================= */
+
+    .stats {
+        display: grid;
+
+        grid-template-columns:
+            repeat(4, 1fr);
+
+        gap: 16px;
+
+        margin-bottom: 22px;
+    }
+
+    .stat-card {
+        background: #fff;
+
+        border: 1px solid #e5e7eb;
+
+        border-radius: 14px;
+
+        padding: 18px;
+    }
+
+    .stat-top {
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+    }
+
+    .stat-icon {
+        width: 42px;
+        height: 42px;
+
+        border-radius: 10px;
+
+        background: #f3f4f6;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .stat-card h3 {
+        margin-top: 15px;
+
+        font-size: 25px;
+    }
+
+    .stat-card p {
+        color: #6b7280;
+
+        font-size: 12px;
+
+        margin-top: 4px;
+    }
+
+
+    /* ================= TOOLBAR ================= */
+
+    .toolbar {
+        background: #fff;
+
+        border: 1px solid #e5e7eb;
+
+        border-radius: 14px;
+
+        padding: 16px;
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 12px;
+
+        margin-bottom: 18px;
+
+        flex-wrap: wrap;
+    }
+
+    .search-box {
+        position: relative;
+
+        flex: 1;
+
+        min-width: 220px;
+    }
+
+    .search-box i {
+        position: absolute;
+
+        left: 13px;
+        top: 50%;
+
+        transform: translateY(-50%);
+
+        color: #9ca3af;
+
+        font-size: 13px;
+    }
+
+    .search-box input {
+        width: 100%;
+
+        height: 42px;
+
+        padding:
+            0 14px 0 38px;
+
+        border: 1px solid #e5e7eb;
+
+        border-radius: 9px;
+
+        outline: none;
+
+        font-size: 13px;
+    }
+
+    .search-box input:focus {
+        border-color: #9ca3af;
+    }
+
+    .filter select {
+        height: 42px;
+
+        padding:
+            0 35px 0 12px;
+
+        border: 1px solid #e5e7eb;
+
+        border-radius: 9px;
+
+        background: #fff;
+
+        outline: none;
+
+        font-size: 12px;
+
+        color: #374151;
+    }
+
+    .filter select:focus {
+        border-color: #9ca3af;
+    }
+
+
+    /* ================= TABLE ================= */
+
+    .table-card {
+        background: #fff;
+
+        border: 1px solid #e5e7eb;
+
+        border-radius: 14px;
+
+        overflow: hidden;
+    }
+
+    .table-header {
+        padding: 17px 20px;
+
+        border-bottom: 1px solid #e5e7eb;
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+    }
+
+    .table-header h3 {
+        font-size: 15px;
+    }
+
+    .table-header span {
+        color: #6b7280;
+
+        font-size: 11px;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+
+        min-width: 850px;
+
+        border-collapse: collapse;
+    }
+
+    th,
+    td {
+        padding: 15px 18px;
+
+        text-align: left;
+
+        border-bottom: 1px solid #f0f1f3;
+
+        font-size: 12px;
+    }
+
+    th {
+        background: #fafafa;
+
+        color: #6b7280;
+
+        font-size: 10px;
+
+        text-transform: uppercase;
+
+        letter-spacing: .4px;
+    }
+
+    td {
+        color: #374151;
+    }
+
+
+    /* ================= POEM ================= */
+
+    .poem-title {
+        display: flex;
+        align-items: center;
+
+        gap: 10px;
+    }
+
+    .poem-cover {
+        width: 42px;
+        height: 42px;
+
+        border-radius: 8px;
+
+        background: #f3f4f6;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        overflow: hidden;
+    }
+
+    .poem-cover img {
+        width: 100%;
+        height: 100%;
+
+        object-fit: cover;
+    }
+
+    .poem-name {
+        font-weight: 700;
+
+        color: #111827;
+    }
+
+    .poem-author {
+        color: #9ca3af;
+
+        font-size: 10px;
+
+        margin-top: 3px;
+    }
+
+
+    /* ================= BADGES ================= */
+
+    .badge {
+        display: inline-flex;
+
+        padding: 5px 9px;
+
+        border-radius: 20px;
+
+        font-size: 10px;
+
+        font-weight: 700;
+    }
+
+    .published {
+        background: #ecfdf5;
+
+        color: #047857;
+    }
+
+    .draft {
+        background: #fff7ed;
+
+        color: #c2410c;
+    }
+
+    .featured {
+        background: #fefce8;
+
+        color: #a16207;
+    }
+
+
+    /* ================= ACTIONS ================= */
+
+    .actions {
+        display: flex;
+
+        gap: 6px;
+    }
+
+    .action-btn {
+        width: 34px;
+        height: 34px;
+
+        border: 1px solid #e5e7eb;
+
+        background: #fff;
+
+        border-radius: 8px;
+
+        cursor: pointer;
+
+        color: #4b5563;
+    }
+
+    .action-btn:hover {
+        background: #f3f4f6;
+    }
+
+    .action-btn.delete:hover {
+        color: #dc2626;
+
+        border-color: #fecaca;
+
+        background: #fef2f2;
+    }
+
+
+    /* ================= EMPTY STATE ================= */
+
+    .empty-state {
+        text-align: center;
+
+        padding: 55px 20px;
+
+        color: #9ca3af;
+    }
+
+    .empty-state i {
+        font-size: 40px;
+
+        margin-bottom: 15px;
+    }
+
+    .empty-state h3 {
+        color: #374151;
+
+        margin-bottom: 6px;
+    }
+
+    .empty-state p {
+        font-size: 12px;
+    }
+
+
+    /* ================= MODAL ================= */
+
+    .modal {
+        position: fixed;
+
+        inset: 0;
+
+        background: rgba(0,0,0,.55);
+
+        display: none;
+
+        align-items: center;
+        justify-content: center;
+
+        padding: 20px;
+
+        z-index: 4000;
+    }
+
+    .modal.show {
+        display: flex;
+    }
+
+    .modal-box {
+        width: 100%;
+
+        max-width: 420px;
+
+        background: #fff;
+
+        border-radius: 16px;
+
+        padding: 25px;
+    }
+
+    .modal-box h3 {
+        font-size: 18px;
+
+        margin-bottom: 8px;
+    }
+
+    .modal-box p {
+        color: #6b7280;
+
+        font-size: 13px;
+
+        line-height: 1.6;
+    }
+
+    .modal-actions {
+        display: flex;
+
+        justify-content: flex-end;
+
+        gap: 10px;
+
+        margin-top: 22px;
+    }
+
+    .modal-actions button {
+        padding: 10px 15px;
+
+        border-radius: 8px;
+
+        border: none;
+
+        cursor: pointer;
+
+        font-size: 12px;
+
+        font-weight: 700;
+    }
+
+    .cancel-btn {
+        background: #f3f4f6;
+
+        color: #374151;
+    }
+
+    .delete-confirm {
+        background: #dc2626;
+
+        color: #fff;
+    }
+
+
+    /* ================= TABLET ================= */
+
+    @media (max-width: 1050px) {
+
+        .stats {
+            grid-template-columns:
+                repeat(2, 1fr);
+        }
+
+    }
+
+
+    /* ================= MOBILE ================= */
+
+    @media (max-width: 800px) {
+
+        .sidebar {
+            transform:
+                translateX(-100%);
+        }
+
+        .sidebar.open {
+            transform:
+                translateX(0);
+        }
+
+        .main {
+            margin-left: 0;
+        }
+
+        /*
+         * The button is deliberately above
+         * the sidebar layer.
+         */
+        .menu-button {
+            display: flex;
+
+            position: relative;
+
+            z-index: 3000;
+        }
+
+        .topbar {
+            padding: 0 16px;
+
+            /*
+             * Must remain higher than sidebar.
+             */
+            z-index: 2500;
+        }
+
+        .topbar-left h1 {
+            font-size: 17px;
+        }
+
+        .topbar-left p {
+            display: none;
+        }
+
+        .view-site span {
+            display: none;
+        }
+
+        .content {
+            padding: 18px 14px;
+        }
+
+        .page-heading {
+            align-items: stretch;
+
+            flex-direction: column;
+        }
+
+        .page-heading h2 {
+            font-size: 22px;
+        }
+
+        .add-btn {
+            width: 100%;
+
+            justify-content: center;
+        }
+
+    }
+
+
+    /* ================= SMALL MOBILE ================= */
+
+    @media (max-width: 520px) {
+
+        .stats {
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 10px;
+        }
+
+        .stat-card {
+            padding: 14px;
+        }
+
+        .stat-card h3 {
+            font-size: 21px;
+        }
+
+        .toolbar {
+            padding: 12px;
+        }
+
+        .search-box {
+            min-width: 100%;
+        }
+
+        .filter {
+            flex: 1;
+        }
+
+        .filter select {
+            width: 100%;
+        }
+
+    }
+
+</style>
+
+</head><body><!-- ================= SIDEBAR OVERLAY ================= -->
+
+<div
+    class="sidebar-overlay"
+    id="sidebarOverlay">
+</div>
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside
+    class="sidebar"
+    id="sidebar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            H
+        </div>
+
+        <div class="brand-text">
+
+            <h2>
+                HAICO POETRY
+            </h2>
+
+            <span>
+                Admin Portal
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN -->
+
+    <div class="nav-section">
+        Main
+    </div>
+
+
+    <a
+        href="dashboard.html"
+        class="nav-link">
+
+        <i class="fa-solid fa-chart-pie"></i>
+
+        <span>
+            Dashboard
+        </span>
+
+    </a>
+
+
+    <a
+        href="poems.html"
+        class="nav-link active">
+
+        <i class="fa-solid fa-feather-pointed"></i>
+
+        <span>
+            Poems
+        </span>
+
+    </a>
+
+
+    <a
+        href="categories.html"
+        class="nav-link">
+
+        <i class="fa-solid fa-layer-group"></i>
+
+        <span>
+            Categories
+        </span>
+
+    </a>
+
+
+    <a
+        href="authors.html"
+        class="nav-link">
+
+        <i class="fa-solid fa-user-pen"></i>
+
+        <span>
+            Authors
+        </span>
+
+    </a>
+
+
+    <!-- MANAGEMENT -->
+
+    <div class="nav-section">
+        Management
+    </div>
+
+
+    <a
+        href="featured.html"
+        class="nav-link">
+
+        <i class="fa-solid fa-star"></i>
+
+        <span>
+            Featured
+        </span>
+
+    </a>
+
+
+    <a
+        href="users.html"
+        class="nav-link">
+
+        <i class="fa-solid fa-users"></i>
+
+        <span>
+            Users
+        </span>
+
+    </a>
+
+
+    <a
+        href="requests.html"
+        class="nav-link">
+
+        <i class="fa-solid fa-inbox"></i>
+
+        <span>
+            Requests
+        </span>
+
+    </a>
+
+
+    <a
+        href="comments.html"
+        class="nav-link">
+
+        <i class="fa-solid fa-comments"></i>
+
+        <span>
+            Comments
+        </span>
+
+    </a>
+
+
+    <a
+        href="notifications.html"
+        class="nav-link">
+
+        <i class="fa-solid fa-bell"></i>
+
+        <span>
+            Notifications
+        </span>
+
+    </a>
+
+
+    <!-- SYSTEM -->
+
+    <div class="nav-section">
+        System
+    </div>
+
+
+    <a
+        href="reports.html"
+        class="nav-link">
+
+        <i class="fa-solid fa-chart-column"></i>
+
+        <span>
+            Reports
+        </span>
+
+    </a>
+
+
+    <a
+        href="settings.html"
+        class="nav-link">
+
+        <i class="fa-solid fa-gear"></i>
+
+        <span>
+            Settings
+        </span>
+
+    </a>
+
+
+    <!-- PROFILE -->
+
+    <div class="sidebar-profile">
+
+        <img
+            src="assets/images/ibn-haico.jpeg"
+            alt="HAICO Admin">
+
+        <div>
+
+            <strong>
+                HAICO Admin
+            </strong>
+
+            <span>
+                Administrator
+            </span>
+
+        </div>
+
+    </div>
+
+</aside>
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="main">
+
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+
+
+            <!-- MOBILE MENU -->
+
+            <button
+                class="menu-button"
+                id="menuButton"
+                aria-label="Open menu"
+                title="Open menu">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+
+            <div>
+
+                <h1>
+                    Poems
+                </h1>
+
+                <p>
+                    Manage all poems published on HAICO Poetry
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- VIEW SITE -->
+
+        <a
+            href="https://mrhaico.github.io/haico-poetry/"
+            target="_blank"
+            class="view-site">
+
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+            <span>
+                View Site
+            </span>
+
+        </a>
+
+    </header>
+
+
+    <!-- CONTENT -->
+
+    <section class="content">
+
+
+        <!-- PAGE HEADING -->
+
+        <div class="page-heading">
+
+            <div>
+
+                <h2>
+                    Poem Management
+                </h2>
+
+                <p>
+                    Create, edit, publish and manage your poetry collection.
+                </p>
+
+            </div>
+
+
+            <a
+                href="add-poem.html"
+                class="add-btn">
+
+                <i class="fa-solid fa-plus"></i>
+
+                Add New Poem
+
+            </a>
+
+        </div>
+
+
+        <!-- STATS -->
+
+        <div class="stats">
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <span>
+                        Total Poems
+                    </span>
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-feather-pointed"></i>
+
+                    </div>
+
+                </div>
+
+                <h3 id="totalPoems">
+                    0
+                </h3>
+
+                <p>
+                    All poems in the system
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <span>
+                        Published
+                    </span>
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                    </div>
+
+                </div>
+
+                <h3 id="publishedPoems">
+                    0
+                </h3>
+
+                <p>
+                    Visible to public users
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <span>
+                        Drafts
+                    </span>
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-file"></i>
+
+                    </div>
+
+                </div>
+
+                <h3 id="draftPoems">
+                    0
+                </h3>
+
+                <p>
+                    Unpublished poems
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <span>
+                        Featured
+                    </span>
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-star"></i>
+
+                    </div>
+
+                </div>
+
+                <h3 id="featuredPoems">
+                    0
+                </h3>
+
+                <p>
+                    Featured poems
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- TOOLBAR -->
+
+        <div class="toolbar">
+
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search poems, authors or categories...">
+
+            </div>
+
+
+            <div class="filter">
+
+                <select id="statusFilter">
+
+                    <option value="all">
+                        All Status
+                    </option>
+
+                    <option value="published">
+                        Published
+                    </option>
+
+                    <option value="draft">
+                        Draft
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="filter">
+
+                <select id="categoryFilter">
+
+                    <option value="all">
+                        All Categories
+                    </option>
+
+                    <option value="love">
+                        Love
+                    </option>
+
+                    <option value="life">
+                        Life
+                    </option>
+
+                    <option value="motivation">
+                        Motivation
+                    </option>
+
+                    <option value="sadness">
+                        Sadness
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- TABLE -->
+
+        <div class="table-card">
+
+
+            <div class="table-header">
+
+                <h3>
+                    All Poems
+                </h3>
+
+                <span id="resultCount">
+                    0 poems
+                </span>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Poem
+                            </th>
+
+                            <th>
+                                Category
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Featured
+                            </th>
+
+                            <th>
+                                Created
+                            </th>
+
+                            <th>
+                                Actions
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="poemsTableBody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- EMPTY -->
+
+            <div
+                class="empty-state"
+                id="emptyState">
+
+                <i class="fa-solid fa-feather"></i>
+
+                <h3>
+                    No Poems Yet
+                </h3>
+
+                <p>
+                    Your poems will appear here after you add them.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- ================= DELETE MODAL ================= -->
+
+<div
+    class="modal"
+    id="deleteModal">
+
+    <div class="modal-box">
+
+        <h3>
+            Delete Poem?
+        </h3>
+
+        <p>
+            Are you sure you want to delete this poem?
+            This action cannot be undone.
+        </p>
+
+
+        <div class="modal-actions">
+
+            <button
+                class="cancel-btn"
+                id="cancelDelete">
+
+                Cancel
+
+            </button>
+
+
+            <button
+                class="delete-confirm"
+                id="confirmDelete">
+
+                Delete
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+
+    /* ================= SAMPLE DATA ================= */
+
+    let poems = [];
+
+    let poemToDelete = null;
+
+
+    /* ================= ELEMENTS ================= */
+
+    const menuButton =
+        document.getElementById("menuButton");
+
+    const sidebar =
+        document.getElementById("sidebar");
+
+    const sidebarOverlay =
+        document.getElementById("sidebarOverlay");
+
+    const searchInput =
+        document.getElementById("searchInput");
+
+    const statusFilter =
+        document.getElementById("statusFilter");
+
+    const categoryFilter =
+        document.getElementById("categoryFilter");
+
+    const poemsTableBody =
+        document.getElementById("poemsTableBody");
+
+    const emptyState =
+        document.getElementById("emptyState");
+
+    const resultCount =
+        document.getElementById("resultCount");
+
+    const deleteModal =
+        document.getElementById("deleteModal");
+
+
+    /* ================= MOBILE MENU ================= */
+
+    function openSidebar() {
+
+        sidebar.classList.add("open");
+
+        sidebarOverlay.classList.add("show");
+
+
+        /*
+         * Change hamburger to X
+         */
+
+        menuButton.innerHTML =
+            '<i class="fa-solid fa-xmark"></i>';
+
+
+        menuButton.setAttribute(
+            "aria-label",
+            "Close menu"
+        );
+
+        menuButton.setAttribute(
+            "title",
+            "Close menu"
+        );
+
+    }
+
+
+    function closeSidebar() {
+
+        sidebar.classList.remove("open");
+
+        sidebarOverlay.classList.remove("show");
+
+
+        /*
+         * Change X back to hamburger
+         */
+
+        menuButton.innerHTML =
+            '<i class="fa-solid fa-bars"></i>';
+
+
+        menuButton.setAttribute(
+            "aria-label",
+            "Open menu"
+        );
+
+        menuButton.setAttribute(
+            "title",
+            "Open menu"
+        );
+
+    }
+
+
+    /*
+     * Toggle menu
+     */
+
+    menuButton.addEventListener(
+        "click",
+        function() {
+
+            if (
+                sidebar.classList.contains("open")
+            ) {
+
+                closeSidebar();
+
+            } else {
+
+                openSidebar();
+
+            }
+
+        }
+    );
+
+
+    /*
+     * Click overlay to close
+     */
+
+    sidebarOverlay.addEventListener(
+        "click",
+        closeSidebar
+    );
+
+
+    /*
+     * Close menu after selecting
+     * a navigation link on mobile
+     */
+
+    document
+        .querySelectorAll(".nav-link")
+        .forEach(function(link) {
+
+            link.addEventListener(
+                "click",
+                function() {
+
+                    if (
+                        window.innerWidth <= 800
+                    ) {
+
+                        closeSidebar();
+
+                    }
+
+                }
+            );
+
+        });
+
+
+    /* ================= RENDER POEMS ================= */
+
+    function renderPoems() {
+
+        const search =
+            searchInput.value
+                .toLowerCase()
+                .trim();
+
+
+        const status =
+            statusFilter.value;
+
+
+        const category =
+            categoryFilter.value;
+
+
+        const filtered =
+            poems.filter(function(poem) {
+
+
+                const matchesSearch =
+
+                    poem.title
+                        .toLowerCase()
+                        .includes(search)
+
+                    ||
+
+                    poem.author
+                        .toLowerCase()
+                        .includes(search)
+
+                    ||
+
+                    poem.category
+                        .toLowerCase()
+                        .includes(search);
+
+
+                const matchesStatus =
+
+                    status === "all"
+
+                    ||
+
+                    poem.status === status;
+
+
+                const matchesCategory =
+
+                    category === "all"
+
+                    ||
+
+                    poem.category
+                        .toLowerCase()
+                        === category;
+
+
+                return (
+                    matchesSearch &&
+                    matchesStatus &&
+                    matchesCategory
+                );
+
+            });
+
+
+        poemsTableBody.innerHTML = "";
+
+
+        if (filtered.length === 0) {
+
+            emptyState.style.display =
+                "block";
+
+        } else {
+
+            emptyState.style.display =
+                "none";
+
+
+            filtered.forEach(function(poem) {
+
+
+                const row =
+                    document.createElement("tr");
+
+
+                row.innerHTML = `
+
+                    <td>
+
+                        <div class="poem-title">
+
+                            <div class="poem-cover">
+
+                                <i class="fa-solid fa-feather"></i>
+
+                            </div>
+
+                            <div>
+
+                                <div class="poem-name">
+                                    ${poem.title}
+                                </div>
+
+                                <div class="poem-author">
+                                    by ${poem.author}
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+
+                    <td>
+                        ${poem.category}
+                    </td>
+
+
+                    <td>
+
+                        <span class="badge ${poem.status}">
+
+                            ${
+                                poem.status === "published"
+                                ? "Published"
+                                : "Draft"
+                            }
+
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        ${
+                            poem.featured
+
+                            ? '<span class="badge featured">Featured</span>'
+
+                            : '<span>-</span>'
+                        }
+
+                    </td>
+
+
+                    <td>
+                        ${poem.created}
+                    </td>
+
+
+                    <td>
+
+                        <div class="actions">
+
+
+                            <button
+                                class="action-btn"
+                                title="View"
+                                onclick="viewPoem(${poem.id})">
+
+                                <i class="fa-solid fa-eye"></i>
+
+                            </button>
+
+
+                            <button
+                                class="action-btn"
+                                title="Edit"
+                                onclick="editPoem(${poem.id})">
+
+                                <i class="fa-solid fa-pen"></i>
+
+                            </button>
+
+
+                            <button
+                                class="action-btn delete"
+                                title="Delete"
+                                onclick="deletePoem(${poem.id})">
+
+                                <i class="fa-solid fa-trash"></i>
+
+                            </button>
+
+
+                        </div>
+
+                    </td>
+
+                `;
+
+
+                poemsTableBody.appendChild(row);
+
+            });
+
+        }
+
+
+        resultCount.textContent =
+            filtered.length +
+            (
+                filtered.length === 1
+                ? " poem"
+                : " poems"
+            );
+
+
+        updateStats();
+
+    }
+
+
+    /* ================= STATS ================= */
+
+    function updateStats() {
+
+        const total =
+            poems.length;
+
+
+        const published =
+            poems.filter(
+                poem =>
+                    poem.status === "published"
+            ).length;
+
+
+        const drafts =
+            poems.filter(
+                poem =>
+                    poem.status === "draft"
+            ).length;
+
+
+        const featured =
+            poems.filter(
+                poem =>
+                    poem.featured
+            ).length;
+
+
+        document.getElementById(
+            "totalPoems"
+        ).textContent = total;
+
+
+        document.getElementById(
+            "publishedPoems"
+        ).textContent = published;
+
+
+        document.getElementById(
+            "draftPoems"
+        ).textContent = drafts;
+
+
+        document.getElementById(
+            "featuredPoems"
+        ).textContent = featured;
+
+    }
+
+
+    /* ================= VIEW ================= */
+
+    function viewPoem(id) {
+
+        const poem =
+            poems.find(
+                item =>
+                    item.id === id
+            );
+
+
+        if (!poem) return;
+
+
+        alert(
+
+            "Poem: " +
+            poem.title +
+
+            "\n\nAuthor: " +
+            poem.author +
+
+            "\nCategory: " +
+            poem.category
+
+        );
+
+    }
+
+
+    /* ================= EDIT ================= */
+
+    function editPoem(id) {
+
+        window.location.href =
+            "edit-poem.html?id=" + id;
+
+    }
+
+
+    /* ================= DELETE ================= */
+
+    function deletePoem(id) {
+
+        poemToDelete = id;
+
+        deleteModal.classList.add(
+            "show"
+        );
+
+    }
+
+
+    document
+        .getElementById("cancelDelete")
+        .addEventListener(
+            "click",
+            function() {
+
+                poemToDelete = null;
+
+                deleteModal.classList.remove(
+                    "show"
+                );
+
+            }
+        );
+
+
+    document
+        .getElementById("confirmDelete")
+        .addEventListener(
+            "click",
+            function() {
+
+
+                if (
+                    poemToDelete !== null
+                ) {
+
+                    poems =
+                        poems.filter(
+                            poem =>
+                                poem.id !==
+                                poemToDelete
+                        );
+
+
+                    poemToDelete = null;
+
+
+                    deleteModal.classList.remove(
+                        "show"
+                    );
+
+
+                    renderPoems();
+
+                }
+
+            }
+        );
+
+
+    /* ================= FILTERS ================= */
+
+    searchInput.addEventListener(
+        "input",
+        renderPoems
+    );
+
+
+    statusFilter.addEventListener(
+        "change",
+        renderPoems
+    );
+
+
+    categoryFilter.addEventListener(
+        "change",
+        renderPoems
+    );
+
+
+    /* ================= INITIAL LOAD ================= */
+
+    renderPoems();
+
+</script>
+
+
+<!-- Supabase integration: configure js/supabase-config.js first -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-config.js"></script>
+<script src="../js/supabase-integration.js"></script>
+</body>
+</html>

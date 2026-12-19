@@ -1,0 +1,2367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Your favorite poems on Ibn Haico Poetry Platform.">
+
+    <meta name="keywords"
+          content="Ibn Haico, favorite poems, Swahili poetry, poetry">
+
+    <meta name="author"
+          content="Ibn Haico">
+
+    <title>Favorites | Ibn Haico Poetry</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Responsive CSS -->
+    <link rel="stylesheet" href="css/responsive.css">
+
+
+    <style>
+
+        /* =====================================================
+           FAVORITES PAGE
+        ===================================================== */
+
+        .favorites-page {
+            min-height: 100vh;
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .favorites-hero {
+            position: relative;
+            overflow: hidden;
+            padding: 85px 20px 65px;
+
+            background:
+                radial-gradient(
+                    circle at 10% 20%,
+                    rgba(37, 99, 235, .10),
+                    transparent 32%
+                ),
+                radial-gradient(
+                    circle at 90% 10%,
+                    rgba(124, 58, 237, .09),
+                    transparent 30%
+                );
+        }
+
+
+        .favorites-hero-inner {
+            max-width: 1150px;
+            margin: 0 auto;
+
+            display: grid;
+            grid-template-columns: 1fr auto;
+
+            gap: 40px;
+            align-items: center;
+        }
+
+
+        .favorites-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 8px 14px;
+
+            border-radius: 999px;
+
+            background: rgba(37, 99, 235, .09);
+
+            color: #2563eb;
+
+            font-size: 11px;
+            font-weight: 800;
+
+            letter-spacing: .1em;
+            text-transform: uppercase;
+
+            margin-bottom: 20px;
+        }
+
+
+        .favorites-hero h1 {
+            margin: 0 0 15px;
+
+            font-family: "Playfair Display", serif;
+
+            font-size: clamp(40px, 6vw, 65px);
+
+            line-height: 1.05;
+
+            letter-spacing: -.035em;
+        }
+
+
+        .favorites-hero h1 span {
+            color: #2563eb;
+        }
+
+
+        .favorites-hero p {
+            max-width: 650px;
+
+            margin: 0;
+
+            font-size: 15px;
+
+            line-height: 1.8;
+
+            opacity: .68;
+        }
+
+
+        /* =====================================================
+           FAVORITE COUNT CARD
+        ===================================================== */
+
+        .favorites-count-card {
+            min-width: 190px;
+
+            padding: 25px;
+
+            border-radius: 22px;
+
+            background: rgba(255,255,255,.78);
+
+            border: 1px solid rgba(100,116,139,.15);
+
+            box-shadow:
+                0 20px 55px rgba(15,23,42,.08);
+
+            text-align: center;
+
+            backdrop-filter: blur(12px);
+        }
+
+
+        .favorites-count-icon {
+            width: 48px;
+            height: 48px;
+
+            margin: 0 auto 12px;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 14px;
+
+            background: rgba(239,68,68,.09);
+
+            color: #ef4444;
+
+            font-size: 19px;
+        }
+
+
+        .favorites-count-card strong {
+            display: block;
+
+            font-size: 30px;
+
+            line-height: 1;
+
+            margin-bottom: 5px;
+        }
+
+
+        .favorites-count-card span {
+            font-size: 11px;
+
+            opacity: .55;
+        }
+
+
+        /* =====================================================
+           MAIN
+        ===================================================== */
+
+        .favorites-section {
+            padding: 65px 20px 90px;
+        }
+
+
+        .favorites-section-inner {
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+
+
+        /* =====================================================
+           TOOLBAR
+        ===================================================== */
+
+        .favorites-toolbar {
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-bottom: 28px;
+        }
+
+
+        .favorites-toolbar-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+
+        .favorites-toolbar-title {
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+
+        .favorites-toolbar-count {
+            padding: 5px 9px;
+
+            border-radius: 999px;
+
+            background: rgba(37,99,235,.08);
+
+            color: #2563eb;
+
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+
+        .clear-favorites-button {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 7px;
+
+            min-height: 40px;
+
+            padding: 0 14px;
+
+            border-radius: 10px;
+
+            border: 1px solid rgba(239,68,68,.16);
+
+            background: rgba(239,68,68,.05);
+
+            color: #dc2626;
+
+            font-family: inherit;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: .25s ease;
+        }
+
+
+        .clear-favorites-button:hover {
+            background: rgba(239,68,68,.10);
+
+            transform: translateY(-1px);
+        }
+
+
+        /* =====================================================
+           POEMS GRID
+        ===================================================== */
+
+        .favorites-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 22px;
+        }
+
+
+        /* =====================================================
+           POEM CARD
+        ===================================================== */
+
+        .favorite-card {
+            overflow: hidden;
+
+            border-radius: 20px;
+
+            background: rgba(255,255,255,.78);
+
+            border: 1px solid rgba(100,116,139,.14);
+
+            box-shadow:
+                0 12px 35px rgba(15,23,42,.055);
+
+            transition:
+                transform .25s ease,
+                box-shadow .25s ease;
+        }
+
+
+        .favorite-card:hover {
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 20px 45px rgba(15,23,42,.10);
+        }
+
+
+        /* IMAGE */
+
+        .favorite-card-image {
+            position: relative;
+
+            height: 220px;
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #1e3a8a,
+                    #2563eb
+                );
+        }
+
+
+        .favorite-card-image img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+
+            transition: transform .4s ease;
+        }
+
+
+        .favorite-card:hover
+        .favorite-card-image img {
+            transform: scale(1.04);
+        }
+
+
+        .favorite-image-placeholder {
+            width: 100%;
+            height: 100%;
+
+            display: grid;
+            place-items: center;
+
+            color: #fff;
+
+            font-size: 40px;
+
+            opacity: .8;
+        }
+
+
+        /* BADGES */
+
+        .favorite-card-badges {
+            position: absolute;
+
+            top: 13px;
+            left: 13px;
+            right: 13px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+        }
+
+
+        .favorite-category {
+            display: inline-flex;
+
+            align-items: center;
+
+            padding: 6px 9px;
+
+            border-radius: 999px;
+
+            background: rgba(15,23,42,.68);
+
+            color: #fff;
+
+            backdrop-filter: blur(8px);
+
+            font-size: 10px;
+
+            font-weight: 700;
+        }
+
+
+        .favorite-heart-button {
+            width: 36px;
+            height: 36px;
+
+            display: grid;
+            place-items: center;
+
+            border: none;
+
+            border-radius: 50%;
+
+            background: rgba(255,255,255,.92);
+
+            color: #ef4444;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 5px 18px rgba(0,0,0,.12);
+
+            transition: .2s ease;
+        }
+
+
+        .favorite-heart-button:hover {
+            transform: scale(1.08);
+        }
+
+
+        /* CONTENT */
+
+        .favorite-card-content {
+            padding: 20px;
+        }
+
+
+        .favorite-card-meta {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            margin-bottom: 9px;
+
+            font-size: 10px;
+
+            opacity: .52;
+        }
+
+
+        .favorite-card-title {
+            margin: 0 0 9px;
+
+            font-family: "Playfair Display", serif;
+
+            font-size: 22px;
+
+            line-height: 1.2;
+        }
+
+
+        .favorite-card-excerpt {
+            margin: 0 0 17px;
+
+            font-size: 12px;
+
+            line-height: 1.7;
+
+            opacity: .62;
+        }
+
+
+        .favorite-card-footer {
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 10px;
+        }
+
+
+        .favorite-card-stats {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            font-size: 10px;
+
+            opacity: .52;
+        }
+
+
+        .favorite-read-button {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 7px;
+
+            min-height: 38px;
+
+            padding: 0 13px;
+
+            border-radius: 10px;
+
+            background: #2563eb;
+
+            color: #fff;
+
+            text-decoration: none;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            transition: .25s ease;
+        }
+
+
+        .favorite-read-button:hover {
+            transform: translateY(-1px);
+
+            box-shadow:
+                0 8px 20px rgba(37,99,235,.22);
+        }
+
+
+        /* =====================================================
+           EMPTY STATE
+        ===================================================== */
+
+        .favorites-empty {
+            display: none;
+
+            padding: 75px 25px;
+
+            text-align: center;
+
+            border-radius: 24px;
+
+            border: 1px dashed rgba(100,116,139,.25);
+
+            background: rgba(248,250,252,.65);
+        }
+
+
+        .favorites-empty.show {
+            display: block;
+        }
+
+
+        .empty-icon {
+            width: 75px;
+            height: 75px;
+
+            margin: 0 auto 20px;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 22px;
+
+            background: rgba(239,68,68,.08);
+
+            color: #ef4444;
+
+            font-size: 27px;
+        }
+
+
+        .favorites-empty h2 {
+            margin: 0 0 10px;
+
+            font-family: "Playfair Display", serif;
+
+            font-size: 30px;
+        }
+
+
+        .favorites-empty p {
+            max-width: 500px;
+
+            margin: 0 auto 24px;
+
+            font-size: 13px;
+
+            line-height: 1.7;
+
+            opacity: .62;
+        }
+
+
+        .explore-poems-button {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 8px;
+
+            min-height: 45px;
+
+            padding: 0 18px;
+
+            border-radius: 11px;
+
+            background: #2563eb;
+
+            color: #fff;
+
+            text-decoration: none;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            transition: .25s ease;
+        }
+
+
+        .explore-poems-button:hover {
+            transform: translateY(-2px);
+        }
+
+
+        /* =====================================================
+           LOADING
+        ===================================================== */
+
+        .favorites-loading {
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            min-height: 250px;
+
+            color: #2563eb;
+
+            font-size: 25px;
+        }
+
+
+        /* =====================================================
+           TOAST
+        ===================================================== */
+
+        .favorites-toast {
+            position: fixed;
+
+            right: 20px;
+            bottom: 20px;
+
+            z-index: 9999;
+
+            max-width: 330px;
+
+            padding: 14px 17px;
+
+            border-radius: 12px;
+
+            background: #0f172a;
+
+            color: #fff;
+
+            font-size: 12px;
+
+            line-height: 1.5;
+
+            box-shadow:
+                0 15px 40px rgba(0,0,0,.20);
+
+            transform: translateY(120px);
+
+            opacity: 0;
+
+            pointer-events: none;
+
+            transition: .3s ease;
+        }
+
+
+        .favorites-toast.show {
+            transform: translateY(0);
+
+            opacity: 1;
+        }
+
+
+        /* =====================================================
+           DARK MODE
+        ===================================================== */
+
+        body.dark-mode .favorites-count-card,
+        body.dark-mode .favorite-card {
+            background: rgba(17,24,39,.82);
+
+            border-color:
+                rgba(255,255,255,.08);
+        }
+
+
+        body.dark-mode .favorites-empty {
+            background:
+                rgba(17,24,39,.55);
+
+            border-color:
+                rgba(255,255,255,.12);
+        }
+
+
+        body.dark-mode .clear-favorites-button {
+            background:
+                rgba(239,68,68,.08);
+        }
+
+
+        /* =====================================================
+           TABLET
+        ===================================================== */
+
+        @media (max-width: 1000px) {
+
+            .favorites-grid {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+            }
+
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 700px) {
+
+            .favorites-hero {
+                padding: 60px 17px 45px;
+            }
+
+
+            .favorites-hero-inner {
+                grid-template-columns: 1fr;
+
+                gap: 28px;
+            }
+
+
+            .favorites-count-card {
+                width: 100%;
+
+                box-sizing: border-box;
+            }
+
+
+            .favorites-section {
+                padding:
+                    45px 14px 70px;
+            }
+
+
+            .favorites-toolbar {
+                align-items: flex-start;
+
+                flex-direction: column;
+            }
+
+
+            .favorites-toolbar-left {
+                width: 100%;
+            }
+
+
+            .clear-favorites-button {
+                width: 100%;
+            }
+
+
+            .favorites-grid {
+                grid-template-columns: 1fr;
+
+                gap: 17px;
+            }
+
+
+            .favorite-card-image {
+                height: 205px;
+            }
+
+
+            .favorite-card-content {
+                padding: 18px;
+            }
+
+
+            .favorites-empty {
+                padding:
+                    60px 18px;
+            }
+
+
+            .favorites-empty h2 {
+                font-size: 27px;
+            }
+
+
+            .favorites-toast {
+                left: 14px;
+                right: 14px;
+
+                bottom: 14px;
+
+                max-width: none;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<div class="favorites-page">
+
+
+    <!-- =====================================================
+         HEADER
+    ===================================================== -->
+
+    <header class="site-header"
+            id="siteHeader">
+
+        <div class="header-inner">
+
+
+            <!-- LOGO -->
+
+            <a href="index.html"
+               class="site-logo">
+
+                <span class="logo-mark">
+                    IH
+                </span>
+
+                <span class="logo-text">
+
+                    <strong>
+                        Ibn Haico
+                    </strong>
+
+                    <small>
+                        Poetry
+                    </small>
+
+                </span>
+
+            </a>
+
+
+            <!-- DESKTOP NAV -->
+
+            <nav class="main-nav">
+
+                <a href="index.html">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    Home
+
+                </a>
+
+
+                <a href="poems.html">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                    Poems
+
+                </a>
+
+
+                <a href="categories.html">
+
+                    <i class="fa-solid fa-layer-group"></i>
+
+                    Categories
+
+                </a>
+
+
+                <a href="collections.html">
+
+                    <i class="fa-solid fa-folder-open"></i>
+
+                    Collections
+
+                </a>
+
+
+                <a href="about.html">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    About
+
+                </a>
+
+
+                <a href="contact.html">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    Contact
+
+                </a>
+
+            </nav>
+
+
+            <!-- HEADER ACTIONS -->
+
+            <div class="header-actions">
+
+
+                <button type="button"
+                        class="icon-button"
+                        id="searchButton"
+                        aria-label="Search">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                </button>
+
+
+                <button type="button"
+                        class="icon-button"
+                        id="themeButton"
+                        aria-label="Toggle theme">
+
+                    <i class="fa-solid fa-moon"></i>
+
+                </button>
+
+
+                <a href="favorites.html"
+                   class="icon-button active"
+                   aria-label="Favorites">
+
+                    <i class="fa-solid fa-heart"></i>
+
+                </a>
+
+
+                <button type="button"
+                        class="menu-button"
+                        id="menuButton"
+                        aria-label="Open menu">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         SEARCH OVERLAY
+    ===================================================== -->
+
+    <div class="search-overlay"
+         id="searchOverlay">
+
+        <div class="search-overlay-inner">
+
+
+            <button type="button"
+                    class="search-close"
+                    id="closeSearch"
+                    aria-label="Close search">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+
+            <form id="homeSearchForm">
+
+                <div class="search-input-wrapper">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="search"
+                        id="homeSearchInput"
+                        placeholder="Search poems, themes, moods..."
+                        autocomplete="off"
+                    >
+
+                </div>
+
+            </form>
+
+
+            <p class="search-hint">
+
+                Search for poems, themes, moods or collections.
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         MOBILE MENU
+    ===================================================== -->
+
+    <div class="mobile-menu-overlay"
+         id="mobileMenuOverlay"></div>
+
+
+    <aside class="mobile-menu"
+           id="mobileMenu">
+
+
+        <div class="mobile-menu-header">
+
+
+            <div class="mobile-menu-brand">
+
+                <span class="mobile-menu-logo">
+                    IH
+                </span>
+
+
+                <div>
+
+                    <strong>
+                        Ibn Haico
+                    </strong>
+
+                    <small>
+                        Poetry Platform
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <button type="button"
+                    class="mobile-menu-close"
+                    id="closeMenu"
+                    aria-label="Close menu">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+        <div class="mobile-menu-body">
+
+
+            <nav class="mobile-nav">
+
+
+                <a href="index.html"
+                   class="mobile-nav-link">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    <span>
+                        Home
+                    </span>
+
+                </a>
+
+
+                <a href="poems.html"
+                   class="mobile-nav-link">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                    <span>
+                        Poems
+                    </span>
+
+                </a>
+
+
+                <a href="categories.html"
+                   class="mobile-nav-link">
+
+                    <i class="fa-solid fa-layer-group"></i>
+
+                    <span>
+                        Categories
+                    </span>
+
+                </a>
+
+
+                <a href="collections.html"
+                   class="mobile-nav-link">
+
+                    <i class="fa-solid fa-folder-open"></i>
+
+                    <span>
+                        Collections
+                    </span>
+
+                </a>
+
+
+                <a href="about.html"
+                   class="mobile-nav-link">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    <span>
+                        About Ibn Haico
+                    </span>
+
+                </a>
+
+
+                <a href="contact.html"
+                   class="mobile-nav-link">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <span>
+                        Contact
+                    </span>
+
+                </a>
+
+
+                <a href="favorites.html"
+                   class="mobile-nav-link active">
+
+                    <i class="fa-solid fa-heart"></i>
+
+                    <span>
+                        Favorites
+                    </span>
+
+                </a>
+
+            </nav>
+
+
+            <div class="mobile-menu-actions">
+
+
+                <button type="button"
+                        class="mobile-action"
+                        id="mobileSearchButton">
+
+                    <span>
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        Search
+
+                    </span>
+
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                </button>
+
+
+                <button type="button"
+                        class="mobile-action"
+                        id="mobileThemeButton">
+
+                    <span>
+
+                        <i class="fa-solid fa-moon"
+                           id="mobileThemeIcon"></i>
+
+                        <span id="mobileThemeText">
+                            Dark Mode
+                        </span>
+
+                    </span>
+
+
+                    <span class="theme-status"
+                          id="mobileThemeStatus">
+
+                        Off
+
+                    </span>
+
+                </button>
+
+            </div>
+
+
+            <div class="mobile-contact-box">
+
+
+                <small>
+                    Connect with Ibn Haico
+                </small>
+
+
+                <a href="https://wa.me/255718170176"
+                   target="_blank"
+                   rel="noopener">
+
+                    <i class="fa-brands fa-whatsapp"></i>
+
+                    WhatsApp
+
+                </a>
+
+
+                <a href="mailto:ayoubhafidhi1@gmail.com">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    Email
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="mobile-menu-footer">
+
+            <span>
+                © <span id="mobileYear"></span> Ibn Haico
+            </span>
+
+            <span>
+                Poetry • Words • Life
+            </span>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         HERO
+    ===================================================== -->
+
+    <section class="favorites-hero">
+
+
+        <div class="favorites-hero-inner">
+
+
+            <div>
+
+                <span class="favorites-eyebrow">
+
+                    <i class="fa-solid fa-heart"></i>
+
+                    Your Collection
+
+                </span>
+
+
+                <h1>
+
+                    Poems you
+                    <span>love.</span>
+
+                </h1>
+
+
+                <p>
+
+                    Keep the poems that speak to your heart
+                    in one personal collection. Save a poem
+                    today and return to it whenever you want.
+
+                </p>
+
+            </div>
+
+
+            <div class="favorites-count-card">
+
+
+                <div class="favorites-count-icon">
+
+                    <i class="fa-solid fa-heart"></i>
+
+                </div>
+
+
+                <strong id="favoritesCount">
+
+                    0
+
+                </strong>
+
+
+                <span>
+
+                    Saved Poems
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         FAVORITES CONTENT
+    ===================================================== -->
+
+    <section class="favorites-section">
+
+
+        <div class="favorites-section-inner">
+
+
+            <!-- TOOLBAR -->
+
+            <div class="favorites-toolbar">
+
+
+                <div class="favorites-toolbar-left">
+
+                    <span class="favorites-toolbar-title">
+
+                        My Favorites
+
+                    </span>
+
+
+                    <span class="favorites-toolbar-count"
+                          id="favoritesToolbarCount">
+
+                        0
+
+                    </span>
+
+                </div>
+
+
+                <button type="button"
+                        class="clear-favorites-button"
+                        id="clearFavoritesButton">
+
+                    <i class="fa-solid fa-trash"></i>
+
+                    Clear All
+
+                </button>
+
+            </div>
+
+
+            <!-- LOADING -->
+
+            <div class="favorites-loading"
+                 id="favoritesLoading">
+
+                <i class="fa-solid fa-spinner fa-spin"></i>
+
+            </div>
+
+
+            <!-- GRID -->
+
+            <div class="favorites-grid"
+                 id="favoritesGrid">
+
+            </div>
+
+
+            <!-- EMPTY -->
+
+            <div class="favorites-empty"
+                 id="favoritesEmpty">
+
+
+                <div class="empty-icon">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                </div>
+
+
+                <h2>
+
+                    No favorite poems yet.
+
+                </h2>
+
+
+                <p>
+
+                    When a poem touches your heart,
+                    tap the heart button to save it here.
+                    Your favorite poems will appear in this collection.
+
+                </p>
+
+
+                <a href="poems.html"
+                   class="explore-poems-button">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                    Explore Poems
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         FOOTER
+    ===================================================== -->
+
+    <footer class="site-footer">
+
+
+        <div class="footer-inner">
+
+
+            <div class="footer-brand">
+
+
+                <a href="index.html"
+                   class="site-logo">
+
+                    <span class="logo-mark">
+                        IH
+                    </span>
+
+
+                    <span class="logo-text">
+
+                        <strong>
+                            Ibn Haico
+                        </strong>
+
+                        <small>
+                            Poetry
+                        </small>
+
+                    </span>
+
+                </a>
+
+
+                <p>
+
+                    Words, emotions and stories shaped
+                    through poetry.
+
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+
+                <h4>
+                    Explore
+                </h4>
+
+
+                <a href="poems.html">
+                    Poems
+                </a>
+
+
+                <a href="categories.html">
+                    Categories
+                </a>
+
+
+                <a href="collections.html">
+                    Collections
+                </a>
+
+
+                <a href="favorites.html">
+                    Favorites
+                </a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+
+                <h4>
+                    Discover
+                </h4>
+
+
+                <a href="about.html">
+                    About Ibn Haico
+                </a>
+
+
+                <a href="about-platform.html">
+                    About Platform
+                </a>
+
+
+                <a href="contact.html">
+                    Contact
+                </a>
+
+
+                <a href="privacy.html">
+                    Privacy
+                </a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+
+                <h4>
+                    Contact
+                </h4>
+
+
+                <a href="tel:+255718170176">
+
+                    +255 718 170 176
+
+                </a>
+
+
+                <a href="mailto:ayoubhafidhi1@gmail.com">
+
+                    ayoubhafidhi1@gmail.com
+
+                </a>
+
+
+                <a href="https://wa.me/255718170176"
+                   target="_blank"
+                   rel="noopener">
+
+                    WhatsApp
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+
+            <span>
+
+                © <span id="footerYear"></span>
+                Ibn Haico. All rights reserved.
+
+            </span>
+
+
+            <span>
+
+                Poetry • Words • Life
+
+            </span>
+
+        </div>
+
+    </footer>
+
+
+</div>
+
+
+<!-- TOAST -->
+
+<div class="favorites-toast"
+     id="favoritesToast">
+</div>
+
+
+<!-- =====================================================
+     SCRIPTS
+===================================================== -->
+
+<script src="js/poems.js"></script>
+<script src="js/app.js"></script>
+<script src="js/player.js"></script>
+<script src="js/search.js"></script>
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+
+    /* =====================================================
+       YEAR
+    ===================================================== */
+
+    const year = new Date().getFullYear();
+
+
+    const footerYear =
+        document.getElementById("footerYear");
+
+
+    const mobileYear =
+        document.getElementById("mobileYear");
+
+
+    if (footerYear) {
+
+        footerYear.textContent = year;
+
+    }
+
+
+    if (mobileYear) {
+
+        mobileYear.textContent = year;
+
+    }
+
+
+    /* =====================================================
+       ELEMENTS
+    ===================================================== */
+
+    const grid =
+        document.getElementById("favoritesGrid");
+
+
+    const empty =
+        document.getElementById("favoritesEmpty");
+
+
+    const loading =
+        document.getElementById("favoritesLoading");
+
+
+    const count =
+        document.getElementById("favoritesCount");
+
+
+    const toolbarCount =
+        document.getElementById("favoritesToolbarCount");
+
+
+    const clearButton =
+        document.getElementById("clearFavoritesButton");
+
+
+    const toast =
+        document.getElementById("favoritesToast");
+
+
+    /* =====================================================
+       TOAST
+    ===================================================== */
+
+    function showToast(message) {
+
+        if (!toast) return;
+
+
+        toast.textContent = message;
+
+
+        toast.classList.add("show");
+
+
+        setTimeout(function () {
+
+            toast.classList.remove("show");
+
+        }, 3000);
+
+    }
+
+
+    /* =====================================================
+       GET POEMS
+    ===================================================== */
+
+    function getAllPoems() {
+
+        if (
+            window.IbnHaicoPoems &&
+            typeof window.IbnHaicoPoems.getAll === "function"
+        ) {
+
+            return window.IbnHaicoPoems.getAll();
+
+        }
+
+
+        if (Array.isArray(window.POEMS)) {
+
+            return window.POEMS;
+
+        }
+
+
+        if (Array.isArray(window.poems)) {
+
+            return window.poems;
+
+        }
+
+
+        if (Array.isArray(window.poemsData)) {
+
+            return window.poemsData;
+
+        }
+
+
+        return [];
+
+    }
+
+
+    /* =====================================================
+       GET FAVORITE IDS
+    ===================================================== */
+
+    function getFavoriteIds() {
+
+        try {
+
+            const saved =
+                localStorage.getItem(
+                    "ibnHaicoFavorites"
+                );
+
+
+            if (!saved) {
+
+                return [];
+
+            }
+
+
+            const parsed =
+                JSON.parse(saved);
+
+
+            if (!Array.isArray(parsed)) {
+
+                return [];
+
+            }
+
+
+            return parsed.map(function (id) {
+
+                return String(id);
+
+            });
+
+        } catch (error) {
+
+            console.error(
+                "Could not read favorites:",
+                error
+            );
+
+
+            return [];
+
+        }
+
+    }
+
+
+    /* =====================================================
+       SAVE FAVORITES
+    ===================================================== */
+
+    function saveFavoriteIds(ids) {
+
+        try {
+
+            localStorage.setItem(
+                "ibnHaicoFavorites",
+                JSON.stringify(ids)
+            );
+
+        } catch (error) {
+
+            console.error(
+                "Could not save favorites:",
+                error
+            );
+
+        }
+
+    }
+
+
+    /* =====================================================
+       FORMAT DATE
+    ===================================================== */
+
+    function formatDate(dateValue) {
+
+        if (!dateValue) {
+
+            return "";
+
+        }
+
+
+        const date =
+            new Date(dateValue);
+
+
+        if (isNaN(date.getTime())) {
+
+            return dateValue;
+
+        }
+
+
+        return date.toLocaleDateString(
+            "en-US",
+            {
+                year: "numeric",
+                month: "short",
+                day: "numeric"
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       ESCAPE HTML
+    ===================================================== */
+
+    function escapeHTML(value) {
+
+        if (value === null || value === undefined) {
+
+            return "";
+
+        }
+
+
+        return String(value)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+
+    }
+
+
+    /* =====================================================
+       UPDATE COUNT
+    ===================================================== */
+
+    function updateCount(total) {
+
+        count.textContent = total;
+
+        toolbarCount.textContent = total;
+
+    }
+
+
+    /* =====================================================
+       CREATE CARD
+    ===================================================== */
+
+    function createCard(poem) {
+
+        const card =
+            document.createElement("article");
+
+
+        card.className =
+            "favorite-card";
+
+
+        const id =
+            String(poem.id);
+
+
+        const title =
+            escapeHTML(
+                poem.title || "Untitled Poem"
+            );
+
+
+        const category =
+            escapeHTML(
+                poem.category || "Poetry"
+            );
+
+
+        const mood =
+            escapeHTML(
+                poem.mood || ""
+            );
+
+
+        const excerpt =
+            escapeHTML(
+                poem.excerpt ||
+                "Read this poem by Ibn Haico."
+            );
+
+
+        const image =
+            poem.coverImage ||
+            "";
+
+
+        const date =
+            formatDate(
+                poem.publishedAt ||
+                poem.createdAt
+            );
+
+
+        const views =
+            Number(poem.views || 0);
+
+
+        const hasImage =
+            image.trim() !== "";
+
+
+        card.innerHTML = `
+
+            <div class="favorite-card-image">
+
+                ${
+                    hasImage
+                    ?
+                    `
+                    <img
+                        src="${escapeHTML(image)}"
+                        alt="${title}"
+                        loading="lazy"
+                        onerror="
+                            this.style.display='none';
+                            this.parentElement
+                                .querySelector('.favorite-image-placeholder')
+                                .style.display='grid';
+                        "
+                    >
+                    `
+                    :
+                    ""
+                }
+
+
+                <div
+                    class="favorite-image-placeholder"
+                    style="display:${hasImage ? "none" : "grid"};"
+                >
+
+                    <i class="fa-solid fa-feather-pointed"></i>
+
+                </div>
+
+
+                <div class="favorite-card-badges">
+
+
+                    <span class="favorite-category">
+
+                        ${category}
+
+                    </span>
+
+
+                    <button
+                        type="button"
+                        class="favorite-heart-button"
+                        data-remove-favorite="${id}"
+                        aria-label="Remove from favorites"
+                    >
+
+                        <i class="fa-solid fa-heart"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="favorite-card-content">
+
+
+                <div class="favorite-card-meta">
+
+                    ${
+                        mood
+                        ?
+                        `
+                        <span>
+                            ${mood}
+                        </span>
+                        `
+                        :
+                        ""
+                    }
+
+
+                    ${
+                        date
+                        ?
+                        `
+                        <span>
+                            •
+                        </span>
+
+                        <span>
+                            ${date}
+                        </span>
+                        `
+                        :
+                        ""
+                    }
+
+                </div>
+
+
+                <h2 class="favorite-card-title">
+
+                    ${title}
+
+                </h2>
+
+
+                <p class="favorite-card-excerpt">
+
+                    ${excerpt}
+
+                </p>
+
+
+                <div class="favorite-card-footer">
+
+
+                    <div class="favorite-card-stats">
+
+
+                        <span>
+
+                            <i class="fa-regular fa-eye"></i>
+
+                            ${views}
+
+                        </span>
+
+
+                        <span>
+
+                            <i class="fa-solid fa-heart"></i>
+
+                            ${Number(poem.favorites || 0)}
+
+                        </span>
+
+                    </div>
+
+
+                    <a
+                        href="poem.html?id=${encodeURIComponent(id)}"
+                        class="favorite-read-button"
+                    >
+
+                        Read Poem
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        `;
+
+
+        const removeButton =
+            card.querySelector(
+                "[data-remove-favorite]"
+            );
+
+
+        if (removeButton) {
+
+            removeButton.addEventListener(
+                "click",
+                function () {
+
+                    removeFavorite(id);
+
+                }
+            );
+
+        }
+
+
+        return card;
+
+    }
+
+
+    /* =====================================================
+       RENDER FAVORITES
+    ===================================================== */
+
+    function renderFavorites() {
+
+        loading.style.display = "flex";
+
+        grid.innerHTML = "";
+
+
+        const poems =
+            getAllPoems();
+
+
+        const favoriteIds =
+            getFavoriteIds();
+
+
+        const favoritePoems =
+            poems.filter(function (poem) {
+
+                return favoriteIds.includes(
+                    String(poem.id)
+                );
+
+            });
+
+
+        loading.style.display = "none";
+
+
+        updateCount(
+            favoritePoems.length
+        );
+
+
+        if (!favoritePoems.length) {
+
+            empty.classList.add("show");
+
+            grid.style.display = "none";
+
+            clearButton.style.display = "none";
+
+            return;
+
+        }
+
+
+        empty.classList.remove("show");
+
+        grid.style.display = "grid";
+
+        clearButton.style.display = "inline-flex";
+
+
+        favoritePoems.forEach(function (poem) {
+
+            grid.appendChild(
+                createCard(poem)
+            );
+
+        });
+
+    }
+
+
+    /* =====================================================
+       REMOVE SINGLE FAVORITE
+    ===================================================== */
+
+    function removeFavorite(id) {
+
+        const current =
+            getFavoriteIds();
+
+
+        const updated =
+            current.filter(function (favoriteId) {
+
+                return String(favoriteId) !== String(id);
+
+            });
+
+
+        saveFavoriteIds(updated);
+
+
+        renderFavorites();
+
+
+        showToast(
+            "Poem removed from your favorites."
+        );
+
+    }
+
+
+    /* =====================================================
+       CLEAR ALL
+    ===================================================== */
+
+    if (clearButton) {
+
+        clearButton.addEventListener(
+            "click",
+            function () {
+
+                const current =
+                    getFavoriteIds();
+
+
+                if (!current.length) {
+
+                    return;
+
+                }
+
+
+                const confirmed =
+                    window.confirm(
+                        "Remove all favorite poems?"
+                    );
+
+
+                if (!confirmed) {
+
+                    return;
+
+                }
+
+
+                saveFavoriteIds([]);
+
+
+                renderFavorites();
+
+
+                showToast(
+                    "All favorite poems have been removed."
+                );
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       INITIALIZE
+    ===================================================== */
+
+    renderFavorites();
+
+
+    /* =====================================================
+       SYNC WHEN STORAGE CHANGES
+    ===================================================== */
+
+    window.addEventListener(
+        "storage",
+        function (event) {
+
+            if (
+                event.key ===
+                "ibnHaicoFavorites"
+            ) {
+
+                renderFavorites();
+
+            }
+
+        }
+    );
+
+
+});
+
+</script>
+
+
+<!-- Supabase integration: configure js/supabase-config.js first -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/supabase-integration.js"></script>
+</body>
+</html>

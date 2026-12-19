@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Ibn Haico Poetry — A digital home for poems, stories, emotions and words written by Ibn Haico.">
+
+    <meta name="keywords"
+          content="Ibn Haico, poetry, poems, Swahili poetry, mashairi, poet, writer">
+
+    <meta name="author"
+          content="Ibn Haico">
+
+    <meta name="theme-color"
+          content="#111827">
+
+    <title>Ibn Haico | Poetry & Words</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Responsive CSS -->
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+<!-- =====================================================
+     PAGE LOADER
+===================================================== -->
+
+<div class="page-loader" id="pageLoader">
+    <div class="loader-content">
+        <div class="loader-mark">IH</div>
+        <p>Ibn Haico</p>
+    </div>
+</div>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header class="site-header" id="siteHeader">
+
+    <div class="container nav-container">
+
+        <!-- LOGO -->
+        <a href="index.html" class="brand">
+
+            <div class="brand-symbol">
+                IH
+            </div>
+
+            <div class="brand-text">
+                <strong>Ibn Haico</strong>
+                <span>Poetry & Words</span>
+            </div>
+
+        </a>
+
+
+        <!-- DESKTOP NAVIGATION -->
+
+        <nav class="main-nav" id="mainNav">
+
+            <a href="index.html" class="nav-link active">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="poems.html" class="nav-link">
+                <i class="fa-solid fa-feather-pointed"></i>
+                <span>Poems</span>
+            </a>
+
+            <a href="categories.html" class="nav-link">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Categories</span>
+            </a>
+
+            <a href="collections.html" class="nav-link">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Collections</span>
+            </a>
+
+            <a href="about.html" class="nav-link">
+                <i class="fa-regular fa-user"></i>
+                <span>About</span>
+            </a>
+
+            <a href="contact.html" class="nav-link">
+                <i class="fa-regular fa-envelope"></i>
+                <span>Contact</span>
+            </a>
+
+        </nav>
+
+
+        <!-- HEADER ACTIONS -->
+
+        <div class="header-actions">
+
+            <!-- Search -->
+            <button class="icon-button"
+                    id="searchButton"
+                    aria-label="Search poems"
+                    title="Search">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+            </button>
+
+
+            <!-- Theme -->
+            <button class="icon-button"
+                    id="themeButton"
+                    aria-label="Change theme"
+                    title="Theme">
+
+                <i class="fa-regular fa-moon"></i>
+
+            </button>
+
+
+            <!-- Favorites -->
+            <a href="favorites.html"
+               class="icon-button favorite-button"
+               aria-label="Favorites"
+               title="Favorites">
+
+                <i class="fa-regular fa-heart"></i>
+
+                <span class="notification-dot"></span>
+
+            </a>
+
+
+            <!-- Mobile Menu -->
+            <button class="menu-button"
+                    id="menuButton"
+                    aria-label="Open menu"
+                    aria-expanded="false">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+  <!-- MOBILE MENU -->
+<div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+<aside class="mobile-menu" id="mobileMenu">
+
+    <div class="mobile-menu-header">
+        <div class="mobile-menu-brand">
+            <span class="mobile-menu-logo">IH</span>
+
+            <div>
+                <strong>Ibn Haico</strong>
+                <small>Poetry Platform</small>
+            </div>
+        </div>
+
+        <button
+            type="button"
+            class="mobile-menu-close"
+            id="closeMenu"
+            aria-label="Close menu"
+        >
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <div class="mobile-menu-body">
+
+        <nav class="mobile-nav">
+
+            <a href="index.html" class="mobile-nav-link">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="poems.html" class="mobile-nav-link">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Poems</span>
+            </a>
+
+            <a href="categories.html" class="mobile-nav-link">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Categories</span>
+            </a>
+
+            <a href="collections.html" class="mobile-nav-link">
+                <i class="fa-solid fa-folder-open"></i>
+                <span>Collections</span>
+            </a>
+
+            <a href="about.html" class="mobile-nav-link">
+                <i class="fa-solid fa-user"></i>
+                <span>About Ibn Haico</span>
+            </a>
+
+            <a href="contact.html" class="mobile-nav-link">
+                <i class="fa-solid fa-envelope"></i>
+                <span>Contact</span>
+            </a>
+
+            <a href="favorites.html" class="mobile-nav-link">
+                <i class="fa-solid fa-heart"></i>
+                <span>Favorites</span>
+            </a>
+
+        </nav>
+
+        <!-- MOBILE ACTIONS -->
+        <div class="mobile-menu-actions">
+
+            <button
+                type="button"
+                class="mobile-action"
+                id="mobileSearchButton"
+            >
+                <span>
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Search
+                </span>
+
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <button
+                type="button"
+                class="mobile-action"
+                id="mobileThemeButton"
+            >
+                <span>
+                    <i class="fa-solid fa-moon" id="mobileThemeIcon"></i>
+                    <span id="mobileThemeText">Dark Mode</span>
+                </span>
+
+                <span class="theme-status" id="mobileThemeStatus">
+                    Off
+                </span>
+            </button>
+
+        </div>
+
+        <!-- MOBILE CONTACT -->
+        <div class="mobile-contact-box">
+
+            <small>Connect with Ibn Haico</small>
+
+            <a href="https://wa.me/255718170176" target="_blank">
+                <i class="fa-brands fa-whatsapp"></i>
+                WhatsApp
+            </a>
+
+            <a href="mailto:ayoubhafidhi1@gmail.com">
+                <i class="fa-solid fa-envelope"></i>
+                Email
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="mobile-menu-footer">
+        <span>© <span id="mobileYear"></span> Ibn Haico</span>
+        <span>Poetry • Words • Life</span>
+    </div>
+
+</aside>
+</header>
+
+
+<!-- =====================================================
+     SEARCH OVERLAY
+===================================================== -->
+
+<div class="search-overlay" id="searchOverlay">
+
+    <div class="search-box">
+
+        <button class="close-search"
+                id="closeSearch"
+                aria-label="Close search">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+        <span class="search-label">
+            Search Ibn Haico Poetry
+        </span>
+
+        <h2>
+            Find a poem that speaks to you.
+        </h2>
+
+        <form class="search-form"
+              id="homeSearchForm">
+
+            <div class="search-input-wrapper">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="search"
+                    id="homeSearchInput"
+                    placeholder="Search poems, categories, moods..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary">
+
+                Search
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     MOBILE NAVIGATION
+===================================================== -->
+
+<div class="mobile-menu" id="mobileMenu">
+
+    <div class="mobile-menu-header">
+
+        <span>Menu</span>
+
+        <button id="closeMenu"
+                aria-label="Close menu">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+
+    <nav class="mobile-nav">
+
+        <a href="index.html" class="mobile-nav-link active">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+
+        <a href="poems.html" class="mobile-nav-link">
+            <i class="fa-solid fa-feather-pointed"></i>
+            <span>Poems</span>
+        </a>
+
+        <a href="categories.html" class="mobile-nav-link">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Categories</span>
+        </a>
+
+        <a href="collections.html" class="mobile-nav-link">
+            <i class="fa-solid fa-book-open"></i>
+            <span>Collections</span>
+        </a>
+
+        <a href="favorites.html" class="mobile-nav-link">
+            <i class="fa-regular fa-heart"></i>
+            <span>Favorites</span>
+        </a>
+
+        <a href="about.html" class="mobile-nav-link">
+            <i class="fa-regular fa-user"></i>
+            <span>About Ibn Haico</span>
+        </a>
+
+        <a href="contact.html" class="mobile-nav-link">
+            <i class="fa-regular fa-envelope"></i>
+            <span>Contact</span>
+        </a>
+
+    </nav>
+
+
+    <div class="mobile-menu-footer">
+
+        <p>
+            Words have the power to preserve
+            what moments cannot.
+        </p>
+
+        <span>
+            © <span id="mobileYear"></span> Ibn Haico
+        </span>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     HERO SECTION
+===================================================== -->
+
+<main>
+
+<section class="hero-section">
+
+    <div class="hero-background"></div>
+
+    <div class="container hero-grid">
+
+        <!-- HERO CONTENT -->
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+
+                <span class="eyebrow-line"></span>
+
+                <span>
+                    THE WORLD OF IBN HAICO
+                </span>
+
+            </div>
+
+
+            <h1>
+                Where
+                <span>words</span>
+                become
+                <em>memories.</em>
+            </h1>
+
+
+            <p class="hero-description">
+
+                Welcome to the official poetry space of
+                <strong>Ibn Haico</strong> — a collection of
+                emotions, experiences, dreams and thoughts
+                transformed into words.
+
+            </p>
+
+
+            <!-- HERO BUTTONS -->
+
+            <div class="hero-actions">
+
+                <a href="poems.html"
+                   class="btn btn-primary">
+
+                    <i class="fa-solid fa-feather-pointed"></i>
+
+                    Explore Poems
+
+                </a>
+
+
+                <a href="about.html"
+                   class="btn btn-secondary">
+
+                    <span>Meet the Poet</span>
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+            <!-- HERO STATS -->
+
+            <div class="hero-stats">
+
+                <div class="hero-stat">
+
+                    <strong data-count="0"
+                            id="poemCount">
+
+                        0
+
+                    </strong>
+
+                    <span>Poems</span>
+
+                </div>
+
+
+                <div class="stat-divider"></div>
+
+
+                <div class="hero-stat">
+
+                    <strong data-count="0"
+                            id="categoryCount">
+
+                        0
+
+                    </strong>
+
+                    <span>Categories</span>
+
+                </div>
+
+
+                <div class="stat-divider"></div>
+
+
+                <div class="hero-stat">
+
+                    <strong>
+                        ∞
+                    </strong>
+
+                    <span>Stories</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- HERO POET CARD -->
+
+        <div class="hero-visual">
+
+            <div class="hero-image-glow"></div>
+
+            <div class="poet-card">
+
+                <div class="poet-image-wrapper">
+
+                    <!-- Replace this image with the generated Ibn Haico portrait -->
+
+                    <img
+                        src="assets/images/ibn-haico.jpeg"
+                        alt="Ibn Haico - Poet and Writer"
+                        class="poet-image"
+                    >
+
+                    <div class="image-overlay"></div>
+
+
+                    <!-- Floating quote -->
+
+                    <div class="floating-quote">
+
+                        <i class="fa-solid fa-quote-left"></i>
+
+                        <p>
+                            Every heart has a story.
+                            Every story deserves words.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Audio badge -->
+
+                    <div class="audio-badge">
+
+                        <span class="audio-pulse"></span>
+
+                        <i class="fa-solid fa-microphone"></i>
+
+                        <span>
+                            Ibn Haico Voice
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="poet-card-info">
+
+                    <div>
+
+                        <span class="small-label">
+                            POET & WRITER
+                        </span>
+
+                        <h3>
+                            Ibn Haico
+                        </h3>
+
+                    </div>
+
+                    <a href="about.html"
+                       class="round-arrow"
+                       aria-label="About Ibn Haico">
+
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     POEM OF THE DAY
+===================================================== -->
+
+<section class="featured-poem-section section-padding">
+
+    <div class="container">
+
+        <div class="section-heading-row">
+
+            <div class="section-heading">
+
+                <span class="section-kicker">
+                    TODAY'S WORDS
+                </span>
+
+                <h2>
+                    Poem of the Day
+                </h2>
+
+            </div>
+
+
+            <a href="poems.html"
+               class="text-link">
+
+                View all poems
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+
+        <article class="poem-feature-card">
+
+            <div class="poem-feature-content">
+
+                <div class="poem-meta">
+
+                    <span class="poem-category">
+                        MAPENZI
+                    </span>
+
+                    <span class="meta-dot"></span>
+
+                    <span>
+                        Poem of the Day
+                    </span>
+
+                </div>
+
+
+                <h3>
+                    Moyo Wangu
+                </h3>
+
+
+                <p class="poem-excerpt">
+
+                    Kuna maneno ambayo midomo
+                    hushindwa kuyasema, lakini moyo
+                    huyaandika kila siku...
+
+                </p>
+
+
+                <div class="poem-author">
+
+                    <div class="author-mini">
+                        IH
+                    </div>
+
+                    <div>
+                        <span>Written by</span>
+                        <strong>Ibn Haico</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="poem-feature-actions">
+
+                    <a href="poem.html?id=1"
+                       class="btn btn-dark">
+
+                        Read Poem
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+
+                    <button class="audio-button"
+                            data-audio="assets/audio/moyo-wangu.mp3">
+
+                        <i class="fa-solid fa-play"></i>
+
+                        <span>Listen</span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="poem-feature-decoration">
+
+                <span class="vertical-text">
+                    IBN HAICO
+                </span>
+
+                <div class="big-feather">
+                    <i class="fa-solid fa-feather-pointed"></i>
+                </div>
+
+                <span class="decoration-word">
+                    WORDS
+                </span>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     LATEST POEMS
+===================================================== -->
+
+<section class="latest-section section-padding">
+
+    <div class="container">
+
+        <div class="section-heading-row">
+
+            <div class="section-heading">
+
+                <span class="section-kicker">
+                    FRESH FROM THE PEN
+                </span>
+
+                <h2>
+                    Latest Poems
+                </h2>
+
+                <p>
+                    Discover the newest words and emotions
+                    from Ibn Haico.
+                </p>
+
+            </div>
+
+
+            <a href="poems.html"
+               class="text-link">
+
+                Explore Library
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+
+        <div class="poems-grid" id="latestPoems">
+
+            <!-- Poem Card 1 -->
+
+            <article class="poem-card">
+
+                <div class="poem-card-top">
+
+                    <span class="card-category">
+                        MAISHA
+                    </span>
+
+                    <button class="favorite-icon"
+                            aria-label="Add to favorites">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+                </div>
+
+
+                <div class="poem-card-body">
+
+                    <span class="card-date">
+                        15 SEP 2026
+                    </span>
+
+                    <h3>
+                        Safari ya Maisha
+                    </h3>
+
+                    <p>
+                        Maisha ni safari ambayo kila
+                        hatua huacha alama...
+                    </p>
+
+                    <a href="poem.html?id=2"
+                       class="card-read-link">
+
+                        Read poem
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- Poem Card 2 -->
+
+            <article class="poem-card">
+
+                <div class="poem-card-top">
+
+                    <span class="card-category">
+                        MAPENZI
+                    </span>
+
+                    <button class="favorite-icon"
+                            aria-label="Add to favorites">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+                </div>
+
+
+                <div class="poem-card-body">
+
+                    <span class="card-date">
+                        12 SEP 2026
+                    </span>
+
+                    <h3>
+                        Moyo Wangu
+                    </h3>
+
+                    <p>
+                        Kuna mahali ambapo moyo
+                        hupumzika bila kuuliza...
+                    </p>
+
+                    <a href="poem.html?id=1"
+                       class="card-read-link">
+
+                        Read poem
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- Poem Card 3 -->
+
+            <article class="poem-card">
+
+                <div class="poem-card-top">
+
+                    <span class="card-category">
+                        HAMASA
+                    </span>
+
+                    <button class="favorite-icon"
+                            aria-label="Add to favorites">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+                </div>
+
+
+                <div class="poem-card-body">
+
+                    <span class="card-date">
+                        09 SEP 2026
+                    </span>
+
+                    <h3>
+                        Usikate Tamaa
+                    </h3>
+
+                    <p>
+                        Giza la leo si mwisho wa
+                        mwanga wa kesho...
+                    </p>
+
+                    <a href="poem.html?id=3"
+                       class="card-read-link">
+
+                        Read poem
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CATEGORIES
+===================================================== -->
+
+<section class="categories-section section-padding">
+
+    <div class="container">
+
+        <div class="section-heading centered">
+
+            <span class="section-kicker">
+                EXPLORE BY FEELING
+            </span>
+
+            <h2>
+                Find Your Kind of Words
+            </h2>
+
+            <p>
+                Every emotion has a language.
+                Explore poems by category.
+            </p>
+
+        </div>
+
+
+        <div class="categories-grid">
+
+            <a href="categories.html?category=mapenzi"
+               class="category-card category-love">
+
+                <div class="category-icon">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+
+                <div>
+
+                    <span>
+                        12 Poems
+                    </span>
+
+                    <h3>
+                        Mapenzi
+                    </h3>
+
+                </div>
+
+                <i class="fa-solid fa-arrow-up-right-from-square category-arrow"></i>
+
+            </a>
+
+
+            <a href="categories.html?category=maisha"
+               class="category-card">
+
+                <div class="category-icon">
+                    <i class="fa-solid fa-road"></i>
+                </div>
+
+                <div>
+
+                    <span>
+                        08 Poems
+                    </span>
+
+                    <h3>
+                        Maisha
+                    </h3>
+
+                </div>
+
+                <i class="fa-solid fa-arrow-up-right-from-square category-arrow"></i>
+
+            </a>
+
+
+            <a href="categories.html?category=jamii"
+               class="category-card">
+
+                <div class="category-icon">
+                    <i class="fa-solid fa-people-group"></i>
+                </div>
+
+                <div>
+
+                    <span>
+                        06 Poems
+                    </span>
+
+                    <h3>
+                        Jamii
+                    </h3>
+
+                </div>
+
+                <i class="fa-solid fa-arrow-up-right-from-square category-arrow"></i>
+
+            </a>
+
+
+            <a href="categories.html?category=hamasa"
+               class="category-card">
+
+                <div class="category-icon">
+                    <i class="fa-solid fa-fire"></i>
+                </div>
+
+                <div>
+
+                    <span>
+                        10 Poems
+                    </span>
+
+                    <h3>
+                        Hamasa
+                    </h3>
+
+                </div>
+
+                <i class="fa-solid fa-arrow-up-right-from-square category-arrow"></i>
+
+            </a>
+
+
+            <a href="categories.html?category=uzalendo"
+               class="category-card">
+
+                <div class="category-icon">
+                    <i class="fa-solid fa-flag"></i>
+                </div>
+
+                <div>
+
+                    <span>
+                        05 Poems
+                    </span>
+
+                    <h3>
+                        Uzalendo
+                    </h3>
+
+                </div>
+
+                <i class="fa-solid fa-arrow-up-right-from-square category-arrow"></i>
+
+            </a>
+
+
+            <a href="categories.html?category=imani"
+               class="category-card">
+
+                <div class="category-icon">
+                    <i class="fa-solid fa-star-and-crescent"></i>
+                </div>
+
+                <div>
+
+                    <span>
+                        04 Poems
+                    </span>
+
+                    <h3>
+                        Imani
+                    </h3>
+
+                </div>
+
+                <i class="fa-solid fa-arrow-up-right-from-square category-arrow"></i>
+
+            </a>
+
+        </div>
+
+
+        <div class="center-action">
+
+            <a href="categories.html"
+               class="btn btn-outline">
+
+                Explore All Categories
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     IBN HAICO VOICE
+===================================================== -->
+
+<section class="voice-section section-padding">
+
+    <div class="container">
+
+        <div class="voice-card">
+
+            <div class="voice-content">
+
+                <span class="section-kicker">
+                    LISTEN TO THE WORDS
+                </span>
+
+                <h2>
+                    Ibn Haico Voice
+                </h2>
+
+                <p>
+                    Some poems are meant to be read.
+                    Others are meant to be heard.
+                    Listen to Ibn Haico bring his words
+                    to life through his own voice.
+                </p>
+
+
+                <a href="poems.html?audio=true"
+                   class="btn btn-light">
+
+                    <i class="fa-solid fa-headphones"></i>
+
+                    Explore Audio Poems
+
+                </a>
+
+            </div>
+
+
+            <div class="voice-visual">
+
+                <div class="sound-wave">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </div>
+
+
+                <div class="voice-player-mini">
+
+                    <button class="voice-play"
+                            aria-label="Play Ibn Haico Voice">
+
+                        <i class="fa-solid fa-play"></i>
+
+                    </button>
+
+                    <div class="voice-track">
+
+                        <span>
+                            Ibn Haico Voice
+                        </span>
+
+                        <div class="track-line">
+
+                            <span class="track-progress"></span>
+
+                        </div>
+
+                    </div>
+
+                    <span class="voice-time">
+                        00:00
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     ABOUT POET
+===================================================== -->
+
+<section class="about-preview-section section-padding">
+
+    <div class="container about-preview-grid">
+
+        <div class="about-preview-image">
+
+            <img
+                src="assets/images/ibn-haico.jpg"
+                alt="Portrait of Ibn Haico"
+            >
+
+            <div class="image-caption">
+                <span>
+                    THE POET
+                </span>
+
+                <strong>
+                    Ibn Haico
+                </strong>
+            </div>
+
+        </div>
+
+
+        <div class="about-preview-content">
+
+            <span class="section-kicker">
+                BEHIND THE WORDS
+            </span>
+
+            <h2>
+                Meet the mind
+                behind the poetry.
+            </h2>
+
+            <p>
+                Ibn Haico is a poet and creative writer
+                whose words explore life, love, society,
+                hope, dreams and the experiences that
+                shape us.
+            </p>
+
+            <p>
+                This platform is his digital library —
+                a place where every poem can be preserved,
+                discovered, read and heard.
+            </p>
+
+
+            <div class="about-signature">
+                Ibn Haico
+            </div>
+
+
+            <a href="about.html"
+               class="text-link">
+
+                Discover his story
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     QUOTE SECTION
+===================================================== -->
+
+<section class="quote-section">
+
+    <div class="container">
+
+        <div class="quote-content">
+
+            <span class="quote-mark">
+                “
+            </span>
+
+            <blockquote>
+                Words may disappear from the lips,
+                but they can live forever on a page.
+            </blockquote>
+
+            <div class="quote-author">
+                — Ibn Haico
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     NEWSLETTER / UPDATES
+===================================================== -->
+
+<section class="newsletter-section section-padding">
+
+    <div class="container">
+
+        <div class="newsletter-card">
+
+            <div>
+
+                <span class="section-kicker">
+                    STAY CONNECTED
+                </span>
+
+                <h2>
+                    Never miss a new poem.
+                </h2>
+
+                <p>
+                    Get notified when new poems,
+                    collections and audio readings
+                    are published.
+                </p>
+
+            </div>
+
+
+            <form class="newsletter-form"
+                  id="newsletterForm">
+
+                <div class="newsletter-input">
+
+                    <i class="fa-regular fa-envelope"></i>
+
+                    <input
+                        type="email"
+                        placeholder="Your email address"
+                        required
+                    >
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-dark">
+
+                    Subscribe
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="site-footer">
+
+    <div class="container">
+
+        <div class="footer-main">
+
+            <!-- BRAND -->
+
+            <div class="footer-brand">
+
+                <a href="index.html"
+                   class="brand footer-logo">
+
+                    <div class="brand-symbol">
+                        IH
+                    </div>
+
+                    <div class="brand-text">
+
+                        <strong>
+                            Ibn Haico
+                        </strong>
+
+                        <span>
+                            Poetry & Words
+                        </span>
+
+                    </div>
+
+                </a>
+
+
+                <p>
+                    A digital home for poetry,
+                    emotions, stories and words
+                    by Ibn Haico.
+                </p>
+
+
+                <div class="social-links">
+
+                    <a href="wa.me/255718170176"
+                       aria-label="WhatsApp"
+                       title="WhatsApp">
+
+                        <i class="fa-brands fa-whatsapp"></i>
+
+                    </a>
+
+                    <a href="#"
+                       aria-label="TikTok"
+                       title="TikTok">
+
+                        <i class="fa-brands fa-tiktok"></i>
+
+                    </a>
+
+                    <a href="#"
+                       aria-label="Instagram"
+                       title="Instagram">
+
+                        <i class="fa-brands fa-instagram"></i>
+
+                    </a>
+
+                    <a href="#"
+                       aria-label="Facebook"
+                       title="Facebook">
+
+                        <i class="fa-brands fa-facebook-f"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- EXPLORE -->
+
+            <div class="footer-column">
+
+                <h3>
+                    Explore
+                </h3>
+
+                <a href="poems.html">
+                    Poems
+                </a>
+
+                <a href="categories.html">
+                    Categories
+                </a>
+
+                <a href="collections.html">
+                    Collections
+                </a>
+
+                <a href="favorites.html">
+                    Favorites
+                </a>
+
+            </div>
+
+
+            <!-- INFORMATION -->
+
+            <div class="footer-column">
+
+                <h3>
+                    Information
+                </h3>
+
+                <a href="about.html">
+                    About Ibn Haico
+                </a>
+
+                <a href="about-platform.html">
+                    About Platform
+                </a>
+
+                <a href="contact.html">
+                    Contact
+                </a>
+
+                <a href="privacy.html">
+                    Privacy
+                </a>
+
+            </div>
+
+
+            <!-- CONTACT -->
+
+            <div class="footer-column footer-contact">
+
+                <h3>
+                    Get in Touch
+                </h3>
+
+                <a href="tel:+255718170176">
+                    <i class="fa-solid fa-phone"></i>
+                    +255 718 170 176
+                </a>
+
+                <a href="mailto:ayoubhafidhi1@gmail.com">
+                    <i class="fa-regular fa-envelope"></i>
+                    ayoubhafidhi1@gmail.com
+                </a>
+
+                <span>
+                    <i class="fa-solid fa-location-dot"></i>
+                    Tanzania
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER BOTTOM -->
+
+        <div class="footer-bottom">
+
+            <p>
+                © <span id="currentYear"></span>
+                Ibn Haico. All rights reserved.
+            </p>
+
+            <p>
+                Crafted with
+                <i class="fa-solid fa-heart"></i>
+                for poetry.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- =====================================================
+     GLOBAL AUDIO PLAYER
+===================================================== -->
+
+<div class="global-audio-player"
+     id="globalAudioPlayer">
+
+    <div class="audio-player-info">
+
+        <div class="audio-player-icon">
+            <i class="fa-solid fa-music"></i>
+        </div>
+
+        <div>
+
+            <strong id="audioTitle">
+                Ibn Haico Voice
+            </strong>
+
+            <span id="audioArtist">
+                Ibn Haico
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="audio-player-controls">
+
+        <button id="audioPrev"
+                aria-label="Previous">
+
+            <i class="fa-solid fa-backward-step"></i>
+
+        </button>
+
+        <button id="audioPlay"
+                class="main-audio-play"
+                aria-label="Play">
+
+            <i class="fa-solid fa-play"></i>
+
+        </button>
+
+        <button id="audioNext"
+                aria-label="Next">
+
+            <i class="fa-solid fa-forward-step"></i>
+
+        </button>
+
+    </div>
+
+
+    <div class="audio-progress-area">
+
+        <span id="audioCurrentTime">
+            00:00
+        </span>
+
+        <input
+            type="range"
+            id="audioProgress"
+            min="0"
+            max="100"
+            value="0"
+        >
+
+        <span id="audioDuration">
+            00:00
+        </span>
+
+    </div>
+
+
+    <div class="audio-player-extra">
+
+        <button id="audioVolume"
+                aria-label="Volume">
+
+            <i class="fa-solid fa-volume-high"></i>
+
+        </button>
+
+        <button id="closeAudioPlayer"
+                aria-label="Close player">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     NOTIFICATION TOAST
+===================================================== -->
+
+<div class="toast-container"
+     id="toastContainer">
+
+    <div class="toast">
+
+        <div class="toast-icon">
+            <i class="fa-solid fa-bell"></i>
+        </div>
+
+        <div class="toast-content">
+
+            <strong id="toastTitle">
+                New Poem
+            </strong>
+
+            <p id="toastMessage">
+                A new poem has been published.
+            </p>
+
+        </div>
+
+        <button id="closeToast"
+                aria-label="Close notification">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+</div>
+<!-- =========================================================
+     FLOATING WHATSAPP
+========================================================= -->
+
+<a
+    href="https://wa.me/255718170176?text=Hello%20Ibn%20Haico%2C%20I%20visited%20your%20poetry%20website."
+    class="floating-whatsapp"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with Ibn Haico on WhatsApp"
+    title="Chat with Ibn Haico"
+>
+    <i class="fa-brands fa-whatsapp"></i>
+
+    <span class="whatsapp-tooltip">
+        Chat with me
+    </span>
+</a>
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+  
+<script src="js/poems.js"></script>
+<script src="js/app.js"></script>
+<script src="js/player.js"></script>
+<script src="js/search.js"></script>
+
+
+<!-- Supabase integration: configure js/supabase-config.js first -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/supabase-integration.js"></script>
+</body>
+</html>

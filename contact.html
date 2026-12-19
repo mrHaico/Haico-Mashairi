@@ -1,0 +1,2773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Contact Ibn Haico, request a custom poem, collaborate, or connect through WhatsApp and email.">
+
+    <meta name="keywords"
+          content="Ibn Haico, poetry, custom poems, Swahili poetry, poet, Tanzania">
+
+    <meta name="author"
+          content="Ibn Haico">
+
+    <title>Contact | Ibn Haico Poetry</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Responsive CSS -->
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+
+        /* =========================================================
+           CONTACT PAGE
+        ========================================================= */
+
+        .contact-page {
+            min-height: 100vh;
+        }
+
+        /* HERO */
+
+        .contact-hero {
+            position: relative;
+            overflow: hidden;
+            padding: 90px 20px 70px;
+            background:
+                radial-gradient(circle at 10% 20%, rgba(37, 99, 235, .10), transparent 32%),
+                radial-gradient(circle at 90% 10%, rgba(124, 58, 237, .09), transparent 30%);
+        }
+
+        .contact-hero-inner {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .contact-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(37, 99, 235, .09);
+            color: #2563eb;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            margin-bottom: 22px;
+        }
+
+        .contact-hero h1 {
+            margin: 0 0 20px;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(42px, 6vw, 72px);
+            line-height: 1.05;
+            letter-spacing: -.035em;
+        }
+
+        .contact-hero h1 span {
+            color: #2563eb;
+        }
+
+        .contact-hero p {
+            max-width: 650px;
+            margin: 0 0 30px;
+            font-size: 17px;
+            line-height: 1.8;
+            opacity: .78;
+        }
+
+        .contact-hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 48px;
+            padding: 0 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: .25s ease;
+            border: 1px solid transparent;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .contact-btn.primary {
+            background: #2563eb;
+            color: #fff;
+        }
+
+        .contact-btn.secondary {
+            border-color: rgba(100, 116, 139, .25);
+            background: rgba(255,255,255,.65);
+            color: inherit;
+        }
+
+        .contact-hero-card {
+            position: relative;
+            border-radius: 26px;
+            padding: 30px;
+            background: rgba(255,255,255,.78);
+            border: 1px solid rgba(100,116,139,.16);
+            box-shadow: 0 25px 70px rgba(15,23,42,.10);
+            backdrop-filter: blur(15px);
+        }
+
+        .contact-card-top {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 26px;
+        }
+
+        .contact-avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(37,99,235,.15);
+        }
+
+        .contact-card-top h3 {
+            margin: 0 0 5px;
+            font-size: 20px;
+        }
+
+        .contact-card-top p {
+            margin: 0;
+            font-size: 13px;
+            opacity: .65;
+        }
+
+        .contact-methods {
+            display: grid;
+            gap: 12px;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 15px;
+            border-radius: 15px;
+            background: rgba(248,250,252,.9);
+            text-decoration: none;
+            color: inherit;
+            transition: .25s ease;
+        }
+
+        .contact-method:hover {
+            transform: translateX(4px);
+            background: rgba(37,99,235,.07);
+        }
+
+        .contact-method-icon {
+            width: 42px;
+            height: 42px;
+            flex: 0 0 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: rgba(37,99,235,.10);
+            color: #2563eb;
+        }
+
+        .contact-method strong {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 3px;
+        }
+
+        .contact-method small {
+            opacity: .65;
+            font-size: 12px;
+        }
+
+        /* SECTION */
+
+        .contact-section {
+            padding: 80px 20px;
+        }
+
+        .contact-section-inner {
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+
+        .section-heading {
+            max-width: 720px;
+            margin-bottom: 42px;
+        }
+
+        .section-heading.center {
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+
+        .section-heading .label {
+            display: block;
+            margin-bottom: 10px;
+            color: #2563eb;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+        }
+
+        .section-heading h2 {
+            margin: 0 0 14px;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(32px, 4vw, 48px);
+            line-height: 1.15;
+        }
+
+        .section-heading p {
+            margin: 0;
+            line-height: 1.75;
+            opacity: .68;
+        }
+
+        /* CONTACT + REQUEST GRID */
+
+        .contact-main-grid {
+            display: grid;
+            grid-template-columns: .75fr 1.25fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        /* INFO PANEL */
+
+        .contact-info-panel {
+            padding: 30px;
+            border-radius: 24px;
+            background: #0f172a;
+            color: #fff;
+            box-shadow: 0 20px 55px rgba(15,23,42,.15);
+        }
+
+        .contact-info-panel h3 {
+            margin: 0 0 12px;
+            font-family: "Playfair Display", serif;
+            font-size: 28px;
+        }
+
+        .contact-info-panel > p {
+            margin: 0 0 26px;
+            line-height: 1.7;
+            opacity: .72;
+            font-size: 14px;
+        }
+
+        .info-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-item i {
+            width: 35px;
+            height: 35px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: rgba(255,255,255,.08);
+            color: #93c5fd;
+        }
+
+        .info-item strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 3px;
+        }
+
+        .info-item span,
+        .info-item a {
+            color: rgba(255,255,255,.65);
+            font-size: 12px;
+            text-decoration: none;
+            line-height: 1.5;
+        }
+
+        .info-note {
+            margin-top: 24px;
+            padding: 16px;
+            border-radius: 14px;
+            background: rgba(255,255,255,.06);
+            font-size: 12px;
+            line-height: 1.7;
+            color: rgba(255,255,255,.65);
+        }
+
+        /* REQUEST FORM */
+
+        .request-form-card {
+            padding: 34px;
+            border-radius: 24px;
+            background: rgba(255,255,255,.8);
+            border: 1px solid rgba(100,116,139,.16);
+            box-shadow: 0 20px 55px rgba(15,23,42,.07);
+        }
+
+        .request-form-header {
+            margin-bottom: 28px;
+        }
+
+        .request-form-header h3 {
+            margin: 0 0 8px;
+            font-size: 24px;
+        }
+
+        .request-form-header p {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.6;
+            opacity: .65;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .form-group label span {
+            opacity: .5;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            border: 1px solid rgba(100,116,139,.22);
+            background: rgba(248,250,252,.9);
+            color: inherit;
+            border-radius: 11px;
+            padding: 13px 14px;
+            outline: none;
+            font-family: inherit;
+            font-size: 13px;
+            transition: .2s ease;
+            box-sizing: border-box;
+        }
+
+        .form-group textarea {
+            min-height: 140px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,.10);
+        }
+
+        /* CHECKBOX */
+
+        .voice-request {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            padding: 14px;
+            border-radius: 12px;
+            background: rgba(37,99,235,.055);
+            border: 1px solid rgba(37,99,235,.10);
+        }
+
+        .voice-request input {
+            margin-top: 3px;
+        }
+
+        .voice-request strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 3px;
+        }
+
+        .voice-request small {
+            font-size: 11px;
+            line-height: 1.5;
+            opacity: .6;
+        }
+
+        .form-submit {
+            margin-top: 22px;
+            width: 100%;
+            min-height: 52px;
+            border: none;
+            border-radius: 13px;
+            background: #2563eb;
+            color: #fff;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(37,99,235,.25);
+        }
+
+        .form-submit i {
+            margin-right: 7px;
+        }
+
+        .form-help {
+            margin: 12px 0 0;
+            text-align: center;
+            font-size: 11px;
+            opacity: .55;
+            line-height: 1.5;
+        }
+
+        /* SERVICES */
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .service-card {
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(100,116,139,.14);
+            background: rgba(255,255,255,.7);
+            transition: .25s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(15,23,42,.08);
+        }
+
+        .service-icon {
+            width: 46px;
+            height: 46px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: rgba(37,99,235,.09);
+            color: #2563eb;
+            margin-bottom: 17px;
+        }
+
+        .service-card h3 {
+            margin: 0 0 8px;
+            font-size: 16px;
+        }
+
+        .service-card p {
+            margin: 0;
+            font-size: 12px;
+            line-height: 1.7;
+            opacity: .65;
+        }
+
+        /* PROCESS */
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .process-card {
+            position: relative;
+            padding: 25px 20px;
+            border-radius: 20px;
+            background: rgba(248,250,252,.75);
+            border: 1px solid rgba(100,116,139,.13);
+        }
+
+        .process-number {
+            font-family: "Playfair Display", serif;
+            font-size: 34px;
+            font-weight: 700;
+            color: #2563eb;
+            opacity: .8;
+            margin-bottom: 10px;
+        }
+
+        .process-card h3 {
+            margin: 0 0 7px;
+            font-size: 15px;
+        }
+
+        .process-card p {
+            margin: 0;
+            font-size: 12px;
+            line-height: 1.65;
+            opacity: .6;
+        }
+
+        /* FAQ */
+
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            gap: 10px;
+        }
+
+        .faq-item {
+            border: 1px solid rgba(100,116,139,.15);
+            border-radius: 15px;
+            overflow: hidden;
+            background: rgba(255,255,255,.7);
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 18px 20px;
+            border: none;
+            background: transparent;
+            color: inherit;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .faq-question i {
+            transition: transform .25s ease;
+            opacity: .55;
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 0 20px 18px;
+        }
+
+        .faq-answer p {
+            margin: 0;
+            font-size: 12px;
+            line-height: 1.7;
+            opacity: .62;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* CTA */
+
+        .contact-cta {
+            margin-top: 20px;
+            padding: 55px 30px;
+            text-align: center;
+            border-radius: 25px;
+            background:
+                linear-gradient(135deg, rgba(37,99,235,.10), rgba(124,58,237,.08));
+            border: 1px solid rgba(37,99,235,.10);
+        }
+
+        .contact-cta h2 {
+            margin: 0 0 12px;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(30px, 4vw, 44px);
+        }
+
+        .contact-cta p {
+            max-width: 600px;
+            margin: 0 auto 24px;
+            font-size: 13px;
+            line-height: 1.7;
+            opacity: .65;
+        }
+
+        .cta-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* TOAST */
+
+        .contact-toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 9999;
+            max-width: 350px;
+            padding: 15px 18px;
+            border-radius: 13px;
+            background: #0f172a;
+            color: #fff;
+            box-shadow: 0 15px 40px rgba(0,0,0,.2);
+            font-size: 13px;
+            line-height: 1.5;
+            transform: translateY(130px);
+            opacity: 0;
+            pointer-events: none;
+            transition: .3s ease;
+        }
+
+        .contact-toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* DARK MODE */
+
+        body.dark-mode .contact-hero {
+            background:
+                radial-gradient(circle at 10% 20%, rgba(37,99,235,.15), transparent 32%),
+                radial-gradient(circle at 90% 10%, rgba(124,58,237,.12), transparent 30%);
+        }
+
+        body.dark-mode .contact-hero-card,
+        body.dark-mode .request-form-card,
+        body.dark-mode .service-card,
+        body.dark-mode .faq-item {
+            background: rgba(17,24,39,.82);
+            border-color: rgba(255,255,255,.08);
+        }
+
+        body.dark-mode .contact-btn.secondary {
+            background: rgba(17,24,39,.7);
+            border-color: rgba(255,255,255,.10);
+        }
+
+        body.dark-mode .contact-method,
+        body.dark-mode .process-card {
+            background: rgba(31,41,55,.65);
+        }
+
+        body.dark-mode .form-group input,
+        body.dark-mode .form-group select,
+        body.dark-mode .form-group textarea {
+            background: rgba(31,41,55,.8);
+            border-color: rgba(255,255,255,.10);
+            color: #fff;
+        }
+
+        body.dark-mode .voice-request {
+            background: rgba(37,99,235,.10);
+        }
+
+        body.dark-mode .contact-cta {
+            background:
+                linear-gradient(135deg, rgba(37,99,235,.15), rgba(124,58,237,.12));
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+
+            .contact-hero {
+                padding: 65px 18px 50px;
+            }
+
+            .contact-hero-inner {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .contact-hero-card {
+                max-width: 650px;
+            }
+
+            .contact-section {
+                padding: 60px 18px;
+            }
+
+            .contact-main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .contact-hero h1 {
+                font-size: 43px;
+            }
+
+            .contact-hero p {
+                font-size: 14px;
+            }
+
+            .contact-hero-actions {
+                display: grid;
+                grid-template-columns: 1fr;
+            }
+
+            .contact-btn {
+                width: 100%;
+            }
+
+            .contact-hero-card {
+                padding: 22px;
+                border-radius: 20px;
+            }
+
+            .contact-section {
+                padding: 48px 14px;
+            }
+
+            .section-heading {
+                margin-bottom: 30px;
+            }
+
+            .section-heading h2 {
+                font-size: 31px;
+            }
+
+            .contact-info-panel,
+            .request-form-card {
+                padding: 22px;
+                border-radius: 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .service-grid,
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-cta {
+                padding: 40px 20px;
+                border-radius: 20px;
+            }
+
+            .contact-toast {
+                left: 14px;
+                right: 14px;
+                bottom: 14px;
+                max-width: none;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="contact-page">
+
+    <!-- =========================================================
+         HEADER
+    ========================================================= -->
+
+    <header class="site-header" id="siteHeader">
+
+        <div class="header-inner">
+
+            <a href="index.html" class="site-logo">
+                <span class="logo-mark">IH</span>
+
+                <span class="logo-text">
+                    <strong>Ibn Haico</strong>
+                    <small>Poetry</small>
+                </span>
+            </a>
+
+            <!-- DESKTOP NAV -->
+
+            <nav class="main-nav">
+
+                <a href="index.html">
+                    <i class="fa-solid fa-house"></i>
+                    Home
+                </a>
+
+                <a href="poems.html">
+                    <i class="fa-solid fa-book-open"></i>
+                    Poems
+                </a>
+
+                <a href="categories.html">
+                    <i class="fa-solid fa-layer-group"></i>
+                    Categories
+                </a>
+
+                <a href="collections.html">
+                    <i class="fa-solid fa-folder-open"></i>
+                    Collections
+                </a>
+
+                <a href="about.html">
+                    <i class="fa-solid fa-user"></i>
+                    About
+                </a>
+
+                <a href="contact.html" class="active">
+                    <i class="fa-solid fa-envelope"></i>
+                    Contact
+                </a>
+
+            </nav>
+
+            <!-- HEADER ACTIONS -->
+
+            <div class="header-actions">
+
+                <button type="button"
+                        class="icon-button"
+                        id="searchButton"
+                        aria-label="Search">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                </button>
+
+                <button type="button"
+                        class="icon-button"
+                        id="themeButton"
+                        aria-label="Toggle theme">
+
+                    <i class="fa-solid fa-moon"></i>
+
+                </button>
+
+                <a href="favorites.html"
+                   class="icon-button"
+                   aria-label="Favorites">
+
+                    <i class="fa-solid fa-heart"></i>
+
+                </a>
+
+                <button type="button"
+                        class="menu-button"
+                        id="menuButton"
+                        aria-label="Open menu">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================================
+         SEARCH OVERLAY
+    ========================================================= -->
+
+    <div class="search-overlay" id="searchOverlay">
+
+        <div class="search-overlay-inner">
+
+            <button type="button"
+                    class="search-close"
+                    id="closeSearch"
+                    aria-label="Close search">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+            <form id="homeSearchForm">
+
+                <div class="search-input-wrapper">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="search"
+                        id="homeSearchInput"
+                        placeholder="Search poems, themes, moods..."
+                        autocomplete="off"
+                    >
+
+                </div>
+
+            </form>
+
+            <p class="search-hint">
+                Search for poems, themes, moods or collections.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         MOBILE MENU
+    ========================================================= -->
+
+    <div class="mobile-menu-overlay"
+         id="mobileMenuOverlay"></div>
+
+    <aside class="mobile-menu"
+           id="mobileMenu">
+
+        <div class="mobile-menu-header">
+
+            <div class="mobile-menu-brand">
+
+                <span class="mobile-menu-logo">IH</span>
+
+                <div>
+                    <strong>Ibn Haico</strong>
+                    <small>Poetry Platform</small>
+                </div>
+
+            </div>
+
+            <button type="button"
+                    class="mobile-menu-close"
+                    id="closeMenu"
+                    aria-label="Close menu">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+        <div class="mobile-menu-body">
+
+            <nav class="mobile-nav">
+
+                <a href="index.html"
+                   class="mobile-nav-link">
+
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+
+                </a>
+
+                <a href="poems.html"
+                   class="mobile-nav-link">
+
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Poems</span>
+
+                </a>
+
+                <a href="categories.html"
+                   class="mobile-nav-link">
+
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Categories</span>
+
+                </a>
+
+                <a href="collections.html"
+                   class="mobile-nav-link">
+
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span>Collections</span>
+
+                </a>
+
+                <a href="about.html"
+                   class="mobile-nav-link">
+
+                    <i class="fa-solid fa-user"></i>
+                    <span>About Ibn Haico</span>
+
+                </a>
+
+                <a href="contact.html"
+                   class="mobile-nav-link active">
+
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>Contact</span>
+
+                </a>
+
+                <a href="favorites.html"
+                   class="mobile-nav-link">
+
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Favorites</span>
+
+                </a>
+
+            </nav>
+
+
+            <div class="mobile-menu-actions">
+
+                <button type="button"
+                        class="mobile-action"
+                        id="mobileSearchButton">
+
+                    <span>
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        Search
+                    </span>
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                </button>
+
+
+                <button type="button"
+                        class="mobile-action"
+                        id="mobileThemeButton">
+
+                    <span>
+                        <i class="fa-solid fa-moon"
+                           id="mobileThemeIcon"></i>
+
+                        <span id="mobileThemeText">
+                            Dark Mode
+                        </span>
+                    </span>
+
+                    <span class="theme-status"
+                          id="mobileThemeStatus">
+
+                        Off
+
+                    </span>
+
+                </button>
+
+            </div>
+
+
+            <div class="mobile-contact-box">
+
+                <small>
+                    Connect with Ibn Haico
+                </small>
+
+                <a href="https://wa.me/255718170176"
+                   target="_blank"
+                   rel="noopener">
+
+                    <i class="fa-brands fa-whatsapp"></i>
+                    WhatsApp
+
+                </a>
+
+                <a href="mailto:ayoubhafidhi1@gmail.com">
+
+                    <i class="fa-solid fa-envelope"></i>
+                    Email
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="mobile-menu-footer">
+
+            <span>
+                © <span id="mobileYear"></span> Ibn Haico
+            </span>
+
+            <span>
+                Poetry • Words • Life
+            </span>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================================================
+         HERO
+    ========================================================= -->
+
+    <section class="contact-hero">
+
+        <div class="contact-hero-inner">
+
+            <div>
+
+                <span class="contact-eyebrow">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    Let's Connect
+                </span>
+
+                <h1>
+                    Let's turn your
+                    <span>idea</span>
+                    into words.
+                </h1>
+
+                <p>
+                    Whether you want to request a custom poem,
+                    collaborate on a creative project, or simply
+                    connect with Ibn Haico, this is the place to start.
+                </p>
+
+                <div class="contact-hero-actions">
+
+                    <a href="#custom-request"
+                       class="contact-btn primary">
+
+                        <i class="fa-solid fa-pen-nib"></i>
+                        Request a Custom Poem
+
+                    </a>
+
+                    <a href="https://wa.me/255718170176"
+                       target="_blank"
+                       rel="noopener"
+                       class="contact-btn secondary">
+
+                        <i class="fa-brands fa-whatsapp"></i>
+                        Chat on WhatsApp
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONTACT CARD -->
+
+            <div class="contact-hero-card">
+
+                <div class="contact-card-top">
+
+                    <img
+                        src="assets/images/ibn-haico.jpg"
+                        alt="Ibn Haico"
+                        class="contact-avatar"
+                        onerror="this.style.display='none';"
+                    >
+
+                    <div>
+
+                        <h3>
+                            Ibn Haico
+                        </h3>
+
+                        <p>
+                            Poet • Writer • Creative
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="contact-methods">
+
+                    <a href="https://wa.me/255718170176"
+                       target="_blank"
+                       rel="noopener"
+                       class="contact-method">
+
+                        <span class="contact-method-icon">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </span>
+
+                        <span>
+                            <strong>WhatsApp</strong>
+                            <small>Direct conversation</small>
+                        </span>
+
+                    </a>
+
+
+                    <a href="mailto:ayoubhafidhi1@gmail.com"
+                       class="contact-method">
+
+                        <span class="contact-method-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                        </span>
+
+                        <span>
+                            <strong>Email</strong>
+                            <small>ayoubhafidhi1@gmail.com</small>
+                        </span>
+
+                    </a>
+
+
+                    <a href="tel:+255718170176"
+                       class="contact-method">
+
+                        <span class="contact-method-icon">
+                            <i class="fa-solid fa-phone"></i>
+                        </span>
+
+                        <span>
+                            <strong>Phone</strong>
+                            <small>+255 718 170 176</small>
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         CUSTOM REQUEST
+    ========================================================= -->
+
+    <section class="contact-section"
+             id="custom-request">
+
+        <div class="contact-section-inner">
+
+            <div class="section-heading">
+
+                <span class="label">
+                    Custom Writing
+                </span>
+
+                <h2>
+                    Request a poem written for you.
+                </h2>
+
+                <p>
+                    Tell me your story, occasion or idea.
+                    I'll use your details to understand the feeling
+                    and direction you want before writing.
+                </p>
+
+            </div>
+
+
+            <div class="contact-main-grid">
+
+                <!-- INFO -->
+
+                <div class="contact-info-panel">
+
+                    <h3>
+                        What can I write?
+                    </h3>
+
+                    <p>
+                        From personal messages to important
+                        occasions and creative brand projects,
+                        poetry can be shaped around your purpose.
+                    </p>
+
+
+                    <div class="info-list">
+
+                        <div class="info-item">
+
+                            <i class="fa-solid fa-heart"></i>
+
+                            <div>
+
+                                <strong>
+                                    Personal & Romantic
+                                </strong>
+
+                                <span>
+                                    Love, appreciation, memories and special messages.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="info-item">
+
+                            <i class="fa-solid fa-graduation-cap"></i>
+
+                            <div>
+
+                                <strong>
+                                    Graduation & Academic
+                                </strong>
+
+                                <span>
+                                    Graduation, farewell and academic celebrations.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="info-item">
+
+                            <i class="fa-solid fa-calendar-days"></i>
+
+                            <div>
+
+                                <strong>
+                                    Events & Occasions
+                                </strong>
+
+                                <span>
+                                    Birthdays, weddings, anniversaries and ceremonies.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="info-item">
+
+                            <i class="fa-solid fa-building"></i>
+
+                            <div>
+
+                                <strong>
+                                    Business & Brand
+                                </strong>
+
+                                <span>
+                                    Creative poetry for brands, campaigns and identity.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="info-item">
+
+                            <i class="fa-solid fa-people-group"></i>
+
+                            <div>
+
+                                <strong>
+                                    Social & Community
+                                </strong>
+
+                                <span>
+                                    Community messages, awareness and social themes.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-note">
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        Custom requests are discussed individually.
+                        Share enough details so the creative direction
+                        can be understood clearly.
+
+                    </div>
+
+                </div>
+
+
+                <!-- FORM -->
+
+                <div class="request-form-card">
+
+                    <div class="request-form-header">
+
+                        <h3>
+                            Custom Poem Request
+                        </h3>
+
+                        <p>
+                            Complete the form below. When you submit,
+                            WhatsApp will open with your request already
+                            prepared for Ibn Haico.
+                        </p>
+
+                    </div>
+
+
+                    <form id="customPoemForm">
+
+                        <div class="form-grid">
+
+                            <!-- NAME -->
+
+                            <div class="form-group">
+
+                                <label for="requestName">
+                                    Your Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="requestName"
+                                    name="name"
+                                    placeholder="Enter your name"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <!-- PHONE -->
+
+                            <div class="form-group">
+
+                                <label for="requestPhone">
+                                    WhatsApp / Phone
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    id="requestPhone"
+                                    name="phone"
+                                    placeholder="+255..."
+                                    required
+                                >
+
+                            </div>
+
+
+                            <!-- EMAIL -->
+
+                            <div class="form-group">
+
+                                <label for="requestEmail">
+                                    Email <span>(optional)</span>
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="requestEmail"
+                                    name="email"
+                                    placeholder="your@email.com"
+                                >
+
+                            </div>
+
+
+                            <!-- TYPE -->
+
+                            <div class="form-group">
+
+                                <label for="poetryType">
+                                    Type of Poetry
+                                </label>
+
+                                <select id="poetryType"
+                                        name="type"
+                                        required>
+
+                                    <option value="">
+                                        Select type
+                                    </option>
+
+                                    <option>
+                                        Personal / Romantic
+                                    </option>
+
+                                    <option>
+                                        Graduation / Academic
+                                    </option>
+
+                                    <option>
+                                        Birthday
+                                    </option>
+
+                                    <option>
+                                        Wedding / Anniversary
+                                    </option>
+
+                                    <option>
+                                        Business / Brand
+                                    </option>
+
+                                    <option>
+                                        Social / Community
+                                    </option>
+
+                                    <option>
+                                        Other
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- OCCASION -->
+
+                            <div class="form-group">
+
+                                <label for="occasion">
+                                    Occasion / Purpose
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="occasion"
+                                    name="occasion"
+                                    placeholder="e.g. Graduation ceremony"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <!-- PERSON -->
+
+                            <div class="form-group">
+
+                                <label for="person">
+                                    Person / Organization
+                                    <span>(optional)</span>
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="person"
+                                    name="person"
+                                    placeholder="Name of person or organization"
+                                >
+
+                            </div>
+
+
+                            <!-- MOOD -->
+
+                            <div class="form-group">
+
+                                <label for="tone">
+                                    Tone / Mood
+                                </label>
+
+                                <select id="tone"
+                                        name="tone">
+
+                                    <option value="">
+                                        Select mood
+                                    </option>
+
+                                    <option>
+                                        Romantic
+                                    </option>
+
+                                    <option>
+                                        Emotional
+                                    </option>
+
+                                    <option>
+                                        Inspirational
+                                    </option>
+
+                                    <option>
+                                        Motivational
+                                    </option>
+
+                                    <option>
+                                        Peaceful
+                                    </option>
+
+                                    <option>
+                                        Celebratory
+                                    </option>
+
+                                    <option>
+                                        Serious
+                                    </option>
+
+                                    <option>
+                                        Reflective
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- LANGUAGE -->
+
+                            <div class="form-group">
+
+                                <label for="language">
+                                    Language
+                                </label>
+
+                                <select id="language"
+                                        name="language">
+
+                                    <option>
+                                        Kiswahili
+                                    </option>
+
+                                    <option>
+                                        English
+                                    </option>
+
+                                    <option>
+                                        Kiswahili & English
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- LENGTH -->
+
+                            <div class="form-group">
+
+                                <label for="length">
+                                    Preferred Length
+                                </label>
+
+                                <select id="length"
+                                        name="length">
+
+                                    <option>
+                                        Short
+                                    </option>
+
+                                    <option selected>
+                                        Medium
+                                    </option>
+
+                                    <option>
+                                        Long
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- DEADLINE -->
+
+                            <div class="form-group">
+
+                                <label for="deadline">
+                                    Preferred Deadline
+                                    <span>(optional)</span>
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="deadline"
+                                    name="deadline"
+                                >
+
+                            </div>
+
+
+                            <!-- MESSAGE -->
+
+                            <div class="form-group full">
+
+                                <label for="story">
+                                    Tell Me Your Story / Idea
+                                </label>
+
+                                <textarea
+                                    id="story"
+                                    name="story"
+                                    placeholder="Tell me what the poem should communicate. Include names, memories, feelings, important words, background or any details you want included..."
+                                    required
+                                ></textarea>
+
+                            </div>
+
+
+                            <!-- EXTRA -->
+
+                            <div class="form-group full">
+
+                                <label for="instructions">
+                                    Additional Instructions
+                                    <span>(optional)</span>
+                                </label>
+
+                                <textarea
+                                    id="instructions"
+                                    name="instructions"
+                                    style="min-height:100px"
+                                    placeholder="Anything else I should know?"
+                                ></textarea>
+
+                            </div>
+
+
+                            <!-- VOICE -->
+
+                            <div class="form-group full">
+
+                                <label>
+                                    Voice Poetry
+                                </label>
+
+                                <label class="voice-request">
+
+                                    <input
+                                        type="checkbox"
+                                        id="voiceRequest"
+                                        name="voice"
+                                    >
+
+                                    <span>
+
+                                        <strong>
+                                            I would also like Ibn Haico
+                                            to record the poem.
+                                        </strong>
+
+                                        <small>
+                                            Voice recording can be discussed
+                                            as part of the custom request.
+                                        </small>
+
+                                    </span>
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <button type="submit"
+                                class="form-submit">
+
+                            <i class="fa-brands fa-whatsapp"></i>
+                            Send Request via WhatsApp
+
+                        </button>
+
+                        <p class="form-help">
+
+                            Your request will be prepared as a WhatsApp
+                            message. No payment is made through this form.
+
+                        </p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         SERVICES
+    ========================================================= -->
+
+    <section class="contact-section">
+
+        <div class="contact-section-inner">
+
+            <div class="section-heading center">
+
+                <span class="label">
+                    Creative Services
+                </span>
+
+                <h2>
+                    Poetry with a purpose.
+                </h2>
+
+                <p>
+                    Different moments need different words.
+                    Choose a direction and let the writing carry the feeling.
+                </p>
+
+            </div>
+
+
+            <div class="service-grid">
+
+                <article class="service-card">
+
+                    <div class="service-icon">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+
+                    <h3>
+                        Personal & Romantic
+                    </h3>
+
+                    <p>
+                        Meaningful poems for someone special,
+                        love messages, appreciation and memories.
+                    </p>
+
+                </article>
+
+
+                <article class="service-card">
+
+                    <div class="service-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+
+                    <h3>
+                        Graduation & Academic
+                    </h3>
+
+                    <p>
+                        Celebrate achievements, journeys,
+                        classmates, teachers and new beginnings.
+                    </p>
+
+                </article>
+
+
+                <article class="service-card">
+
+                    <div class="service-icon">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+
+                    <h3>
+                        Events & Occasions
+                    </h3>
+
+                    <p>
+                        Custom poetry for birthdays, weddings,
+                        anniversaries and special ceremonies.
+                    </p>
+
+                </article>
+
+
+                <article class="service-card">
+
+                    <div class="service-icon">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+
+                    <h3>
+                        Business & Brand
+                    </h3>
+
+                    <p>
+                        Creative words for campaigns, brands,
+                        organizations and meaningful communication.
+                    </p>
+
+                </article>
+
+
+                <article class="service-card">
+
+                    <div class="service-icon">
+                        <i class="fa-solid fa-people-group"></i>
+                    </div>
+
+                    <h3>
+                        Social & Community
+                    </h3>
+
+                    <p>
+                        Poetry around society, awareness,
+                        unity, change and community experiences.
+                    </p>
+
+                </article>
+
+
+                <article class="service-card">
+
+                    <div class="service-icon">
+                        <i class="fa-solid fa-feather-pointed"></i>
+                    </div>
+
+                    <h3>
+                        Creative Writing
+                    </h3>
+
+                    <p>
+                        Original creative writing shaped around
+                        your concept, theme or artistic direction.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         PROCESS
+    ========================================================= -->
+
+    <section class="contact-section">
+
+        <div class="contact-section-inner">
+
+            <div class="section-heading center">
+
+                <span class="label">
+                    How It Works
+                </span>
+
+                <h2>
+                    From your idea to the final poem.
+                </h2>
+
+            </div>
+
+
+            <div class="process-grid">
+
+                <article class="process-card">
+
+                    <div class="process-number">
+                        01
+                    </div>
+
+                    <h3>
+                        Share Your Idea
+                    </h3>
+
+                    <p>
+                        Tell me the story, occasion,
+                        feeling or message behind the poem.
+                    </p>
+
+                </article>
+
+
+                <article class="process-card">
+
+                    <div class="process-number">
+                        02
+                    </div>
+
+                    <h3>
+                        Creative Writing
+                    </h3>
+
+                    <p>
+                        The idea is transformed into original
+                        poetry with the requested tone and style.
+                    </p>
+
+                </article>
+
+
+                <article class="process-card">
+
+                    <div class="process-number">
+                        03
+                    </div>
+
+                    <h3>
+                        Review & Refinement
+                    </h3>
+
+                    <p>
+                        Important details can be discussed and
+                        refined before final delivery.
+                    </p>
+
+                </article>
+
+
+                <article class="process-card">
+
+                    <div class="process-number">
+                        04
+                    </div>
+
+                    <h3>
+                        Final Delivery
+                    </h3>
+
+                    <p>
+                        Receive your completed poem and,
+                        when requested, discuss voice recording.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         FAQ
+    ========================================================= -->
+
+    <section class="contact-section">
+
+        <div class="contact-section-inner">
+
+            <div class="section-heading center">
+
+                <span class="label">
+                    FAQ
+                </span>
+
+                <h2>
+                    Common questions.
+                </h2>
+
+                <p>
+                    A few quick answers before you send your request.
+                </p>
+
+            </div>
+
+
+            <div class="faq-list">
+
+                <div class="faq-item">
+
+                    <button class="faq-question"
+                            type="button">
+
+                        <span>
+                            Can I request a completely personal poem?
+                        </span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        <p>
+                            Yes. You can provide your story, names,
+                            memories, emotions, occasion and the message
+                            you want the poem to communicate.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="faq-item">
+
+                    <button class="faq-question"
+                            type="button">
+
+                        <span>
+                            Can I request a voice recording?
+                        </span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        <p>
+                            Yes. Select the voice-poetry option in the
+                            request form and the recording can be discussed
+                            together with the custom poem.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="faq-item">
+
+                    <button class="faq-question"
+                            type="button">
+
+                        <span>
+                            Can poems be written for businesses?
+                        </span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        <p>
+                            Yes. Creative poetry can be developed for
+                            brands, organizations, campaigns, social
+                            messages and other communication projects.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="faq-item">
+
+                    <button class="faq-question"
+                            type="button">
+
+                        <span>
+                            How do I pay for a custom poem?
+                        </span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        <p>
+                            Payment arrangements are discussed directly
+                            with Ibn Haico after understanding your request.
+                            This website does not process payments.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="faq-item">
+
+                    <button class="faq-question"
+                            type="button">
+
+                        <span>
+                            Can I request a poem in English?
+                        </span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        <p>
+                            Yes. You can request Kiswahili, English,
+                            or a combination of both.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         FINAL CTA
+    ========================================================= -->
+
+    <section class="contact-section">
+
+        <div class="contact-section-inner">
+
+            <div class="contact-cta">
+
+                <h2>
+                    Have an idea worth writing?
+                </h2>
+
+                <p>
+                    Don't worry if you don't know exactly how to describe
+                    it. Start with the feeling, story or occasion and
+                    we'll take it from there.
+                </p>
+
+                <div class="cta-actions">
+
+                    <a href="#custom-request"
+                       class="contact-btn primary">
+
+                        <i class="fa-solid fa-pen-nib"></i>
+                        Start Your Request
+
+                    </a>
+
+                    <a href="https://wa.me/255718170176"
+                       target="_blank"
+                       rel="noopener"
+                       class="contact-btn secondary">
+
+                        <i class="fa-brands fa-whatsapp"></i>
+                        WhatsApp Ibn Haico
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================= -->
+
+    <footer class="site-footer">
+
+        <div class="footer-inner">
+
+            <div class="footer-brand">
+
+                <a href="index.html"
+                   class="site-logo">
+
+                    <span class="logo-mark">
+                        IH
+                    </span>
+
+                    <span class="logo-text">
+
+                        <strong>
+                            Ibn Haico
+                        </strong>
+
+                        <small>
+                            Poetry
+                        </small>
+
+                    </span>
+
+                </a>
+
+                <p>
+                    Words, emotions and stories shaped
+                    through poetry.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h4>
+                    Explore
+                </h4>
+
+                <a href="poems.html">
+                    Poems
+                </a>
+
+                <a href="categories.html">
+                    Categories
+                </a>
+
+                <a href="collections.html">
+                    Collections
+                </a>
+
+                <a href="favorites.html">
+                    Favorites
+                </a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h4>
+                    Discover
+                </h4>
+
+                <a href="about.html">
+                    About Ibn Haico
+                </a>
+
+                <a href="about-platform.html">
+                    About Platform
+                </a>
+
+                <a href="contact.html">
+                    Contact
+                </a>
+
+                <a href="privacy.html">
+                    Privacy
+                </a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h4>
+                    Contact
+                </h4>
+
+                <a href="tel:+255718170176">
+                    +255 718 170 176
+                </a>
+
+                <a href="mailto:ayoubhafidhi1@gmail.com">
+                    ayoubhafidhi1@gmail.com
+                </a>
+
+                <a href="https://wa.me/255718170176"
+                   target="_blank"
+                   rel="noopener">
+
+                    WhatsApp
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <span>
+                © <span id="footerYear"></span>
+                Ibn Haico. All rights reserved.
+            </span>
+
+            <span>
+                Poetry • Words • Life
+            </span>
+
+        </div>
+
+    </footer>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div class="contact-toast"
+     id="contactToast">
+</div>
+
+
+<!-- =========================================================
+     SCRIPTS
+========================================================= -->
+
+<script src="js/poems.js"></script>
+<script src="js/app.js"></script>
+<script src="js/player.js"></script>
+<script src="js/search.js"></script>
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* =====================================================
+       YEARS
+    ===================================================== */
+
+    const year = new Date().getFullYear();
+
+    const footerYear = document.getElementById("footerYear");
+    const mobileYear = document.getElementById("mobileYear");
+
+    if (footerYear) {
+        footerYear.textContent = year;
+    }
+
+    if (mobileYear) {
+        mobileYear.textContent = year;
+    }
+
+
+    /* =====================================================
+       FAQ
+    ===================================================== */
+
+    const faqQuestions =
+        document.querySelectorAll(".faq-question");
+
+    faqQuestions.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const item =
+                button.closest(".faq-item");
+
+            const isActive =
+                item.classList.contains("active");
+
+
+            document
+                .querySelectorAll(".faq-item.active")
+                .forEach(function (activeItem) {
+
+                    activeItem.classList.remove("active");
+
+                });
+
+
+            if (!isActive) {
+                item.classList.add("active");
+            }
+
+        });
+
+    });
+
+
+    /* =====================================================
+       CUSTOM POEM FORM
+    ===================================================== */
+
+    const form =
+        document.getElementById("customPoemForm");
+
+    const toast =
+        document.getElementById("contactToast");
+
+
+    function showToast(message) {
+
+        if (!toast) return;
+
+        toast.textContent = message;
+
+        toast.classList.add("show");
+
+        setTimeout(function () {
+
+            toast.classList.remove("show");
+
+        }, 3500);
+
+    }
+
+
+    if (form) {
+
+        form.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+
+            const name =
+                document.getElementById("requestName").value.trim();
+
+            const phone =
+                document.getElementById("requestPhone").value.trim();
+
+            const email =
+                document.getElementById("requestEmail").value.trim();
+
+            const type =
+                document.getElementById("poetryType").value;
+
+            const occasion =
+                document.getElementById("occasion").value.trim();
+
+            const person =
+                document.getElementById("person").value.trim();
+
+            const tone =
+                document.getElementById("tone").value;
+
+            const language =
+                document.getElementById("language").value;
+
+            const length =
+                document.getElementById("length").value;
+
+            const deadline =
+                document.getElementById("deadline").value;
+
+            const story =
+                document.getElementById("story").value.trim();
+
+            const instructions =
+                document.getElementById("instructions").value.trim();
+
+            const voice =
+                document.getElementById("voiceRequest").checked;
+
+
+            if (!name || !phone || !type || !occasion || !story) {
+
+                showToast(
+                    "Please complete the required fields."
+                );
+
+                return;
+
+            }
+
+
+            let message = "";
+
+            message +=
+                "Hello Ibn Haico! 👋%0A%0A";
+
+            message +=
+                "*CUSTOM POEM REQUEST*%0A%0A";
+
+            message +=
+                "*Name:* " +
+                encodeURIComponent(name) +
+                "%0A";
+
+            message +=
+                "*WhatsApp/Phone:* " +
+                encodeURIComponent(phone) +
+                "%0A";
+
+
+            if (email) {
+
+                message +=
+                    "*Email:* " +
+                    encodeURIComponent(email) +
+                    "%0A";
+
+            }
+
+
+            message +=
+                "*Poetry Type:* " +
+                encodeURIComponent(type) +
+                "%0A";
+
+            message +=
+                "*Occasion/Purpose:* " +
+                encodeURIComponent(occasion) +
+                "%0A";
+
+
+            if (person) {
+
+                message +=
+                    "*Person/Organization:* " +
+                    encodeURIComponent(person) +
+                    "%0A";
+
+            }
+
+
+            if (tone) {
+
+                message +=
+                    "*Tone/Mood:* " +
+                    encodeURIComponent(tone) +
+                    "%0A";
+
+            }
+
+
+            message +=
+                "*Language:* " +
+                encodeURIComponent(language) +
+                "%0A";
+
+            message +=
+                "*Preferred Length:* " +
+                encodeURIComponent(length) +
+                "%0A";
+
+
+            if (deadline) {
+
+                message +=
+                    "*Preferred Deadline:* " +
+                    encodeURIComponent(deadline) +
+                    "%0A";
+
+            }
+
+
+            message += "%0A";
+
+            message +=
+                "*STORY / IDEA:*%0A" +
+                encodeURIComponent(story) +
+                "%0A%0A";
+
+
+            if (instructions) {
+
+                message +=
+                    "*ADDITIONAL INSTRUCTIONS:*%0A" +
+                    encodeURIComponent(instructions) +
+                    "%0A%0A";
+
+            }
+
+
+            message +=
+                "*Voice Recording:* " +
+                (voice ? "Yes" : "No") +
+                "%0A%0A";
+
+            message +=
+                "Thank you.";
+
+
+            const whatsappURL =
+                "https://wa.me/255718170176?text=" +
+                message;
+
+
+            showToast(
+                "Opening WhatsApp with your request..."
+            );
+
+
+            setTimeout(function () {
+
+                window.open(
+                    whatsappURL,
+                    "_blank",
+                    "noopener"
+                );
+
+            }, 500);
+
+        });
+
+    }
+
+
+    /* =====================================================
+       SMOOTH ANCHOR
+    ===================================================== */
+
+    document
+        .querySelectorAll('a[href^="#"]')
+        .forEach(function (link) {
+
+            link.addEventListener("click", function (event) {
+
+                const targetID =
+                    link.getAttribute("href");
+
+                if (!targetID || targetID === "#") {
+                    return;
+                }
+
+                const target =
+                    document.querySelector(targetID);
+
+                if (!target) {
+                    return;
+                }
+
+                event.preventDefault();
+
+                target.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            });
+
+        });
+
+});
+
+</script>
+
+
+<!-- Supabase integration: configure js/supabase-config.js first -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/supabase-integration.js"></script>
+</body>
+</html>

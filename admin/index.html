@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="HAICO Poetry Administration Portal">
+
+    <meta name="theme-color"
+          content="#111827">
+
+    <title>Admin Login | HAICO Poetry</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #7c3aed;
+            --primary-dark: #5b21b6;
+            --dark: #111827;
+            --dark-2: #1f2937;
+            --text: #111827;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+            --white: #ffffff;
+            --bg: #f8fafc;
+            --danger: #dc2626;
+            --success: #16a34a;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "Inter", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* =========================
+           LEFT SIDE
+        ========================== */
+
+        .brand-side {
+            width: 48%;
+            min-height: 100vh;
+            background:
+                radial-gradient(
+                    circle at 20% 20%,
+                    rgba(124, 58, 237, 0.35),
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at 90% 80%,
+                    rgba(168, 85, 247, 0.25),
+                    transparent 35%
+                ),
+                linear-gradient(
+                    145deg,
+                    #111827,
+                    #1f2937 55%,
+                    #312e81
+                );
+
+            color: white;
+            padding: 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-side::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+        }
+
+        .brand-side::after {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 50%;
+            bottom: -240px;
+            left: -180px;
+        }
+
+        .brand-content,
+        .brand-footer {
+            position: relative;
+            z-index: 2;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 15px;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo-text h1 {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            display: block;
+            font-size: 12px;
+            color: rgba(255,255,255,0.65);
+            margin-top: 2px;
+        }
+
+        .hero {
+            max-width: 520px;
+            margin-top: 80px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: rgba(255,255,255,0.09);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 50px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 22px;
+        }
+
+        .hero-badge i {
+            color: #c4b5fd;
+        }
+
+        .hero h2 {
+            font-size: clamp(35px, 4vw, 56px);
+            line-height: 1.08;
+            letter-spacing: -2px;
+            margin-bottom: 22px;
+        }
+
+        .hero h2 span {
+            color: #c4b5fd;
+        }
+
+        .hero p {
+            color: rgba(255,255,255,0.68);
+            line-height: 1.8;
+            font-size: 15px;
+            max-width: 470px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 35px;
+            max-width: 500px;
+        }
+
+        .feature {
+            padding: 14px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.78);
+        }
+
+        .feature i {
+            color: #c4b5fd;
+            width: 18px;
+            text-align: center;
+        }
+
+        .brand-footer {
+            font-size: 12px;
+            color: rgba(255,255,255,0.45);
+        }
+
+        /* =========================
+           LOGIN SIDE
+        ========================== */
+
+        .login-side {
+            flex: 1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px;
+            background: #ffffff;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 430px;
+        }
+
+        .mobile-brand {
+            display: none;
+        }
+
+        .login-heading {
+            margin-bottom: 32px;
+        }
+
+        .login-heading .icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 17px;
+            background: #f3e8ff;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 22px;
+        }
+
+        .login-heading h2 {
+            font-size: 30px;
+            letter-spacing: -1px;
+            margin-bottom: 9px;
+        }
+
+        .login-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper > i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 14px;
+            pointer-events: none;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            height: 52px;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            outline: none;
+            padding: 0 48px 0 44px;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--text);
+            background: #fff;
+            transition: 0.2s ease;
+        }
+
+        .input-wrapper input::placeholder {
+            color: #9ca3af;
+        }
+
+        .input-wrapper input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(124,58,237,0.10);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #9ca3af;
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+        }
+
+        .password-toggle:hover {
+            background: #f3f4f6;
+            color: var(--primary);
+        }
+
+        .form-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 4px 0 24px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .remember input {
+            accent-color: var(--primary);
+            width: 15px;
+            height: 15px;
+        }
+
+        .forgot {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .forgot:hover {
+            text-decoration: underline;
+        }
+
+        .login-button {
+            width: 100%;
+            height: 53px;
+            border: none;
+            border-radius: 13px;
+            background: linear-gradient(
+                135deg,
+                var(--primary),
+                var(--primary-dark)
+            );
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: 0.2s ease;
+            box-shadow: 0 8px 20px rgba(124,58,237,0.20);
+        }
+
+        .login-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 11px 25px rgba(124,58,237,0.28);
+        }
+
+        .login-button:active {
+            transform: translateY(0);
+        }
+
+        .login-button.loading {
+            opacity: 0.75;
+            cursor: wait;
+        }
+
+        .security-note {
+            margin-top: 25px;
+            padding: 13px 14px;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 1px solid #eef2f7;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .security-note i {
+            color: var(--success);
+            margin-top: 2px;
+        }
+
+        .security-note p {
+            font-size: 11px;
+            line-height: 1.6;
+            color: var(--muted);
+        }
+
+        .error-message {
+            display: none;
+            margin-bottom: 18px;
+            padding: 12px 14px;
+            border-radius: 11px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: var(--danger);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .back-link {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .back-link a {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .back-link a:hover {
+            color: var(--primary);
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================== */
+
+        @media (max-width: 900px) {
+
+            .brand-side {
+                width: 42%;
+                padding: 35px;
+            }
+
+            .hero {
+                margin-top: 55px;
+            }
+
+            .hero h2 {
+                font-size: 38px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .login-side {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            .page {
+                display: block;
+            }
+
+            .brand-side {
+                display: none;
+            }
+
+            .login-side {
+                min-height: 100vh;
+                padding: 25px 18px;
+                align-items: center;
+            }
+
+            .mobile-brand {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                margin-bottom: 35px;
+            }
+
+            .mobile-brand .logo-icon {
+                width: 43px;
+                height: 43px;
+                border-radius: 12px;
+                background: #f3e8ff;
+                color: var(--primary);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .mobile-brand strong {
+                font-size: 18px;
+                letter-spacing: -0.4px;
+            }
+
+            .mobile-brand span {
+                color: var(--muted);
+                font-size: 11px;
+                display: block;
+                margin-top: 2px;
+            }
+
+            .login-heading {
+                margin-bottom: 27px;
+            }
+
+            .login-heading .icon {
+                width: 52px;
+                height: 52px;
+                margin-bottom: 18px;
+            }
+
+            .login-heading h2 {
+                font-size: 26px;
+            }
+
+            .form-group {
+                margin-bottom: 17px;
+            }
+
+            .input-wrapper input {
+                height: 50px;
+            }
+
+            .login-button {
+                height: 51px;
+            }
+        }
+
+        @media (max-width: 380px) {
+
+            .login-side {
+                padding: 22px 15px;
+            }
+
+            .login-heading h2 {
+                font-size: 24px;
+            }
+
+            .form-options {
+                align-items: flex-start;
+            }
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="page">
+
+        <!-- =========================
+             BRAND / INTRODUCTION
+        ========================== -->
+
+        <section class="brand-side">
+
+            <div class="brand-content">
+
+                <div class="brand-logo">
+
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-feather-pointed"></i>
+                    </div>
+
+                    <div class="logo-text">
+                        <h1>HAICO Poetry</h1>
+                        <span>Administration Portal</span>
+                    </div>
+
+                </div>
+
+                <div class="hero">
+
+                    <div class="hero-badge">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        Secure Administration
+                    </div>
+
+                    <h2>
+                        Manage the world of
+                        <span>poetry.</span>
+                    </h2>
+
+                    <p>
+                        Welcome to the HAICO Poetry Administration Portal.
+                        Manage poems, categories, authors, users, requests
+                        and other platform content from one secure place.
+                    </p>
+
+                    <div class="features">
+
+                        <div class="feature">
+                            <i class="fa-solid fa-pen-nib"></i>
+                            <span>Manage Poems</span>
+                        </div>
+
+                        <div class="feature">
+                            <i class="fa-solid fa-folder-open"></i>
+                            <span>Manage Categories</span>
+                        </div>
+
+                        <div class="feature">
+                            <i class="fa-solid fa-users"></i>
+                            <span>Manage Users</span>
+                        </div>
+
+                        <div class="feature">
+                            <i class="fa-solid fa-chart-line"></i>
+                            <span>View Reports</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="brand-footer">
+                © <span id="year"></span> HAICO Poetry. Administration Portal.
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             LOGIN
+        ========================== -->
+
+        <section class="login-side">
+
+            <div class="login-container">
+
+                <!-- Mobile Brand -->
+
+                <div class="mobile-brand">
+
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-feather-pointed"></i>
+                    </div>
+
+                    <div>
+                        <strong>HAICO Poetry</strong>
+                        <span>Administration Portal</span>
+                    </div>
+
+                </div>
+
+
+                <!-- Heading -->
+
+                <div class="login-heading">
+
+                    <div class="icon">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+
+                    <h2>Admin Login</h2>
+
+                    <p>
+                        Sign in to access the HAICO Poetry administration
+                        dashboard.
+                    </p>
+
+                </div>
+
+
+                <!-- Error -->
+
+                <div class="error-message" id="errorMessage">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span id="errorText">
+                        Please enter your login details.
+                    </span>
+                </div>
+
+
+                <!-- Form -->
+
+                <form id="loginForm" autocomplete="on">
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Admin Email
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-envelope"></i>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter admin email"
+                                autocomplete="username"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-key"></i>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="passwordToggle"
+                                aria-label="Show password"
+                            >
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-options">
+
+                        <label class="remember">
+
+                            <input
+                                type="checkbox"
+                                id="remember"
+                            >
+
+                            <span>Remember me</span>
+
+                        </label>
+
+                        <a
+                            href="#"
+                            class="forgot"
+                            id="forgotPassword"
+                        >
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="login-button"
+                        id="loginButton"
+                    >
+
+                        <i class="fa-solid fa-right-to-bracket"></i>
+
+                        <span>Sign In</span>
+
+                    </button>
+
+                </form>
+
+
+                <!-- Security -->
+
+                <div class="security-note">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <p>
+                        This is a restricted administration area.
+                        Only authorized HAICO Poetry administrators
+                        should attempt to sign in.
+                    </p>
+
+                </div>
+
+
+                <!-- Back -->
+
+                <div class="back-link">
+
+                    <a
+                        href="https://mrhaico.github.io/haico-poetry/"
+                    >
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Back to HAICO Poetry
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script>
+
+        // =========================
+        // CURRENT YEAR
+        // =========================
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+
+        // =========================
+        // PASSWORD SHOW / HIDE
+        // =========================
+
+        const passwordInput =
+            document.getElementById("password");
+
+        const passwordToggle =
+            document.getElementById("passwordToggle");
+
+        passwordToggle.addEventListener("click", function () {
+
+            const icon = this.querySelector("i");
+
+            if (passwordInput.type === "password") {
+
+                passwordInput.type = "text";
+
+                icon.classList.remove("fa-eye");
+                icon.classList.add("fa-eye-slash");
+
+                this.setAttribute(
+                    "aria-label",
+                    "Hide password"
+                );
+
+            } else {
+
+                passwordInput.type = "password";
+
+                icon.classList.remove("fa-eye-slash");
+                icon.classList.add("fa-eye");
+
+                this.setAttribute(
+                    "aria-label",
+                    "Show password"
+                );
+            }
+
+        });
+
+
+        // =========================
+        // ERROR HANDLING
+        // =========================
+
+        const loginForm =
+            document.getElementById("loginForm");
+
+        const errorMessage =
+            document.getElementById("errorMessage");
+
+        const errorText =
+            document.getElementById("errorText");
+
+        function showError(message) {
+
+            errorText.textContent = message;
+
+            errorMessage.classList.add("show");
+        }
+
+        function hideError() {
+
+            errorMessage.classList.remove("show");
+        }
+
+
+        // =========================
+        // LOGIN
+        // =========================
+        //
+        // NOTE:
+        // Supabase authentication will be
+        // connected here later.
+        //
+
+        loginForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            hideError();
+
+            const email =
+                document.getElementById("email").value.trim();
+
+            const password =
+                document.getElementById("password").value;
+
+            const loginButton =
+                document.getElementById("loginButton");
+
+            if (!email) {
+
+                showError(
+                    "Please enter your admin email."
+                );
+
+                return;
+            }
+
+            if (!password) {
+
+                showError(
+                    "Please enter your password."
+                );
+
+                return;
+            }
+
+            /*
+             * Temporary behaviour.
+             *
+             * Do NOT put a real admin password here.
+             *
+             * When Supabase is connected, this section
+             * will authenticate the admin securely.
+             */
+
+            loginButton.classList.add("loading");
+
+            loginButton.disabled = true;
+
+            loginButton.innerHTML = `
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                <span>Signing in...</span>
+            `;
+
+
+            // Temporary demo delay.
+            // Replace with Supabase authentication later.
+
+            setTimeout(function () {
+
+                loginButton.classList.remove("loading");
+
+                loginButton.disabled = false;
+
+                loginButton.innerHTML = `
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Sign In</span>
+                `;
+
+                showError(
+                    "Authentication is not connected yet. Connect Supabase before using Admin Login."
+                );
+
+            }, 900);
+
+        });
+
+
+        // =========================
+        // FORGOT PASSWORD
+        // =========================
+
+        document
+            .getElementById("forgotPassword")
+            .addEventListener("click", function (event) {
+
+                event.preventDefault();
+
+                showError(
+                    "Password recovery will be available after Supabase authentication is connected."
+                );
+
+            });
+
+
+        // =========================
+        // REMOVE ERROR WHEN TYPING
+        // =========================
+
+        document
+            .getElementById("email")
+            .addEventListener("input", hideError);
+
+        document
+            .getElementById("password")
+            .addEventListener("input", hideError);
+
+    </script>
+
+
+<!-- Supabase integration: configure js/supabase-config.js first -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-config.js"></script>
+<script src="../js/supabase-integration.js"></script>
+</body>
+</html>

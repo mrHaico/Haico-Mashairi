@@ -1,0 +1,3642 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8"><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<meta
+    name="description"
+    content="HAICO POETRY Admin - Featured Management"
+>
+
+<title>Featured - HAICO POETRY Admin</title>
+
+<!-- Google Font -->
+<link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+>
+
+<link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+>
+
+<!-- Font Awesome -->
+<link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+>
+
+<style>
+
+    /* ================================
+       RESET
+    ================================= */
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    :root {
+        --primary: #6c4df6;
+        --primary-dark: #5638dc;
+        --primary-light: #f0edff;
+
+        --dark: #171525;
+        --text: #292638;
+        --muted: #77738a;
+
+        --white: #ffffff;
+        --bg: #f7f7fb;
+        --border: #e9e7f0;
+
+        --success: #19a974;
+        --success-bg: #e8f8f1;
+
+        --warning: #e99a16;
+        --warning-bg: #fff5df;
+
+        --danger: #e84d61;
+        --danger-bg: #ffedf0;
+
+        --info: #3c82f6;
+        --info-bg: #eaf2ff;
+
+        --sidebar-width: 255px;
+
+        --shadow:
+            0 8px 30px rgba(35, 28, 72, 0.07);
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: "Inter", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    button,
+    input,
+    select {
+        font-family: inherit;
+    }
+
+    button {
+        cursor: pointer;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    /* ================================
+       SIDEBAR
+    ================================= */
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: var(--sidebar-width);
+        height: 100vh;
+        background: var(--white);
+        border-right: 1px solid var(--border);
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        transition: 0.3s ease;
+    }
+
+    .brand {
+        height: 78px;
+        display: flex;
+        align-items: center;
+        padding: 0 22px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .brand-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
+        background: var(--primary);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        margin-right: 11px;
+    }
+
+    .brand-text h2 {
+        font-size: 16px;
+        font-weight: 800;
+        color: var(--dark);
+        line-height: 1.2;
+    }
+
+    .brand-text span {
+        font-size: 10px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .sidebar-profile {
+        padding: 18px 17px;
+        margin: 15px 14px 8px;
+        border-radius: 15px;
+        background: var(--primary-light);
+        display: flex;
+        align-items: center;
+    }
+
+    .sidebar-profile img {
+        width: 43px;
+        height: 43px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid white;
+        margin-right: 10px;
+    }
+
+    .profile-info {
+        min-width: 0;
+    }
+
+    .profile-info h4 {
+        font-size: 13px;
+        font-weight: 700;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .profile-info p {
+        font-size: 10px;
+        color: var(--primary);
+        margin-top: 3px;
+    }
+
+    .sidebar-menu {
+        flex: 1;
+        padding: 8px 12px;
+        overflow-y: auto;
+    }
+
+    .menu-title {
+        padding: 12px 12px 7px;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #aaa6b8;
+        letter-spacing: 0.8px;
+    }
+
+    .menu-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 13px;
+        border-radius: 10px;
+        color: #6d687e;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 3px;
+        transition: 0.2s ease;
+    }
+
+    .menu-item i {
+        width: 18px;
+        text-align: center;
+        font-size: 14px;
+    }
+
+    .menu-item:hover {
+        background: #f5f2ff;
+        color: var(--primary);
+    }
+
+    .menu-item.active {
+        background: var(--primary);
+        color: white;
+        box-shadow: 0 5px 15px rgba(108, 77, 246, 0.18);
+    }
+
+    .sidebar-bottom {
+        padding: 12px;
+        border-top: 1px solid var(--border);
+    }
+
+    /* ================================
+       OVERLAY
+    ================================= */
+
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 12, 30, 0.45);
+        z-index: 999;
+    }
+
+    .sidebar-overlay.show {
+        display: block;
+    }
+
+    /* ================================
+       MAIN
+    ================================= */
+
+    .main {
+        margin-left: var(--sidebar-width);
+        min-height: 100vh;
+    }
+
+    /* ================================
+       TOPBAR
+    ================================= */
+
+    .topbar {
+        height: 78px;
+        background: white;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 30px;
+        position: sticky;
+        top: 0;
+        z-index: 900;
+    }
+
+    .topbar-left {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .menu-toggle {
+        display: none;
+        width: 42px;
+        height: 42px;
+        border: none;
+        border-radius: 11px;
+        background: var(--primary-light);
+        color: var(--primary);
+        font-size: 17px;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+
+    .page-title h1 {
+        font-size: 21px;
+        font-weight: 800;
+        color: var(--dark);
+    }
+
+    .page-title p {
+        margin-top: 3px;
+        color: var(--muted);
+        font-size: 11px;
+    }
+
+    .topbar-right {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .top-icon {
+        width: 39px;
+        height: 39px;
+        border-radius: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #686277;
+        background: #f7f6fa;
+        position: relative;
+        border: none;
+    }
+
+    .notification-dot {
+        width: 7px;
+        height: 7px;
+        background: var(--danger);
+        border-radius: 50%;
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        border: 1px solid white;
+    }
+
+    .top-profile {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+    }
+
+    .top-profile img {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--primary-light);
+    }
+
+    .top-profile-info strong {
+        display: block;
+        font-size: 12px;
+        color: var(--dark);
+    }
+
+    .top-profile-info span {
+        display: block;
+        font-size: 9px;
+        color: var(--muted);
+        margin-top: 2px;
+    }
+
+    /* ================================
+       CONTENT
+    ================================= */
+
+    .content {
+        padding: 27px 30px 40px;
+    }
+
+    /* ================================
+       ACTION HEADER
+    ================================= */
+
+    .content-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 22px;
+    }
+
+    .content-heading h2 {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--dark);
+    }
+
+    .content-heading p {
+        margin-top: 5px;
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+    .btn-primary {
+        border: none;
+        background: var(--primary);
+        color: white;
+        padding: 11px 17px;
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: 0.2s ease;
+        box-shadow: 0 6px 18px rgba(108, 77, 246, 0.18);
+    }
+
+    .btn-primary:hover {
+        background: var(--primary-dark);
+        transform: translateY(-1px);
+    }
+
+    /* ================================
+       STATS
+    ================================= */
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 17px;
+        margin-bottom: 22px;
+    }
+
+    .stat-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 15px;
+        padding: 19px;
+        box-shadow: var(--shadow);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .stat-card h3 {
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--dark);
+    }
+
+    .stat-card p {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 4px;
+    }
+
+    .stat-icon {
+        width: 45px;
+        height: 45px;
+        border-radius: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+    }
+
+    .stat-icon.purple {
+        color: var(--primary);
+        background: var(--primary-light);
+    }
+
+    .stat-icon.green {
+        color: var(--success);
+        background: var(--success-bg);
+    }
+
+    .stat-icon.orange {
+        color: var(--warning);
+        background: var(--warning-bg);
+    }
+
+    .stat-icon.blue {
+        color: var(--info);
+        background: var(--info-bg);
+    }
+
+    /* ================================
+       FILTER AREA
+    ================================= */
+
+    .filter-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 15px;
+        padding: 16px;
+        margin-bottom: 18px;
+        box-shadow: var(--shadow);
+    }
+
+    .filter-row {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+    }
+
+    .search-box {
+        flex: 1;
+        position: relative;
+    }
+
+    .search-box i {
+        position: absolute;
+        left: 13px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #aaa6b8;
+        font-size: 13px;
+    }
+
+    .search-box input {
+        width: 100%;
+        height: 42px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0 13px 0 38px;
+        outline: none;
+        font-size: 12px;
+        color: var(--text);
+        background: #fbfbfd;
+    }
+
+    .search-box input:focus {
+        border-color: var(--primary);
+        background: white;
+    }
+
+    .filter-select {
+        height: 42px;
+        min-width: 145px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0 12px;
+        background: white;
+        outline: none;
+        color: var(--text);
+        font-size: 12px;
+    }
+
+    .filter-select:focus {
+        border-color: var(--primary);
+    }
+
+    /* ================================
+       TABS
+    ================================= */
+
+    .tabs {
+        display: flex;
+        gap: 7px;
+        margin-bottom: 18px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .tab {
+        border: 1px solid var(--border);
+        background: white;
+        color: var(--muted);
+        border-radius: 9px;
+        padding: 9px 14px;
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .tab.active {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+    }
+
+    /* ================================
+       TABLE CARD
+    ================================= */
+
+    .table-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 15px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+    }
+
+    .table-header {
+        padding: 17px 19px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .table-header h3 {
+        font-size: 14px;
+        font-weight: 800;
+        color: var(--dark);
+    }
+
+    .table-header span {
+        color: var(--muted);
+        font-size: 10px;
+    }
+
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 760px;
+    }
+
+    th {
+        background: #faf9fc;
+        color: #8b8797;
+        text-align: left;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        padding: 12px 18px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    td {
+        padding: 14px 18px;
+        border-top: 1px solid #f0eef4;
+        font-size: 11px;
+        vertical-align: middle;
+    }
+
+    tbody tr:hover {
+        background: #fcfbff;
+    }
+
+    .item-info {
+        display: flex;
+        align-items: center;
+        min-width: 210px;
+    }
+
+    .item-image {
+        width: 43px;
+        height: 43px;
+        border-radius: 10px;
+        object-fit: cover;
+        margin-right: 10px;
+        background: var(--primary-light);
+    }
+
+    .item-image.poem-image {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary);
+        font-size: 16px;
+    }
+
+    .item-details strong {
+        display: block;
+        font-size: 12px;
+        color: var(--dark);
+        margin-bottom: 3px;
+    }
+
+    .item-details span {
+        display: block;
+        color: var(--muted);
+        font-size: 9px;
+    }
+
+    .type-badge,
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        border-radius: 20px;
+        padding: 5px 9px;
+        font-size: 9px;
+        font-weight: 700;
+    }
+
+    .type-poem {
+        color: var(--primary);
+        background: var(--primary-light);
+    }
+
+    .type-author {
+        color: var(--info);
+        background: var(--info-bg);
+    }
+
+    .status-active {
+        color: var(--success);
+        background: var(--success-bg);
+    }
+
+    .status-inactive {
+        color: var(--danger);
+        background: var(--danger-bg);
+    }
+
+    .action-buttons {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .action-btn {
+        width: 32px;
+        height: 32px;
+        border: none;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        background: #f7f6fa;
+        color: #686277;
+    }
+
+    .action-btn:hover {
+        background: var(--primary-light);
+        color: var(--primary);
+    }
+
+    .action-btn.danger:hover {
+        background: var(--danger-bg);
+        color: var(--danger);
+    }
+
+    /* ================================
+       EMPTY STATE
+    ================================= */
+
+    .empty-state {
+        display: none;
+        text-align: center;
+        padding: 55px 20px;
+    }
+
+    .empty-state i {
+        width: 65px;
+        height: 65px;
+        border-radius: 50%;
+        background: var(--primary-light);
+        color: var(--primary);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 23px;
+        margin-bottom: 14px;
+    }
+
+    .empty-state h3 {
+        font-size: 15px;
+        color: var(--dark);
+        margin-bottom: 5px;
+    }
+
+    .empty-state p {
+        font-size: 11px;
+        color: var(--muted);
+    }
+
+    /* ================================
+       MODAL
+    ================================= */
+
+    .modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        background: rgba(15, 12, 30, 0.55);
+        padding: 20px;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal.show {
+        display: flex;
+    }
+
+    .modal-content {
+        width: 100%;
+        max-width: 500px;
+        max-height: 90vh;
+        overflow-y: auto;
+        background: white;
+        border-radius: 18px;
+        overflow-x: hidden;
+        box-shadow: 0 25px 70px rgba(0, 0, 0, 0.18);
+        animation: modalIn 0.2s ease;
+    }
+
+    @keyframes modalIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px) scale(0.98);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    .modal-header {
+        padding: 17px 20px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .modal-header h3 {
+        font-size: 15px;
+        font-weight: 800;
+    }
+
+    .modal-close {
+        width: 32px;
+        height: 32px;
+        border: none;
+        border-radius: 8px;
+        background: #f5f4f8;
+        color: #686277;
+    }
+
+    .modal-body {
+        padding: 20px;
+    }
+
+    .modal-item {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        margin-bottom: 18px;
+    }
+
+    .modal-item-image {
+        width: 65px;
+        height: 65px;
+        border-radius: 13px;
+        object-fit: cover;
+        background: var(--primary-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary);
+        font-size: 22px;
+        flex-shrink: 0;
+    }
+
+    .modal-item h4 {
+        font-size: 15px;
+        color: var(--dark);
+        margin-bottom: 5px;
+    }
+
+    .modal-item p {
+        font-size: 10px;
+        color: var(--muted);
+    }
+
+    .detail-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .detail-box {
+        padding: 12px;
+        background: #faf9fc;
+        border-radius: 10px;
+    }
+
+    .detail-box small {
+        display: block;
+        color: #9994a8;
+        font-size: 9px;
+        margin-bottom: 4px;
+    }
+
+    .detail-box strong {
+        font-size: 11px;
+        color: var(--dark);
+    }
+
+    /* ================================
+       ADD MODAL
+    ================================= */
+
+    .form-group {
+        margin-bottom: 14px;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 6px;
+    }
+
+    .form-control {
+        width: 100%;
+        height: 42px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0 12px;
+        outline: none;
+        font-size: 12px;
+        background: white;
+        color: var(--text);
+    }
+
+    .form-control:focus {
+        border-color: var(--primary);
+    }
+
+    .form-help {
+        display: block;
+        font-size: 9px;
+        color: var(--muted);
+        margin-top: 5px;
+    }
+
+    .modal-footer {
+        padding: 15px 20px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+
+    .btn-secondary {
+        border: 1px solid var(--border);
+        background: white;
+        color: var(--muted);
+        padding: 10px 15px;
+        border-radius: 9px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .btn-secondary:hover {
+        background: #f7f6fa;
+    }
+
+    /* ================================
+       TOAST
+    ================================= */
+
+    .toast {
+        position: fixed;
+        right: 22px;
+        bottom: 22px;
+        background: var(--dark);
+        color: white;
+        padding: 12px 16px;
+        border-radius: 10px;
+        font-size: 11px;
+        font-weight: 600;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+        transform: translateY(80px);
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.3s ease;
+        z-index: 3000;
+    }
+
+    .toast.show {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    /* ================================
+       RESPONSIVE
+    ================================= */
+
+    @media (max-width: 1100px) {
+
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+    }
+
+    @media (max-width: 850px) {
+
+        :root {
+            --sidebar-width: 255px;
+        }
+
+        .sidebar {
+            transform: translateX(-100%);
+            box-shadow: 10px 0 30px rgba(0,0,0,0.08);
+        }
+
+        .sidebar.open {
+            transform: translateX(0);
+        }
+
+        .main {
+            margin-left: 0;
+        }
+
+        .menu-toggle {
+            display: flex;
+
+            position: fixed;
+            top: 18px;
+            left: 17px;
+
+            z-index: 1201;
+
+            box-shadow:
+                0 6px 18px rgba(35, 28, 72, 0.12);
+        }
+
+        .topbar {
+            padding: 0 18px 0 72px;
+        }
+
+        .content {
+            padding: 22px 18px 35px;
+        }
+
+        .top-profile-info {
+            display: none;
+        }
+
+        .sidebar-overlay {
+            z-index: 999;
+        }
+
+    }
+
+    @media (max-width: 650px) {
+
+        .stats-grid {
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .stat-card {
+            padding: 14px;
+        }
+
+        .stat-card h3 {
+            font-size: 20px;
+        }
+
+        .stat-icon {
+            width: 38px;
+            height: 38px;
+            font-size: 14px;
+        }
+
+        .content-header {
+            align-items: flex-start;
+        }
+
+        .content-heading h2 {
+            font-size: 18px;
+        }
+
+        .btn-primary {
+            padding: 10px 12px;
+            font-size: 10px;
+        }
+
+        .filter-row {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .filter-select {
+            width: 100%;
+        }
+
+        .topbar-right {
+            gap: 8px;
+        }
+
+        .top-icon {
+            width: 35px;
+            height: 35px;
+        }
+
+    }
+
+    @media (max-width: 450px) {
+
+        .topbar {
+            height: 70px;
+        }
+
+        .menu-toggle {
+            top: 14px;
+            left: 12px;
+        }
+
+        .page-title h1 {
+            font-size: 17px;
+        }
+
+        .page-title p {
+            font-size: 9px;
+        }
+
+        .content {
+            padding: 18px 12px 30px;
+        }
+
+        .stats-grid {
+            gap: 8px;
+        }
+
+        .stat-card {
+            padding: 12px;
+            border-radius: 12px;
+        }
+
+        .stat-card h3 {
+            font-size: 18px;
+        }
+
+        .stat-card p {
+            font-size: 9px;
+        }
+
+        .stat-icon {
+            width: 34px;
+            height: 34px;
+            font-size: 12px;
+            border-radius: 9px;
+        }
+
+        .content-header {
+            flex-direction: column;
+        }
+
+        .btn-primary {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .table-header {
+            padding: 14px;
+        }
+
+        .modal {
+            padding: 12px;
+        }
+
+        .detail-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .toast {
+            left: 12px;
+            right: 12px;
+            bottom: 12px;
+            text-align: center;
+        }
+
+    }
+
+</style>
+
+</head><body><!-- =================================
+     SIDEBAR OVERLAY
+================================== -->
+
+<div
+    class="sidebar-overlay"
+    id="sidebarOverlay"
+></div>
+
+
+<!-- =================================
+     SIDEBAR
+================================== -->
+
+<aside
+    class="sidebar"
+    id="sidebar"
+>
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            <i class="fa-solid fa-feather"></i>
+        </div>
+
+        <div class="brand-text">
+            <h2>HAICO POETRY</h2>
+            <span>Admin Panel</span>
+        </div>
+
+    </div>
+
+
+    <!-- PROFILE -->
+
+    <div class="sidebar-profile">
+
+        <img
+            src="assets/images/ibn-haico.jpeg"
+            alt="Hafidhi Iddi"
+        >
+
+        <div class="profile-info">
+
+            <h4>Hafidhi Iddi</h4>
+
+            <p>
+                <i class="fa-solid fa-shield-halved"></i>
+                Super Admin
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- MENU -->
+
+    <nav class="sidebar-menu">
+
+        <div class="menu-title">
+            Main
+        </div>
+
+        <a
+            href="dashboard.html"
+            class="menu-item"
+        >
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a
+            href="poems.html"
+            class="menu-item"
+        >
+            <i class="fa-solid fa-feather-pointed"></i>
+            <span>Poems</span>
+        </a>
+
+        <a
+            href="categories.html"
+            class="menu-item"
+        >
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Categories</span>
+        </a>
+
+        <a
+            href="authors.html"
+            class="menu-item"
+        >
+            <i class="fa-solid fa-users"></i>
+            <span>Authors</span>
+        </a>
+
+        <a
+            href="featured.html"
+            class="menu-item active"
+        >
+            <i class="fa-solid fa-star"></i>
+            <span>Featured</span>
+        </a>
+
+
+        <div class="menu-title">
+            System
+        </div>
+
+
+        <a
+            href="settings.html"
+            class="menu-item"
+        >
+            <i class="fa-solid fa-gear"></i>
+            <span>Settings</span>
+        </a>
+
+    </nav>
+
+
+    <div class="sidebar-bottom">
+
+        <a
+            href="index.html"
+            class="menu-item"
+        >
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            <span>Exit Admin</span>
+        </a>
+
+    </div>
+
+</aside>
+
+
+<!-- =================================
+     MAIN
+================================== -->
+
+<main class="main">
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open menu"
+                title="Open menu"
+            >
+                <i
+                    class="fa-solid fa-bars"
+                    id="menuIcon"
+                ></i>
+            </button>
+
+            <div class="page-title">
+
+                <h1>Featured</h1>
+
+                <p>
+                    Manage featured poems and authors
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="topbar-right">
+
+            <button
+                class="top-icon"
+                title="Notifications"
+            >
+                <i class="fa-regular fa-bell"></i>
+                <span class="notification-dot"></span>
+            </button>
+
+
+            <div class="top-profile">
+
+                <img
+                    src="assets/images/ibn-haico.jpeg"
+                    alt="Hafidhi Iddi"
+                >
+
+                <div class="top-profile-info">
+
+                    <strong>
+                        Hafidhi Iddi
+                    </strong>
+
+                    <span>
+                        Super Admin
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =================================
+         CONTENT
+    ================================== -->
+
+    <section class="content">
+
+
+        <!-- HEADER -->
+
+        <div class="content-header">
+
+            <div class="content-heading">
+
+                <h2>
+                    Featured Management
+                </h2>
+
+                <p>
+                    Choose what appears in the featured section
+                    of HAICO POETRY.
+                </p>
+
+            </div>
+
+
+            <button
+                class="btn-primary"
+                id="addFeaturedBtn"
+            >
+                <i class="fa-solid fa-plus"></i>
+                Add to Featured
+            </button>
+
+        </div>
+
+
+        <!-- =================================
+             STATS
+        ================================== -->
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <div>
+                    <h3 id="totalFeatured">
+                        0
+                    </h3>
+
+                    <p>
+                        Total Featured
+                    </p>
+                </div>
+
+                <div class="stat-icon purple">
+                    <i class="fa-solid fa-star"></i>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div>
+                    <h3 id="featuredPoems">
+                        0
+                    </h3>
+
+                    <p>
+                        Featured Poems
+                    </p>
+                </div>
+
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-feather-pointed"></i>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div>
+                    <h3 id="featuredAuthors">
+                        0
+                    </h3>
+
+                    <p>
+                        Featured Authors
+                    </p>
+                </div>
+
+                <div class="stat-icon orange">
+                    <i class="fa-solid fa-user-pen"></i>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div>
+                    <h3 id="activeFeatured">
+                        0
+                    </h3>
+
+                    <p>
+                        Active Items
+                    </p>
+                </div>
+
+                <div class="stat-icon blue">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================
+             FILTER
+        ================================== -->
+
+        <div class="filter-card">
+
+            <div class="filter-row">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-search"></i>
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search featured poems or authors..."
+                    >
+
+                </div>
+
+
+                <select
+                    class="filter-select"
+                    id="typeFilter"
+                >
+
+                    <option value="all">
+                        All Types
+                    </option>
+
+                    <option value="poem">
+                        Poems
+                    </option>
+
+                    <option value="author">
+                        Authors
+                    </option>
+
+                </select>
+
+
+                <select
+                    class="filter-select"
+                    id="statusFilter"
+                >
+
+                    <option value="all">
+                        All Status
+                    </option>
+
+                    <option value="active">
+                        Active
+                    </option>
+
+                    <option value="inactive">
+                        Inactive
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================
+             TABS
+        ================================== -->
+
+        <div class="tabs">
+
+            <button
+                class="tab active"
+                data-tab="all"
+            >
+                All Featured
+            </button>
+
+            <button
+                class="tab"
+                data-tab="poem"
+            >
+                <i class="fa-solid fa-feather-pointed"></i>
+                Poems
+            </button>
+
+            <button
+                class="tab"
+                data-tab="author"
+            >
+                <i class="fa-solid fa-user-pen"></i>
+                Authors
+            </button>
+
+        </div>
+
+
+        <!-- =================================
+             TABLE
+        ================================== -->
+
+        <div class="table-card">
+
+            <div class="table-header">
+
+                <div>
+
+                    <h3>
+                        Featured Items
+                    </h3>
+
+                    <span id="resultText">
+                        Showing all featured items
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Item
+                            </th>
+
+                            <th>
+                                Type
+                            </th>
+
+                            <th>
+                                Category
+                            </th>
+
+                            <th>
+                                Added
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Actions
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="featuredTable"></tbody>
+
+                </table>
+
+            </div>
+
+
+            <div
+                class="empty-state"
+                id="emptyState"
+            >
+
+                <i class="fa-solid fa-star"></i>
+
+                <h3>
+                    No featured items found
+                </h3>
+
+                <p>
+                    Try another search or add a new featured item.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =================================
+     VIEW MODAL
+================================== -->
+
+<div
+    class="modal"
+    id="viewModal"
+>
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h3>
+                Featured Details
+            </h3>
+
+            <button
+                class="modal-close"
+                id="closeViewModal"
+                type="button"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+
+        <div
+            class="modal-body"
+            id="viewModalBody"
+        ></div>
+
+    </div>
+
+</div>
+
+
+<!-- =================================
+     ADD MODAL
+================================== -->
+
+<div
+    class="modal"
+    id="addModal"
+>
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h3>
+                Add to Featured
+            </h3>
+
+            <button
+                class="modal-close"
+                id="closeAddModal"
+                type="button"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+
+        <form id="addFeaturedForm">
+
+            <div class="modal-body">
+
+                <div class="form-group">
+
+                    <label for="newType">
+                        Item Type
+                    </label>
+
+                    <select
+                        class="form-control"
+                        id="newType"
+                        required
+                    >
+
+                        <option value="poem">
+                            Poem
+                        </option>
+
+                        <option value="author">
+                            Author
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="newName">
+                        Item Name
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="newName"
+                        placeholder="Enter poem or author name"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <small class="form-help">
+                        Enter the exact name of the poem or author.
+                    </small>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="newCategory">
+                        Category
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="newCategory"
+                        placeholder="e.g. Love, Life, Motivation"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="newStatus">
+                        Status
+                    </label>
+
+                    <select
+                        class="form-control"
+                        id="newStatus"
+                    >
+
+                        <option value="active">
+                            Active
+                        </option>
+
+                        <option value="inactive">
+                            Inactive
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn-secondary"
+                    id="cancelAdd"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="btn-primary"
+                >
+
+                    <i class="fa-solid fa-star"></i>
+
+                    Add Featured
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =================================
+     TOAST
+================================== -->
+
+<div
+    class="toast"
+    id="toast"
+></div>
+
+
+<!-- =================================
+     JAVASCRIPT
+================================== -->
+
+<script>
+
+    /* =================================
+       DEFAULT FEATURED DATA
+    ================================= */
+
+    var defaultFeaturedItems = [
+
+        {
+            id: 1,
+            name: "Moyo Wangu",
+            type: "poem",
+            category: "Love",
+            author: "Hafidhi Iddi",
+            description:
+                "A beautiful poem about love, emotions and the power of true feelings.",
+            added: "15 Sep 2026",
+            status: "active",
+            icon: "fa-heart"
+        },
+
+        {
+            id: 2,
+            name: "Usikate Tamaa",
+            type: "poem",
+            category: "Motivation",
+            author: "Asha Mohamed",
+            description:
+                "A motivational poem encouraging readers to keep moving forward.",
+            added: "14 Sep 2026",
+            status: "active",
+            icon: "fa-fire"
+        },
+
+        {
+            id: 3,
+            name: "Hafidhi Iddi",
+            type: "author",
+            category: "Poet",
+            author: "12 Poems",
+            description:
+                "Poet and digital creator passionate about Swahili poetry and creativity.",
+            added: "13 Sep 2026",
+            status: "active",
+            image: "assets/images/ibn-haico.jpeg"
+        },
+
+        {
+            id: 4,
+            name: "Maisha Ni Safari",
+            type: "poem",
+            category: "Life",
+            author: "Juma Salum",
+            description:
+                "A reflective poem about life's journey and personal growth.",
+            added: "12 Sep 2026",
+            status: "inactive",
+            icon: "fa-road"
+        },
+
+        {
+            id: 5,
+            name: "Asha Mohamed",
+            type: "author",
+            category: "Poet",
+            author: "8 Poems",
+            description:
+                "A passionate poet writing about love, life and society.",
+            added: "11 Sep 2026",
+            status: "active",
+            image: ""
+        }
+
+    ];
+
+
+    /* =================================
+       LOAD SAVED DATA
+    ================================== */
+
+    var savedFeatured =
+        localStorage.getItem(
+            "haico_poetry_featured"
+        );
+
+
+    var featuredItems;
+
+
+    if (savedFeatured) {
+
+        try {
+
+            featuredItems =
+                JSON.parse(savedFeatured);
+
+            if (!Array.isArray(featuredItems)) {
+
+                featuredItems =
+                    defaultFeaturedItems.slice();
+
+            }
+
+        } catch (error) {
+
+            featuredItems =
+                defaultFeaturedItems.slice();
+
+        }
+
+    } else {
+
+        featuredItems =
+            defaultFeaturedItems.slice();
+
+    }
+
+
+    /* =================================
+       SAVE DATA
+    ================================== */
+
+    function saveFeatured() {
+
+        localStorage.setItem(
+            "haico_poetry_featured",
+            JSON.stringify(featuredItems)
+        );
+
+    }
+
+
+    /* =================================
+       VARIABLES
+    ================================== */
+
+    var currentTab = "all";
+
+
+    /* =================================
+       GET ELEMENT
+    ================================== */
+
+    function get(id) {
+
+        return document.getElementById(id);
+
+    }
+
+
+    /* =================================
+       ESCAPE HTML
+    ================================== */
+
+    function escapeHTML(value) {
+
+        if (
+            value === null ||
+            value === undefined
+        ) {
+
+            return "";
+
+        }
+
+
+        return String(value)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+
+    }
+
+
+    /* =================================
+       RENDER FEATURED
+    ================================== */
+
+    function renderFeatured() {
+
+        var search =
+            get("searchInput")
+                .value
+                .toLowerCase()
+                .trim();
+
+
+        var type =
+            get("typeFilter").value;
+
+
+        var status =
+            get("statusFilter").value;
+
+
+        var filtered = [];
+
+
+        for (
+            var i = 0;
+            i < featuredItems.length;
+            i++
+        ) {
+
+            var item =
+                featuredItems[i];
+
+
+            var itemName =
+                String(
+                    item.name || ""
+                )
+                .toLowerCase();
+
+
+            var itemAuthor =
+                String(
+                    item.author || ""
+                )
+                .toLowerCase();
+
+
+            var itemCategory =
+                String(
+                    item.category || ""
+                )
+                .toLowerCase();
+
+
+            var matchesSearch =
+                itemName.indexOf(search) !== -1 ||
+                itemAuthor.indexOf(search) !== -1 ||
+                itemCategory.indexOf(search) !== -1;
+
+
+            var matchesType =
+                type === "all" ||
+                item.type === type;
+
+
+            var matchesStatus =
+                status === "all" ||
+                item.status === status;
+
+
+            var matchesTab =
+                currentTab === "all" ||
+                item.type === currentTab;
+
+
+            if (
+                matchesSearch &&
+                matchesType &&
+                matchesStatus &&
+                matchesTab
+            ) {
+
+                filtered.push(item);
+
+            }
+
+        }
+
+
+        var table =
+            get("featuredTable");
+
+
+        table.innerHTML = "";
+
+
+        if (
+            filtered.length === 0
+        ) {
+
+            get("emptyState")
+                .style
+                .display = "block";
+
+        } else {
+
+            get("emptyState")
+                .style
+                .display = "none";
+
+
+            for (
+                var j = 0;
+                j < filtered.length;
+                j++
+            ) {
+
+                var item =
+                    filtered[j];
+
+
+                var row =
+                    document.createElement("tr");
+
+
+                var imageHTML;
+
+
+                if (
+                    item.type === "author" &&
+                    item.image
+                ) {
+
+                    imageHTML =
+
+                        '<img ' +
+                        'class="item-image" ' +
+                        'src="' +
+                        escapeHTML(item.image) +
+                        '" ' +
+                        'alt="' +
+                        escapeHTML(item.name) +
+                        '">';
+
+                } else {
+
+                    imageHTML =
+
+                        '<div class="item-image poem-image">' +
+
+                            '<i class="fa-solid ' +
+                            escapeHTML(
+                                item.icon ||
+                                "fa-feather"
+                            ) +
+                            '"></i>' +
+
+                        '</div>';
+
+                }
+
+
+                var typeClass =
+                    item.type === "poem"
+                    ? "type-poem"
+                    : "type-author";
+
+
+                var typeIcon =
+                    item.type === "poem"
+                    ? "fa-feather-pointed"
+                    : "fa-user-pen";
+
+
+                var typeText =
+                    item.type === "poem"
+                    ? "Poem"
+                    : "Author";
+
+
+                var statusClass =
+                    item.status === "active"
+                    ? "status-active"
+                    : "status-inactive";
+
+
+                var statusIcon =
+                    item.status === "active"
+                    ? "fa-circle-check"
+                    : "fa-circle-xmark";
+
+
+                var statusText =
+                    item.status
+                        .charAt(0)
+                        .toUpperCase()
+                    +
+                    item.status.slice(1);
+
+
+                row.innerHTML =
+
+                    '<td>' +
+
+                        '<div class="item-info">' +
+
+                            imageHTML +
+
+                            '<div class="item-details">' +
+
+                                '<strong>' +
+                                escapeHTML(
+                                    item.name
+                                ) +
+                                '</strong>' +
+
+                                '<span>' +
+                                escapeHTML(
+                                    item.author || ""
+                                ) +
+                                '</span>' +
+
+                            '</div>' +
+
+                        '</div>' +
+
+                    '</td>' +
+
+
+                    '<td>' +
+
+                        '<span class="type-badge ' +
+                        typeClass +
+                        '">' +
+
+                            '<i class="fa-solid ' +
+                            typeIcon +
+                            '"></i>' +
+
+                            typeText +
+
+                        '</span>' +
+
+                    '</td>' +
+
+
+                    '<td>' +
+
+                        escapeHTML(
+                            item.category ||
+                            "General"
+                        ) +
+
+                    '</td>' +
+
+
+                    '<td>' +
+
+                        escapeHTML(
+                            item.added ||
+                            ""
+                        ) +
+
+                    '</td>' +
+
+
+                    '<td>' +
+
+                        '<span class="status-badge ' +
+                        statusClass +
+                        '">' +
+
+                            '<i class="fa-solid ' +
+                            statusIcon +
+                            '"></i>' +
+
+                            statusText +
+
+                        '</span>' +
+
+                    '</td>' +
+
+
+                    '<td>' +
+
+                        '<div class="action-buttons">' +
+
+                            '<button ' +
+                            'class="action-btn" ' +
+                            'data-action="view" ' +
+                            'data-id="' +
+                            item.id +
+                            '" ' +
+                            'title="View">' +
+
+                                '<i class="fa-solid fa-eye"></i>' +
+
+                            '</button>' +
+
+
+                            '<button ' +
+                            'class="action-btn" ' +
+                            'data-action="toggle" ' +
+                            'data-id="' +
+                            item.id +
+                            '" ' +
+                            'title="Toggle status">' +
+
+                                '<i class="fa-solid fa-power-off"></i>' +
+
+                            '</button>' +
+
+
+                            '<button ' +
+                            'class="action-btn danger" ' +
+                            'data-action="remove" ' +
+                            'data-id="' +
+                            item.id +
+                            '" ' +
+                            'title="Remove">' +
+
+                                '<i class="fa-solid fa-trash"></i>' +
+
+                            '</button>' +
+
+                        '</div>' +
+
+                    '</td>';
+
+
+                table.appendChild(row);
+
+            }
+
+        }
+
+
+        get("resultText").textContent =
+
+            "Showing " +
+            filtered.length +
+            " of " +
+            featuredItems.length +
+            " featured items";
+
+    }
+
+
+    /* =================================
+       UPDATE STATS
+    ================================== */
+
+    function updateStats() {
+
+        var total =
+            featuredItems.length;
+
+
+        var poems = 0;
+
+        var authors = 0;
+
+        var active = 0;
+
+
+        for (
+            var i = 0;
+            i < featuredItems.length;
+            i++
+        ) {
+
+            if (
+                featuredItems[i].type === "poem"
+            ) {
+
+                poems++;
+
+            }
+
+
+            if (
+                featuredItems[i].type === "author"
+            ) {
+
+                authors++;
+
+            }
+
+
+            if (
+                featuredItems[i].status === "active"
+            ) {
+
+                active++;
+
+            }
+
+        }
+
+
+        get("totalFeatured")
+            .textContent = total;
+
+
+        get("featuredPoems")
+            .textContent = poems;
+
+
+        get("featuredAuthors")
+            .textContent = authors;
+
+
+        get("activeFeatured")
+            .textContent = active;
+
+    }
+
+
+    /* =================================
+       VIEW ITEM
+    ================================== */
+
+    function viewItem(id) {
+
+        var item = null;
+
+
+        for (
+            var i = 0;
+            i < featuredItems.length;
+            i++
+        ) {
+
+            if (
+                featuredItems[i].id === id
+            ) {
+
+                item =
+                    featuredItems[i];
+
+                break;
+
+            }
+
+        }
+
+
+        if (!item) {
+
+            return;
+
+        }
+
+
+        var imageHTML;
+
+
+        if (
+            item.type === "author" &&
+            item.image
+        ) {
+
+            imageHTML =
+
+                '<img ' +
+                'class="modal-item-image" ' +
+                'src="' +
+                escapeHTML(item.image) +
+                '" ' +
+                'alt="' +
+                escapeHTML(item.name) +
+                '">';
+
+        } else {
+
+            imageHTML =
+
+                '<div class="modal-item-image">' +
+
+                    '<i class="fa-solid ' +
+                    escapeHTML(
+                        item.icon ||
+                        "fa-feather"
+                    ) +
+                    '"></i>' +
+
+                '</div>';
+
+        }
+
+
+        get("viewModalBody").innerHTML =
+
+            '<div class="modal-item">' +
+
+                imageHTML +
+
+                '<div>' +
+
+                    '<h4>' +
+                    escapeHTML(item.name) +
+                    '</h4>' +
+
+                    '<p>' +
+                    escapeHTML(
+                        item.author || ""
+                    ) +
+                    '</p>' +
+
+                '</div>' +
+
+            '</div>' +
+
+
+            '<div class="detail-grid">' +
+
+                '<div class="detail-box">' +
+
+                    '<small>Type</small>' +
+
+                    '<strong>' +
+
+                        (
+                            item.type === "poem"
+                            ? "Poem"
+                            : "Author"
+                        ) +
+
+                    '</strong>' +
+
+                '</div>' +
+
+
+                '<div class="detail-box">' +
+
+                    '<small>Category</small>' +
+
+                    '<strong>' +
+
+                        escapeHTML(
+                            item.category ||
+                            "General"
+                        ) +
+
+                    '</strong>' +
+
+                '</div>' +
+
+
+                '<div class="detail-box">' +
+
+                    '<small>Added</small>' +
+
+                    '<strong>' +
+
+                        escapeHTML(
+                            item.added ||
+                            ""
+                        ) +
+
+                    '</strong>' +
+
+                '</div>' +
+
+
+                '<div class="detail-box">' +
+
+                    '<small>Status</small>' +
+
+                    '<strong>' +
+
+                        escapeHTML(
+                            item.status
+                                .charAt(0)
+                                .toUpperCase()
+                            +
+                            item.status.slice(1)
+                        ) +
+
+                    '</strong>' +
+
+                '</div>' +
+
+            '</div>' +
+
+
+            '<div style="margin-top:15px;">' +
+
+                '<div class="detail-box">' +
+
+                    '<small>Description</small>' +
+
+                    '<strong>' +
+
+                        escapeHTML(
+                            item.description ||
+                            ""
+                        ) +
+
+                    '</strong>' +
+
+                '</div>' +
+
+            '</div>';
+
+
+        get("viewModal")
+            .classList
+            .add("show");
+
+    }
+
+
+    /* =================================
+       TOGGLE STATUS
+    ================================== */
+
+    function toggleStatus(id) {
+
+        for (
+            var i = 0;
+            i < featuredItems.length;
+            i++
+        ) {
+
+            if (
+                featuredItems[i].id === id
+            ) {
+
+                if (
+                    featuredItems[i].status === "active"
+                ) {
+
+                    featuredItems[i].status =
+                        "inactive";
+
+                } else {
+
+                    featuredItems[i].status =
+                        "active";
+
+                }
+
+
+                saveFeatured();
+
+
+                showToast(
+                    "Featured status updated."
+                );
+
+
+                break;
+
+            }
+
+        }
+
+
+        renderFeatured();
+
+        updateStats();
+
+    }
+
+
+    /* =================================
+       REMOVE FEATURED
+    ================================== */
+
+    function removeFeatured(id) {
+
+        var item = null;
+
+
+        for (
+            var i = 0;
+            i < featuredItems.length;
+            i++
+        ) {
+
+            if (
+                featuredItems[i].id === id
+            ) {
+
+                item =
+                    featuredItems[i];
+
+                break;
+
+            }
+
+        }
+
+
+        if (!item) {
+
+            return;
+
+        }
+
+
+        var confirmed =
+            confirm(
+                'Remove "' +
+                item.name +
+                '" from Featured?'
+            );
+
+
+        if (!confirmed) {
+
+            return;
+
+        }
+
+
+        var updated = [];
+
+
+        for (
+            var j = 0;
+            j < featuredItems.length;
+            j++
+        ) {
+
+            if (
+                featuredItems[j].id !== id
+            ) {
+
+                updated.push(
+                    featuredItems[j]
+                );
+
+            }
+
+        }
+
+
+        featuredItems =
+            updated;
+
+
+        saveFeatured();
+
+
+        renderFeatured();
+
+        updateStats();
+
+
+        showToast(
+            "Item removed from Featured."
+        );
+
+    }
+
+
+    /* =================================
+       TOAST
+    ================================== */
+
+    var toastTimer;
+
+
+    function showToast(message) {
+
+        var toast =
+            get("toast");
+
+
+        toast.textContent =
+            message;
+
+
+        toast.classList.add(
+            "show"
+        );
+
+
+        clearTimeout(
+            toastTimer
+        );
+
+
+        toastTimer =
+            setTimeout(
+                function() {
+
+                    toast.classList.remove(
+                        "show"
+                    );
+
+                },
+                2500
+            );
+
+    }
+
+
+    /* =================================
+       MOBILE SIDEBAR
+    ================================== */
+
+    var menuToggle =
+        get("menuToggle");
+
+
+    var menuIcon =
+        get("menuIcon");
+
+
+    var sidebar =
+        get("sidebar");
+
+
+    var overlay =
+        get("sidebarOverlay");
+
+
+    function openMenu() {
+
+        sidebar.classList.add(
+            "open"
+        );
+
+
+        overlay.classList.add(
+            "show"
+        );
+
+
+        menuIcon.className =
+            "fa-solid fa-xmark";
+
+
+        menuToggle.setAttribute(
+            "aria-label",
+            "Close menu"
+        );
+
+
+        menuToggle.setAttribute(
+            "title",
+            "Close menu"
+        );
+
+    }
+
+
+    function closeMenu() {
+
+        sidebar.classList.remove(
+            "open"
+        );
+
+
+        overlay.classList.remove(
+            "show"
+        );
+
+
+        menuIcon.className =
+            "fa-solid fa-bars";
+
+
+        menuToggle.setAttribute(
+            "aria-label",
+            "Open menu"
+        );
+
+
+        menuToggle.setAttribute(
+            "title",
+            "Open menu"
+        );
+
+    }
+
+
+    menuToggle.addEventListener(
+        "click",
+        function() {
+
+            if (
+                sidebar.classList.contains(
+                    "open"
+                )
+            ) {
+
+                closeMenu();
+
+            } else {
+
+                openMenu();
+
+            }
+
+        }
+    );
+
+
+    overlay.addEventListener(
+        "click",
+        function() {
+
+            closeMenu();
+
+        }
+    );
+
+
+    /* =================================
+       CLOSE MOBILE MENU AFTER LINK
+    ================================== */
+
+    var menuLinks =
+        document.querySelectorAll(
+            ".sidebar .menu-item"
+        );
+
+
+    for (
+        var i = 0;
+        i < menuLinks.length;
+        i++
+    ) {
+
+        menuLinks[i].addEventListener(
+            "click",
+            function() {
+
+                if (
+                    window.innerWidth <= 850
+                ) {
+
+                    closeMenu();
+
+                }
+
+            }
+        );
+
+    }
+
+
+    /* =================================
+       TABS
+    ================================== */
+
+    var tabs =
+        document.querySelectorAll(
+            ".tab"
+        );
+
+
+    for (
+        var i = 0;
+        i < tabs.length;
+        i++
+    ) {
+
+        tabs[i].addEventListener(
+            "click",
+            function() {
+
+                for (
+                    var j = 0;
+                    j < tabs.length;
+                    j++
+                ) {
+
+                    tabs[j]
+                        .classList
+                        .remove(
+                            "active"
+                        );
+
+                }
+
+
+                this.classList.add(
+                    "active"
+                );
+
+
+                currentTab =
+                    this.getAttribute(
+                        "data-tab"
+                    );
+
+
+                renderFeatured();
+
+            }
+        );
+
+    }
+
+
+    /* =================================
+       SEARCH
+    ================================== */
+
+    get("searchInput")
+        .addEventListener(
+            "input",
+            function() {
+
+                renderFeatured();
+
+            }
+        );
+
+
+    /* =================================
+       TYPE FILTER
+    ================================== */
+
+    get("typeFilter")
+        .addEventListener(
+            "change",
+            function() {
+
+                renderFeatured();
+
+            }
+        );
+
+
+    /* =================================
+       STATUS FILTER
+    ================================== */
+
+    get("statusFilter")
+        .addEventListener(
+            "change",
+            function() {
+
+                renderFeatured();
+
+            }
+        );
+
+
+    /* =================================
+       TABLE ACTIONS
+    ================================== */
+
+    get("featuredTable")
+        .addEventListener(
+            "click",
+            function(event) {
+
+                var button =
+                    event.target;
+
+
+                while (
+                    button &&
+                    button.tagName !== "BUTTON"
+                ) {
+
+                    button =
+                        button.parentElement;
+
+                }
+
+
+                if (!button) {
+
+                    return;
+
+                }
+
+
+                var id =
+                    Number(
+                        button.getAttribute(
+                            "data-id"
+                        )
+                    );
+
+
+                var action =
+                    button.getAttribute(
+                        "data-action"
+                    );
+
+
+                if (
+                    action === "view"
+                ) {
+
+                    viewItem(id);
+
+                }
+
+
+                if (
+                    action === "toggle"
+                ) {
+
+                    toggleStatus(id);
+
+                }
+
+
+                if (
+                    action === "remove"
+                ) {
+
+                    removeFeatured(id);
+
+                }
+
+            }
+        );
+
+
+    /* =================================
+       VIEW MODAL
+    ================================== */
+
+    get("closeViewModal")
+        .addEventListener(
+            "click",
+            function() {
+
+                get("viewModal")
+                    .classList
+                    .remove(
+                        "show"
+                    );
+
+            }
+        );
+
+
+    get("viewModal")
+        .addEventListener(
+            "click",
+            function(event) {
+
+                if (
+                    event.target ===
+                    get("viewModal")
+                ) {
+
+                    get("viewModal")
+                        .classList
+                        .remove(
+                            "show"
+                        );
+
+                }
+
+            }
+        );
+
+
+    /* =================================
+       ADD MODAL
+    ================================== */
+
+    get("addFeaturedBtn")
+        .addEventListener(
+            "click",
+            function() {
+
+                get("addModal")
+                    .classList
+                    .add("show");
+
+                setTimeout(
+                    function() {
+
+                        get("newName")
+                            .focus();
+
+                    },
+                    100
+                );
+
+            }
+        );
+
+
+    get("closeAddModal")
+        .addEventListener(
+            "click",
+            function() {
+
+                get("addModal")
+                    .classList
+                    .remove(
+                        "show"
+                    );
+
+            }
+        );
+
+
+    get("cancelAdd")
+        .addEventListener(
+            "click",
+            function() {
+
+                get("addModal")
+                    .classList
+                    .remove(
+                        "show"
+                    );
+
+            }
+        );
+
+
+    get("addModal")
+        .addEventListener(
+            "click",
+            function(event) {
+
+                if (
+                    event.target ===
+                    get("addModal")
+                ) {
+
+                    get("addModal")
+                        .classList
+                        .remove(
+                            "show"
+                        );
+
+                }
+
+            }
+        );
+
+
+    /* =================================
+       ADD FEATURED FORM
+    ================================== */
+
+    get("addFeaturedForm")
+        .addEventListener(
+            "submit",
+            function(event) {
+
+                event.preventDefault();
+
+
+                var type =
+                    get("newType")
+                        .value;
+
+
+                var name =
+                    get("newName")
+                        .value
+                        .trim();
+
+
+                var category =
+                    get("newCategory")
+                        .value
+                        .trim();
+
+
+                var status =
+                    get("newStatus")
+                        .value;
+
+
+                if (!name) {
+
+                    showToast(
+                        "Please enter item name."
+                    );
+
+                    return;
+
+                }
+
+
+                /* PREVENT DUPLICATE */
+
+                var duplicate =
+                    false;
+
+
+                for (
+                    var i = 0;
+                    i < featuredItems.length;
+                    i++
+                ) {
+
+                    if (
+                        featuredItems[i]
+                            .type === type
+                        &&
+                        featuredItems[i]
+                            .name
+                            .toLowerCase() ===
+                        name.toLowerCase()
+                    ) {
+
+                        duplicate = true;
+
+                        break;
+
+                    }
+
+                }
+
+
+                if (duplicate) {
+
+                    showToast(
+                        "This item is already featured."
+                    );
+
+                    return;
+
+                }
+
+
+                /* CREATE NEW ITEM */
+
+                var newItem = {
+
+                    id:
+                        Date.now(),
+
+                    name:
+                        name,
+
+                    type:
+                        type,
+
+                    category:
+                        category ||
+                        "General",
+
+                    author:
+                        type === "poem"
+                        ? "New Poet"
+                        : "Featured Author",
+
+                    description:
+                        "Featured item added from the HAICO POETRY admin panel.",
+
+                    added:
+                        new Date()
+                            .toLocaleDateString(
+                                "en-GB",
+                                {
+                                    day: "2-digit",
+                                    month: "short",
+                                    year: "numeric"
+                                }
+                            ),
+
+                    status:
+                        status,
+
+                    icon:
+                        type === "poem"
+                        ? "fa-feather"
+                        : "",
+
+                    image:
+                        ""
+
+                };
+
+
+                /* ADD */
+
+                featuredItems.unshift(
+                    newItem
+                );
+
+
+                /* SAVE */
+
+                saveFeatured();
+
+
+                /* RESET FILTERS */
+
+                currentTab =
+                    "all";
+
+
+                get("searchInput")
+                    .value = "";
+
+
+                get("typeFilter")
+                    .value = "all";
+
+
+                get("statusFilter")
+                    .value = "all";
+
+
+                /* RESET TABS */
+
+                for (
+                    var j = 0;
+                    j < tabs.length;
+                    j++
+                ) {
+
+                    tabs[j]
+                        .classList
+                        .remove(
+                            "active"
+                        );
+
+                }
+
+
+                document
+                    .querySelector(
+                        '.tab[data-tab="all"]'
+                    )
+                    .classList
+                    .add("active");
+
+
+                /* UPDATE */
+
+                updateStats();
+
+                renderFeatured();
+
+
+                /* RESET FORM */
+
+                get("addFeaturedForm")
+                    .reset();
+
+
+                /* CLOSE */
+
+                get("addModal")
+                    .classList
+                    .remove(
+                        "show"
+                    );
+
+
+                /* SUCCESS */
+
+                showToast(
+                    '"' +
+                    name +
+                    '" added to Featured successfully.'
+                );
+
+            }
+        );
+
+
+    /* =================================
+       ESC KEY
+    ================================== */
+
+    document.addEventListener(
+        "keydown",
+        function(event) {
+
+            if (
+                event.key === "Escape"
+            ) {
+
+                get("viewModal")
+                    .classList
+                    .remove(
+                        "show"
+                    );
+
+
+                get("addModal")
+                    .classList
+                    .remove(
+                        "show"
+                    );
+
+
+                if (
+                    sidebar.classList.contains(
+                        "open"
+                    )
+                ) {
+
+                    closeMenu();
+
+                }
+
+            }
+
+        }
+    );
+
+
+    /* =================================
+       WINDOW RESIZE
+    ================================== */
+
+    window.addEventListener(
+        "resize",
+        function() {
+
+            if (
+                window.innerWidth > 850
+            ) {
+
+                closeMenu();
+
+            }
+
+        }
+    );
+
+
+    /* =================================
+       INITIAL LOAD
+    ================================== */
+
+    updateStats();
+
+    renderFeatured();
+
+</script>
+
+
+<!-- Supabase integration: configure js/supabase-config.js first -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-config.js"></script>
+<script src="../js/supabase-integration.js"></script>
+</body>
+</html>

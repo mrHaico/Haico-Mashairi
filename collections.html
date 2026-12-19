@@ -1,0 +1,1357 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+    <meta charset="UTF-8">  <meta name="viewport"  
+      content="width=device-width, initial-scale=1.0">  
+
+<meta name="description"  
+      content="Explore curated poetry collections by Ibn Haico. Discover poems about love, life, hope, emotions, society and faith.">  
+
+<meta name="keywords"  
+      content="Ibn Haico, poetry collections, Swahili poetry, mashairi, poems, love poetry, life poetry">  
+
+<meta name="author" content="Ibn Haico">  
+
+<title>Collections | Ibn Haico Poetry</title>  
+
+<!-- Google Fonts -->  
+<link rel="preconnect" href="https://fonts.googleapis.com">  
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>  
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap"  
+      rel="stylesheet">  
+
+<!-- Font Awesome -->  
+<link rel="stylesheet"  
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">  
+
+<!-- Main CSS -->  
+<link rel="stylesheet" href="css/style.css">  
+
+<!-- Responsive CSS -->  
+<link rel="stylesheet" href="css/responsive.css">  
+
+<style>  
+    /* =========================================================  
+       COLLECTIONS PAGE  
+    ========================================================= */  
+
+    .collections-page {  
+        min-height: 100vh;  
+    }  
+
+    /* Hero */  
+
+    .collections-hero {  
+        position: relative;  
+        padding: 110px 20px 80px;  
+        overflow: hidden;  
+        background:  
+            radial-gradient(circle at 10% 20%, rgba(37, 99, 235, 0.10), transparent 30%),  
+            radial-gradient(circle at 90% 10%, rgba(124, 58, 237, 0.10), transparent 28%);  
+    }  
+
+    .collections-hero-inner {  
+        max-width: 1180px;  
+        margin: 0 auto;  
+        text-align: center;  
+    }  
+
+    .collections-badge {  
+        display: inline-flex;  
+        align-items: center;  
+        gap: 8px;  
+        padding: 8px 14px;  
+        border-radius: 999px;  
+        background: rgba(37, 99, 235, 0.09);  
+        color: #2563eb;  
+        font-size: 13px;  
+        font-weight: 700;  
+        margin-bottom: 22px;  
+    }  
+
+    .collections-badge i {  
+        font-size: 12px;  
+    }  
+
+    .collections-hero h1 {  
+        margin: 0;  
+        font-family: "Playfair Display", Georgia, serif;  
+        font-size: clamp(42px, 6vw, 72px);  
+        line-height: 1.05;  
+        letter-spacing: -1.5px;  
+    }  
+
+    .collections-hero h1 span {  
+        color: #2563eb;  
+    }  
+
+    .collections-hero p {  
+        max-width: 680px;  
+        margin: 22px auto 0;  
+        color: #64748b;  
+        font-size: 17px;  
+        line-height: 1.8;  
+    }  
+
+    /* Search / filters */  
+
+    .collections-tools {  
+        max-width: 1180px;  
+        margin: 0 auto 45px;  
+        padding: 0 20px;  
+    }  
+
+    .collections-tools-inner {  
+        display: flex;  
+        align-items: center;  
+        justify-content: space-between;  
+        gap: 18px;  
+        flex-wrap: wrap;  
+    }  
+
+    .collection-search {  
+        position: relative;  
+        flex: 1;  
+        min-width: 260px;  
+    }  
+
+    .collection-search i {  
+        position: absolute;  
+        left: 16px;  
+        top: 50%;  
+        transform: translateY(-50%);  
+        color: #94a3b8;  
+    }  
+
+    .collection-search input {  
+        width: 100%;  
+        height: 50px;  
+        padding: 0 18px 0 45px;  
+        border: 1px solid #e2e8f0;  
+        border-radius: 12px;  
+        outline: none;  
+        background: #fff;  
+        color: #0f172a;  
+        font: inherit;  
+        transition: 0.25s ease;  
+        box-sizing: border-box;  
+    }  
+
+    .collection-search input:focus {  
+        border-color: #2563eb;  
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08);  
+    }  
+
+    .collection-count {  
+        color: #64748b;  
+        font-size: 14px;  
+        font-weight: 600;  
+        white-space: nowrap;  
+    }  
+
+    /* Grid */  
+
+    .collections-container {  
+        max-width: 1180px;  
+        margin: 0 auto;  
+        padding: 0 20px 90px;  
+    }  
+
+    .collections-grid {  
+        display: grid;  
+        grid-template-columns: repeat(3, minmax(0, 1fr));  
+        gap: 24px;  
+    }  
+
+    /* Collection Card */  
+
+    .collection-card {  
+        position: relative;  
+        overflow: hidden;  
+        min-height: 350px;  
+        border-radius: 22px;  
+        border: 1px solid #e2e8f0;  
+        background: #fff;  
+        box-shadow: 0 12px 35px rgba(15, 23, 42, 0.06);  
+        transition:  
+            transform 0.3s ease,  
+            box-shadow 0.3s ease,  
+            border-color 0.3s ease;  
+    }  
+
+    .collection-card:hover {  
+        transform: translateY(-7px);  
+        border-color: rgba(37, 99, 235, 0.25);  
+        box-shadow: 0 22px 50px rgba(15, 23, 42, 0.12);  
+    }  
+
+    .collection-card-cover {  
+        position: relative;  
+        height: 190px;  
+        overflow: hidden;  
+        background: linear-gradient(135deg, #1e3a8a, #2563eb);  
+    }  
+
+    .collection-card-cover img {  
+        width: 100%;  
+        height: 100%;  
+        object-fit: cover;  
+        display: block;  
+        transition: transform 0.45s ease;  
+    }  
+
+    .collection-card:hover .collection-card-cover img {  
+        transform: scale(1.06);  
+    }  
+
+    .collection-overlay {  
+        position: absolute;  
+        inset: 0;  
+        background: linear-gradient(  
+            to top,  
+            rgba(15, 23, 42, 0.82),  
+            rgba(15, 23, 42, 0.05)  
+        );  
+    }  
+
+    .collection-icon {  
+        position: absolute;  
+        left: 20px;  
+        bottom: 18px;  
+        width: 48px;  
+        height: 48px;  
+        display: grid;  
+        place-items: center;  
+        border-radius: 14px;  
+        background: rgba(255, 255, 255, 0.16);  
+        backdrop-filter: blur(10px);  
+        color: #fff;  
+        font-size: 20px;  
+    }  
+
+    .collection-card-body {  
+        padding: 22px;  
+    }  
+
+    .collection-card-body h2 {  
+        margin: 0 0 9px;  
+        font-family: "Playfair Display", Georgia, serif;  
+        font-size: 25px;  
+        line-height: 1.2;  
+        color: #0f172a;  
+    }  
+
+    .collection-card-body p {  
+        margin: 0 0 18px;  
+        color: #64748b;  
+        font-size: 14px;  
+        line-height: 1.7;  
+    }  
+
+    .collection-meta {  
+        display: flex;  
+        align-items: center;  
+        justify-content: space-between;  
+        gap: 12px;  
+    }  
+
+    .collection-poem-count {  
+        display: inline-flex;  
+        align-items: center;  
+        gap: 7px;  
+        color: #475569;  
+        font-size: 13px;  
+        font-weight: 600;  
+    }  
+
+    .collection-open {  
+        display: inline-flex;  
+        align-items: center;  
+        gap: 7px;  
+        padding: 9px 13px;  
+        border-radius: 9px;  
+        background: #eff6ff;  
+        color: #2563eb;  
+        text-decoration: none;  
+        font-size: 13px;  
+        font-weight: 700;  
+        transition: 0.25s ease;  
+    }  
+
+    .collection-open:hover {  
+        background: #2563eb;  
+        color: #fff;  
+    }  
+
+    /* Empty */  
+
+    .collections-empty {  
+        display: none;  
+        padding: 70px 20px;  
+        text-align: center;  
+        border: 1px dashed #cbd5e1;  
+        border-radius: 20px;  
+    }  
+
+    .collections-empty.show {  
+        display: block;  
+    }  
+
+    .collections-empty-icon {  
+        width: 70px;  
+        height: 70px;  
+        margin: 0 auto 18px;  
+        display: grid;  
+        place-items: center;  
+        border-radius: 50%;  
+        background: #eff6ff;  
+        color: #2563eb;  
+        font-size: 25px;  
+    }  
+
+    .collections-empty h3 {  
+        margin: 0 0 8px;  
+        font-size: 22px;  
+    }  
+
+    .collections-empty p {  
+        margin: 0;  
+        color: #64748b;  
+    }  
+
+    /* Dark Mode */  
+
+    body.dark-mode .collections-hero {  
+        background:  
+            radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.12), transparent 30%),  
+            radial-gradient(circle at 90% 10%, rgba(139, 92, 246, 0.12), transparent 28%);  
+    }  
+
+    body.dark-mode .collections-hero p {  
+        color: #94a3b8;  
+    }  
+
+    body.dark-mode .collection-search input {  
+        background: #111827;  
+        border-color: #334155;  
+        color: #f8fafc;  
+    }  
+
+    body.dark-mode .collection-count {  
+        color: #94a3b8;  
+    }  
+
+    body.dark-mode .collection-card {  
+        background: #111827;  
+        border-color: #263244;  
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.22);  
+    }  
+
+    body.dark-mode .collection-card-body h2 {  
+        color: #f8fafc;  
+    }  
+
+    body.dark-mode .collection-card-body p {  
+        color: #94a3b8;  
+    }  
+
+    body.dark-mode .collection-poem-count {  
+        color: #cbd5e1;  
+    }  
+
+    body.dark-mode .collection-open {  
+        background: #172554;  
+        color: #60a5fa;  
+    }  
+
+    body.dark-mode .collection-open:hover {  
+        background: #2563eb;  
+        color: #fff;  
+    }  
+
+    body.dark-mode .collections-empty {  
+        border-color: #334155;  
+    }  
+
+    body.dark-mode .collections-empty p {  
+        color: #94a3b8;  
+    }  
+
+    /* Tablet */  
+
+    @media (max-width: 1000px) {  
+        .collections-grid {  
+            grid-template-columns: repeat(2, minmax(0, 1fr));  
+        }  
+    }  
+
+    /* Mobile */  
+
+    @media (max-width: 650px) {  
+
+        .collections-hero {  
+            padding: 75px 16px 55px;  
+        }  
+
+        .collections-hero h1 {  
+            font-size: 43px;  
+        }  
+
+        .collections-hero p {  
+            font-size: 15px;  
+            line-height: 1.7;  
+        }  
+
+        .collections-tools {  
+            padding: 0 16px;  
+            margin-bottom: 30px;  
+        }  
+
+        .collections-tools-inner {  
+            align-items: stretch;  
+        }  
+
+        .collection-search {  
+            min-width: 100%;  
+        }  
+
+        .collection-count {  
+            font-size: 13px;  
+        }  
+
+        .collections-container {  
+            padding: 0 16px 65px;  
+        }  
+
+        .collections-grid {  
+            grid-template-columns: 1fr;  
+            gap: 18px;  
+        }  
+
+        .collection-card {  
+            min-height: auto;  
+        }  
+
+        .collection-card-cover {  
+            height: 180px;  
+        }  
+
+        .collection-card-body {  
+            padding: 19px;  
+        }  
+
+        .collection-card-body h2 {  
+            font-size: 23px;  
+        }  
+    }  
+</style>
+
+</head>  <body>  <!-- =========================================================  
+     HEADER  
+========================================================= -->  <header class="site-header" id="siteHeader">  <div class="header-inner">  
+
+    <!-- Brand -->  
+
+    <a href="index.html" class="site-brand">  
+
+        <span class="brand-logo">IH</span>  
+
+        <span class="brand-text">  
+            <strong>Ibn Haico</strong>  
+            <small>Poetry</small>  
+        </span>  
+
+    </a>  
+
+    <!-- Desktop Navigation -->  
+
+    <nav class="main-nav">  
+
+        <a href="index.html" class="nav-link">  
+            Home  
+        </a>  
+
+        <a href="poems.html" class="nav-link">  
+            Poems  
+        </a>  
+
+        <a href="categories.html" class="nav-link">  
+            Categories  
+        </a>  
+
+        <a href="collections.html" class="nav-link active">  
+            Collections  
+        </a>  
+
+        <a href="about.html" class="nav-link">  
+            About  
+        </a>  
+
+        <a href="contact.html" class="nav-link">  
+            Contact  
+        </a>  
+
+    </nav>  
+
+    <!-- Header Actions -->  
+
+    <div class="header-actions">  
+
+        <button  
+            type="button"  
+            class="header-icon-button"  
+            id="searchButton"  
+            aria-label="Search">  
+
+            <i class="fa-solid fa-magnifying-glass"></i>  
+
+        </button>  
+
+        <button  
+            type="button"  
+            class="header-icon-button"  
+            id="themeButton"  
+            aria-label="Toggle theme">  
+
+            <i class="fa-solid fa-moon"></i>  
+
+        </button>  
+
+        <a  
+            href="favorites.html"  
+            class="header-icon-button"  
+            aria-label="Favorites">  
+
+            <i class="fa-solid fa-heart"></i>  
+
+        </a>  
+
+        <!-- Mobile Menu -->  
+
+        <button  
+            type="button"  
+            class="menu-button"  
+            id="menuButton"  
+            aria-label="Open menu">  
+
+            <i class="fa-solid fa-bars"></i>  
+
+        </button>  
+
+    </div>  
+
+</div>
+
+</header>  <!-- =========================================================  
+     MOBILE MENU  
+========================================================= -->  <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>  <aside class="mobile-menu" id="mobileMenu">  <div class="mobile-menu-header">  
+
+    <div class="mobile-menu-brand">  
+
+        <span class="mobile-menu-logo">IH</span>  
+
+        <div>  
+            <strong>Ibn Haico</strong>  
+            <small>Poetry Platform</small>  
+        </div>  
+
+    </div>  
+
+    <button  
+        type="button"  
+        class="mobile-menu-close"  
+        id="closeMenu"  
+        aria-label="Close menu">  
+
+        <i class="fa-solid fa-xmark"></i>  
+
+    </button>  
+
+</div>  
+
+<div class="mobile-menu-body">  
+
+    <nav class="mobile-nav">  
+
+        <a href="index.html" class="mobile-nav-link">  
+            <i class="fa-solid fa-house"></i>  
+            <span>Home</span>  
+        </a>  
+
+        <a href="poems.html" class="mobile-nav-link">  
+            <i class="fa-solid fa-book-open"></i>  
+            <span>Poems</span>  
+        </a>  
+
+        <a href="categories.html" class="mobile-nav-link">  
+            <i class="fa-solid fa-layer-group"></i>  
+            <span>Categories</span>  
+        </a>  
+
+        <a href="collections.html" class="mobile-nav-link active">  
+            <i class="fa-solid fa-folder-open"></i>  
+            <span>Collections</span>  
+        </a>  
+
+        <a href="about.html" class="mobile-nav-link">  
+            <i class="fa-solid fa-user"></i>  
+            <span>About Ibn Haico</span>  
+        </a>  
+
+        <a href="contact.html" class="mobile-nav-link">  
+            <i class="fa-solid fa-envelope"></i>  
+            <span>Contact</span>  
+        </a>  
+
+        <a href="favorites.html" class="mobile-nav-link">  
+            <i class="fa-solid fa-heart"></i>  
+            <span>Favorites</span>  
+        </a>  
+
+    </nav>  
+
+    <div class="mobile-menu-actions">  
+
+        <button  
+            type="button"  
+            class="mobile-action"  
+            id="mobileSearchButton">  
+
+            <span>  
+                <i class="fa-solid fa-magnifying-glass"></i>  
+                Search  
+            </span>  
+
+            <i class="fa-solid fa-chevron-right"></i>  
+
+        </button>  
+
+        <button  
+            type="button"  
+            class="mobile-action"  
+            id="mobileThemeButton">  
+
+            <span>  
+                <i class="fa-solid fa-moon" id="mobileThemeIcon"></i>  
+
+                <span id="mobileThemeText">  
+                    Dark Mode  
+                </span>  
+            </span>  
+
+            <span  
+                class="theme-status"  
+                id="mobileThemeStatus">  
+                Off  
+            </span>  
+
+        </button>  
+
+    </div>  
+
+    <div class="mobile-contact-box">  
+
+        <small>Connect with Ibn Haico</small>  
+
+        <a  
+            href="https://wa.me/255718170176"  
+            target="_blank"  
+            rel="noopener">  
+
+            <i class="fa-brands fa-whatsapp"></i>  
+            WhatsApp  
+
+        </a>  
+
+        <a href="mailto:ayoubhafidhi1@gmail.com">  
+
+            <i class="fa-solid fa-envelope"></i>  
+            Email  
+
+        </a>  
+
+    </div>  
+
+</div>  
+
+<div class="mobile-menu-footer">  
+
+    <span>  
+        © <span id="mobileYear"></span> Ibn Haico  
+    </span>  
+
+    <span>  
+        Poetry • Words • Life  
+    </span>  
+
+</div>
+
+</aside>  <!-- =========================================================  
+     SEARCH OVERLAY  
+========================================================= -->  <div class="search-overlay" id="searchOverlay">  <div class="search-overlay-inner">  
+
+    <button  
+        type="button"  
+        class="search-close"  
+        id="closeSearch"  
+        aria-label="Close search">  
+
+        <i class="fa-solid fa-xmark"></i>  
+
+    </button>  
+
+    <span class="search-label">  
+        SEARCH IBN HAICO POETRY  
+    </span>  
+
+    <form id="homeSearchForm">  
+
+        <div class="search-input-wrapper">  
+
+            <i class="fa-solid fa-magnifying-glass"></i>  
+
+            <input  
+                type="search"  
+                id="homeSearchInput"  
+                placeholder="Search poems, categories, moods..."  
+                autocomplete="off">  
+
+        </div>  
+
+        <button type="submit">  
+            Search  
+        </button>  
+
+    </form>  
+
+</div>
+
+</div>  <!-- =========================================================  
+     MAIN  
+========================================================= -->  <main class="collections-page">  <!-- Hero -->  
+
+<section class="collections-hero">  
+
+    <div class="collections-hero-inner">  
+
+        <span class="collections-badge">  
+
+            <i class="fa-solid fa-folder-open"></i>  
+
+            CURATED COLLECTIONS  
+
+        </span>  
+
+        <h1>  
+            Poetry in  
+            <span>Collections</span>  
+        </h1>  
+
+        <p>  
+            Explore carefully arranged collections of Ibn Haico's  
+            poetry — grouped around love, life, hope, emotions,  
+            society, faith and the stories that shape us.  
+        </p>  
+
+    </div>  
+
+</section>  
+
+
+<!-- Search -->  
+
+<section class="collections-tools">  
+
+    <div class="collections-tools-inner">  
+
+        <div class="collection-search">  
+
+            <i class="fa-solid fa-magnifying-glass"></i>  
+
+            <input  
+                type="search"  
+                id="collectionSearch"  
+                placeholder="Search collections..."  
+                autocomplete="off">  
+
+        </div>  
+
+        <div  
+            class="collection-count"  
+            id="collectionCount">  
+
+            0 Collections  
+
+        </div>  
+
+    </div>  
+
+</section>  
+
+
+<!-- Collections -->  
+
+<section class="collections-container">  
+
+    <div  
+        class="collections-grid"  
+        id="collectionsGrid">  
+    </div>  
+
+
+    <div  
+        class="collections-empty"  
+        id="collectionsEmpty">  
+
+        <div class="collections-empty-icon">  
+
+            <i class="fa-solid fa-folder-open"></i>  
+
+        </div>  
+
+        <h3>  
+            No collections found  
+        </h3>  
+
+        <p>  
+            Try another search term.  
+        </p>  
+
+    </div>  
+
+</section>
+
+</main>  <!-- =========================================================  
+     FOOTER  
+========================================================= -->  <footer class="site-footer">  <div class="footer-inner">  
+
+    <div class="footer-brand">  
+
+        <a href="index.html" class="site-brand">  
+
+            <span class="brand-logo">IH</span>  
+
+            <span class="brand-text">  
+
+                <strong>Ibn Haico</strong>  
+
+                <small>Poetry</small>  
+
+            </span>  
+
+        </a>  
+
+        <p>  
+            Poetry, words and reflections from  
+            Ibn Haico.  
+        </p>  
+
+    </div>  
+
+
+    <div class="footer-links">  
+
+        <h3>  
+            Explore  
+        </h3>  
+
+        <a href="poems.html">  
+            Poems  
+        </a>  
+
+        <a href="categories.html">  
+            Categories  
+        </a>  
+
+        <a href="collections.html">  
+            Collections  
+        </a>  
+
+        <a href="favorites.html">  
+            Favorites  
+        </a>  
+
+    </div>  
+
+
+    <div class="footer-links">  
+
+        <h3>  
+            Information  
+        </h3>  
+
+        <a href="about.html">  
+            About Ibn Haico  
+        </a>  
+
+        <a href="about-platform.html">  
+            About Platform  
+        </a>  
+
+        <a href="contact.html">  
+            Contact  
+        </a>  
+
+        <a href="privacy.html">  
+            Privacy  
+        </a>  
+
+    </div>  
+
+
+    <div class="footer-links">  
+
+        <h3>  
+            Contact  
+        </h3>  
+
+        <a href="tel:+255718170176">  
+            <i class="fa-solid fa-phone"></i>  
+            +255 718 170 176  
+        </a>  
+
+        <a href="mailto:ayoubhafidhi1@gmail.com">  
+            <i class="fa-solid fa-envelope"></i>  
+            ayoubhafidhi1@gmail.com  
+        </a>  
+
+        <a  
+            href="https://wa.me/255718170176"  
+            target="_blank"  
+            rel="noopener">  
+
+            <i class="fa-brands fa-whatsapp"></i>  
+            WhatsApp  
+
+        </a>  
+
+    </div>  
+
+</div>  
+
+
+<div class="footer-bottom">  
+
+    <span>  
+        © <span id="footerYear"></span>  
+        Ibn Haico. All rights reserved.  
+    </span>  
+
+    <span>  
+        Poetry • Words • Life  
+    </span>  
+
+</div>
+
+</footer>  <!-- =========================================================  
+     TOAST  
+========================================================= -->  <div  
+    class="toast"  
+    id="toast"  
+    role="status"  
+    aria-live="polite">  
+</div>  <!-- =========================================================  
+     JAVASCRIPT  
+========================================================= -->  <script src="js/poems.js"></script>  <script src="js/app.js"></script>  <script src="js/player.js"></script>  <script src="js/search.js"></script>  <!-- Collections Logic -->  <script>  
+  
+(function () {  
+  
+    "use strict";  
+  
+  
+    /* =====================================================  
+       COLLECTION DEFINITIONS  
+    ===================================================== */  
+  
+    const collections = [  
+  
+        {  
+            id: "love",  
+            title: "Love & Hearts",  
+            description:  
+                "Poems about love, affection, memories and the quiet language of the heart.",  
+            categories: ["Mapenzi"],  
+            icon: "fa-heart",  
+            image: "assets/images/moyo-wangu.jpeg"  
+        },  
+  
+        {  
+            id: "life",  
+            title: "Life & Journey",  
+            description:  
+                "Reflections on life, growth, challenges, choices and the journey of becoming.",  
+            categories: ["Maisha"],  
+            icon: "fa-road",  
+            image: "assets/images/safari-ya-maisha.jpeg"  
+        },  
+  
+        {  
+            id: "motivation",  
+            title: "Hope & Motivation",  
+            description:  
+                "Words written to inspire courage, resilience, dreams and another step forward.",  
+            categories: ["Hamasa"],  
+            icon: "fa-fire",  
+            image: "assets/images/nguvu-ya-ndoto.jpeg"  
+        },  
+  
+        {  
+            id: "emotions",  
+            title: "Deep Emotions",  
+            description:  
+                "Poetry exploring silence, loneliness, memories, sadness and the feelings we hide.",  
+            categories: ["Hisia"],  
+            icon: "fa-heart-pulse",  
+            image: "assets/images/kimya-cha-usiku.jpeg"  
+        },  
+  
+        {  
+            id: "society",  
+            title: "People & Society",  
+            description:  
+                "Poems about people, communities, cities, relationships and the world around us.",  
+            categories: ["Jamii"],  
+            icon: "fa-people-group",  
+            image: "assets/images/mji-wangu.jpeg"  
+        },  
+  
+        {  
+            id: "faith",  
+            title: "Faith & Reflection",  
+            description:  
+                "Quiet words about faith, hope, spirituality and finding light during difficult moments.",  
+            categories: ["Imani"],  
+            icon: "fa-star-and-crescent",  
+            image: "assets/images/imani.jpeg"  
+        },  
+  
+        {  
+            id: "poetry",  
+            title: "The Poet's Pen",  
+            description:  
+                "A collection dedicated to writing, creativity, expression and the power of words.",  
+            categories: ["Ushairi"],  
+            icon: "fa-pen-nib",  
+            image: "assets/images/kalam-yangu.jpeg"  
+        }  
+  
+    ];  
+  
+  
+    /* =====================================================  
+       GET POEMS  
+    ===================================================== */  
+  
+    function getPoems() {  
+  
+        if (window.IbnHaicoPoems &&  
+            typeof window.IbnHaicoPoems.getPublished === "function") {  
+  
+            return window.IbnHaicoPoems.getPublished();  
+  
+        }  
+  
+        if (Array.isArray(window.POEMS)) {  
+  
+            return window.POEMS.filter(function (poem) {  
+  
+                return poem.status === "published";  
+  
+            });  
+  
+        }  
+  
+        return [];  
+  
+    }  
+  
+  
+    /* =====================================================  
+       GET COLLECTION POEMS  
+    ===================================================== */  
+  
+    function getCollectionPoems(collection) {  
+  
+        const poems = getPoems();  
+  
+        return poems.filter(function (poem) {  
+  
+            return collection.categories.some(function (category) {  
+  
+                return String(poem.category || "")  
+                    .toLowerCase()  
+                    === category.toLowerCase();  
+  
+            });  
+  
+        });  
+  
+    }  
+  
+  
+    /* =====================================================  
+       IMAGE FALLBACK  
+    ===================================================== */  
+  
+    function imageFallback(image) {  
+  
+        return `  
+            <div  
+                style="  
+                    width:100%;  
+                    height:100%;  
+                    display:grid;  
+                    place-items:center;  
+                    background:linear-gradient(135deg,#1e3a8a,#2563eb);  
+                    color:#fff;  
+                    font-size:42px;  
+                ">  
+  
+                <i class="fa-solid fa-feather-pointed"></i>  
+  
+            </div>  
+        `;  
+  
+    }  
+  
+  
+    /* =====================================================  
+       RENDER  
+    ===================================================== */  
+  
+    function renderCollections(searchTerm = "") {  
+  
+        const grid =  
+            document.getElementById("collectionsGrid");  
+  
+        const empty =  
+            document.getElementById("collectionsEmpty");  
+  
+        const count =  
+            document.getElementById("collectionCount");  
+  
+  
+        if (!grid) return;  
+  
+  
+        const term =  
+            searchTerm.trim().toLowerCase();  
+  
+  
+        const filtered =  
+            collections.filter(function (collection) {  
+  
+                if (!term) return true;  
+  
+                return (  
+                    collection.title  
+                        .toLowerCase()  
+                        .includes(term)  
+  
+                    ||  
+  
+                    collection.description  
+                        .toLowerCase()  
+                        .includes(term)  
+  
+                    ||  
+  
+                    collection.categories.some(function (category) {  
+  
+                        return category  
+                            .toLowerCase()  
+                            .includes(term);  
+  
+                    })  
+                );  
+  
+            });  
+  
+  
+        grid.innerHTML = "";  
+  
+  
+        count.textContent =  
+            filtered.length +  
+            (filtered.length === 1  
+                ? " Collection"  
+                : " Collections");  
+  
+  
+        if (!filtered.length) {  
+  
+            empty.classList.add("show");  
+  
+            return;  
+  
+        }  
+  
+  
+        empty.classList.remove("show");  
+  
+  
+        filtered.forEach(function (collection) {  
+  
+            const poemCount =  
+                getCollectionPoems(collection).length;  
+  
+  
+            const card =  
+                document.createElement("article");  
+  
+            card.className =  
+                "collection-card";  
+  
+  
+            card.innerHTML = `  
+  
+                <div class="collection-card-cover">  
+  
+                    <img
+    src="${collection.image}"
+    alt="${collection.title}"
+    loading="lazy"
+    onerror="this.style.display='none';">
+                    <div class="collection-overlay"></div>  
+  
+                    <div class="collection-icon">  
+  
+                        <i class="fa-solid ${collection.icon}"></i>  
+  
+                    </div>  
+  
+                </div>  
+  
+  
+                <div class="collection-card-body">  
+  
+                    <h2>  
+                        ${collection.title}  
+                    </h2>  
+  
+                    <p>  
+                        ${collection.description}  
+                    </p>  
+  
+  
+                    <div class="collection-meta">  
+  
+                        <span class="collection-poem-count">  
+  
+                            <i class="fa-solid fa-book-open"></i>  
+  
+                            ${poemCount}  
+                            ${poemCount === 1 ? "poem" : "poems"}  
+  
+                        </span>  
+  
+  
+                        <a  
+                            href="poems.html?category=${encodeURIComponent(collection.categories[0])}"  
+                            class="collection-open">  
+  
+                            Explore  
+  
+                            <i class="fa-solid fa-arrow-right"></i>  
+  
+                        </a>  
+  
+                    </div>  
+  
+                </div>  
+  
+            `;  
+  
+  
+            grid.appendChild(card);  
+  
+        });  
+  
+    }  
+  
+  
+    /* =====================================================  
+       SEARCH  
+    ===================================================== */  
+  
+    const searchInput =  
+        document.getElementById("collectionSearch");  
+  
+  
+    if (searchInput) {  
+  
+        searchInput.addEventListener(  
+            "input",  
+            function () {  
+  
+                renderCollections(this.value);  
+  
+            }  
+        );  
+  
+    }  
+  
+  
+    /* =====================================================  
+       YEARS  
+    ===================================================== */  
+  
+    const year =  
+        new Date().getFullYear();  
+  
+  
+    const footerYear =  
+        document.getElementById("footerYear");  
+  
+    const mobileYear =  
+        document.getElementById("mobileYear");  
+  
+  
+    if (footerYear) {  
+  
+        footerYear.textContent = year;  
+  
+    }  
+  
+  
+    if (mobileYear) {  
+  
+        mobileYear.textContent = year;  
+  
+    }  
+  
+  
+    /* =====================================================  
+       INITIALIZE  
+    ===================================================== */  
+  
+    function init() {  
+  
+        renderCollections();  
+  
+    }  
+  
+  
+    if (document.readyState === "loading") {  
+  
+        document.addEventListener(  
+            "DOMContentLoaded",  
+            init  
+        );  
+  
+    } else {  
+  
+        init();  
+  
+    }  
+  
+})();  
+  
+</script> 
+
+<!-- Supabase integration: configure js/supabase-config.js first -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/supabase-integration.js"></script>
+</body>  
+</html>

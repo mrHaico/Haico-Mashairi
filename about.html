@@ -1,0 +1,2693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Learn more about Ibn Haico, his poetry, creative journey, writing philosophy and custom poetry services."
+    >
+
+    <meta
+        name="keywords"
+        content="Ibn Haico, poet, poetry, Swahili poetry, custom poems, creative writing, Tanzania"
+    >
+
+    <meta name="author" content="Ibn Haico">
+
+    <title>About Ibn Haico | Poetry Platform</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+
+        /* =========================================================
+           ABOUT PAGE
+        ========================================================= */
+
+        .about-page {
+            overflow: hidden;
+        }
+
+        .about-container {
+            width: min(1180px, calc(100% - 40px));
+            margin: 0 auto;
+        }
+
+        /* =========================================================
+           HERO
+        ========================================================= */
+
+        .about-hero {
+            position: relative;
+            padding: 120px 0 90px;
+            background:
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(37, 99, 235, .12),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 90% 80%,
+                    rgba(30, 58, 138, .10),
+                    transparent 30%
+                );
+        }
+
+        .about-hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 70px;
+        }
+
+        .about-hero-content {
+            max-width: 650px;
+        }
+
+        .about-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(37, 99, 235, .10);
+            color: #2563eb;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .about-hero h1 {
+            margin: 0 0 20px;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(44px, 6vw, 72px);
+            line-height: 1.05;
+            letter-spacing: -2px;
+        }
+
+        .about-hero h1 span {
+            color: #2563eb;
+        }
+
+        .about-hero-description {
+            max-width: 620px;
+            color: #64748b;
+            font-size: 17px;
+            line-height: 1.85;
+            margin: 0 0 30px;
+        }
+
+        .about-hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .about-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 48px;
+            padding: 0 20px;
+            border-radius: 13px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            transition: .25s ease;
+        }
+
+        .about-btn-primary {
+            background: #0f172a;
+            color: #fff;
+        }
+
+        .about-btn-primary:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        .about-btn-secondary {
+            background: transparent;
+            color: #0f172a;
+            border: 1px solid #dbe3ee;
+        }
+
+        .about-btn-secondary:hover {
+            border-color: #2563eb;
+            color: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        /* =========================================================
+           PORTRAIT
+        ========================================================= */
+
+        .about-portrait-wrap {
+            position: relative;
+            max-width: 470px;
+            margin-left: auto;
+        }
+
+        .about-portrait-frame {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4 / 5;
+            border-radius: 30px;
+            background: #e2e8f0;
+            box-shadow: 0 30px 70px rgba(15, 23, 42, .16);
+        }
+
+        .about-portrait-frame img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .about-portrait-overlay {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(
+                    to top,
+                    rgba(15, 23, 42, .65),
+                    transparent 45%
+                );
+            pointer-events: none;
+        }
+
+        .about-signature-card {
+            position: absolute;
+            left: -30px;
+            bottom: 30px;
+            padding: 18px 22px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, .95);
+            box-shadow: 0 15px 35px rgba(15, 23, 42, .15);
+            backdrop-filter: blur(10px);
+        }
+
+        .about-signature-card strong {
+            display: block;
+            font-family: "Playfair Display", serif;
+            font-size: 23px;
+        }
+
+        .about-signature-card span {
+            display: block;
+            margin-top: 4px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        /* =========================================================
+           SECTION COMMON
+        ========================================================= */
+
+        .about-section {
+            padding: 100px 0;
+        }
+
+        .about-section-alt {
+            background: #f8fafc;
+        }
+
+        .about-section-heading {
+            max-width: 760px;
+            margin-bottom: 48px;
+        }
+
+        .about-section-heading.center {
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+
+        .about-section-label {
+            display: inline-block;
+            color: #2563eb;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .about-section-heading h2 {
+            margin: 0 0 14px;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(32px, 4vw, 48px);
+            line-height: 1.15;
+        }
+
+        .about-section-heading p {
+            margin: 0;
+            color: #64748b;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* =========================================================
+           STORY
+        ========================================================= */
+
+        .about-story-grid {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .about-story-text p {
+            margin: 0 0 18px;
+            color: #475569;
+            line-height: 1.9;
+            font-size: 16px;
+        }
+
+        .about-story-highlight {
+            padding: 30px;
+            border-radius: 24px;
+            background: #0f172a;
+            color: #fff;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, .15);
+        }
+
+        .about-story-highlight i {
+            color: #60a5fa;
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .about-story-highlight p {
+            margin: 0;
+            font-family: "Playfair Display", serif;
+            font-size: 24px;
+            line-height: 1.55;
+        }
+
+        .about-story-highlight span {
+            display: block;
+            margin-top: 20px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        /* =========================================================
+           JOURNEY
+        ========================================================= */
+
+        .about-timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about-timeline::before {
+            content: "";
+            position: absolute;
+            left: 18px;
+            top: 10px;
+            bottom: 10px;
+            width: 2px;
+            background: #dbe3ee;
+        }
+
+        .about-timeline-item {
+            position: relative;
+            display: grid;
+            grid-template-columns: 38px 1fr;
+            gap: 22px;
+            margin-bottom: 35px;
+        }
+
+        .about-timeline-dot {
+            position: relative;
+            z-index: 2;
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #eff6ff;
+            color: #2563eb;
+            border: 6px solid #fff;
+            box-shadow: 0 0 0 1px #dbeafe;
+        }
+
+        .about-timeline-content {
+            padding: 22px;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            background: #fff;
+        }
+
+        .about-timeline-content small {
+            color: #2563eb;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .about-timeline-content h3 {
+            margin: 6px 0 8px;
+            font-size: 19px;
+        }
+
+        .about-timeline-content p {
+            margin: 0;
+            color: #64748b;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        /* =========================================================
+           WRITING STYLE
+        ========================================================= */
+
+        .about-style-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .about-style-card {
+            padding: 28px 22px;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            background: #fff;
+            transition: .25s ease;
+        }
+
+        .about-style-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(37, 99, 235, .25);
+            box-shadow: 0 18px 35px rgba(15, 23, 42, .08);
+        }
+
+        .about-style-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: #eff6ff;
+            color: #2563eb;
+            margin-bottom: 18px;
+        }
+
+        .about-style-card h3 {
+            margin: 0 0 8px;
+            font-size: 17px;
+        }
+
+        .about-style-card p {
+            margin: 0;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* =========================================================
+           THEMES
+        ========================================================= */
+
+        .about-themes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .about-theme {
+            position: relative;
+            overflow: hidden;
+            min-height: 150px;
+            padding: 25px;
+            border-radius: 20px;
+            background: #0f172a;
+            color: #fff;
+            text-decoration: none;
+            transition: .3s ease;
+        }
+
+        .about-theme:hover {
+            transform: translateY(-5px);
+            background: #1e3a8a;
+        }
+
+        .about-theme i {
+            font-size: 23px;
+            color: #93c5fd;
+            margin-bottom: 25px;
+        }
+
+        .about-theme h3 {
+            margin: 0 0 5px;
+            font-family: "Playfair Display", serif;
+            font-size: 22px;
+        }
+
+        .about-theme span {
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        /* =========================================================
+           VOICE
+        ========================================================= */
+
+        .about-voice {
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            gap: 50px;
+            align-items: center;
+            padding: 50px;
+            border-radius: 30px;
+            background: linear-gradient(
+                135deg,
+                #0f172a,
+                #1e3a8a
+            );
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .about-voice-icon {
+            width: 120px;
+            height: 120px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            margin: 0 auto;
+            background: rgba(255,255,255,.10);
+            border: 1px solid rgba(255,255,255,.15);
+            font-size: 42px;
+            color: #93c5fd;
+        }
+
+        .about-voice-content h2 {
+            margin: 0 0 14px;
+            font-family: "Playfair Display", serif;
+            font-size: 38px;
+        }
+
+        .about-voice-content p {
+            margin: 0 0 22px;
+            color: #cbd5e1;
+            line-height: 1.8;
+        }
+
+        /* =========================================================
+           CUSTOM SERVICES
+        ========================================================= */
+
+        .about-services {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .about-service-card {
+            display: flex;
+            gap: 18px;
+            padding: 26px;
+            border: 1px solid #e2e8f0;
+            border-radius: 22px;
+            background: #fff;
+            transition: .25s ease;
+        }
+
+        .about-service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 38px rgba(15, 23, 42, .08);
+            border-color: rgba(37, 99, 235, .25);
+        }
+
+        .about-service-icon {
+            flex: 0 0 50px;
+            width: 50px;
+            height: 50px;
+            display: grid;
+            place-items: center;
+            border-radius: 15px;
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .about-service-card h3 {
+            margin: 0 0 7px;
+            font-size: 18px;
+        }
+
+        .about-service-card p {
+            margin: 0;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* =========================================================
+           HOW IT WORKS
+        ========================================================= */
+
+        .about-process {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .about-process-step {
+            text-align: center;
+            padding: 25px 18px;
+        }
+
+        .about-process-number {
+            width: 50px;
+            height: 50px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: #fff;
+            font-weight: 800;
+        }
+
+        .about-process-step h3 {
+            margin: 0 0 8px;
+            font-size: 17px;
+        }
+
+        .about-process-step p {
+            margin: 0;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* =========================================================
+           POET'S DESK
+        ========================================================= */
+
+        .about-quote {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 70px 30px;
+        }
+
+        .about-quote-mark {
+            color: #2563eb;
+            font-size: 42px;
+            margin-bottom: 18px;
+        }
+
+        .about-quote blockquote {
+            margin: 0;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(28px, 4vw, 46px);
+            line-height: 1.35;
+        }
+
+        .about-quote cite {
+            display: block;
+            margin-top: 20px;
+            color: #64748b;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 700;
+        }
+
+        /* =========================================================
+           STATS
+        ========================================================= */
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .about-stat {
+            text-align: center;
+            padding: 28px 18px;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            background: #fff;
+        }
+
+        .about-stat strong {
+            display: block;
+            color: #0f172a;
+            font-family: "Playfair Display", serif;
+            font-size: 36px;
+        }
+
+        .about-stat span {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* =========================================================
+           FINAL CTA
+        ========================================================= */
+
+        .about-final-cta {
+            padding: 80px 30px;
+            border-radius: 30px;
+            background:
+                radial-gradient(
+                    circle at top right,
+                    rgba(96,165,250,.20),
+                    transparent 30%
+                ),
+                #0f172a;
+            color: #fff;
+            text-align: center;
+        }
+
+        .about-final-cta h2 {
+            margin: 0 0 14px;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(32px, 5vw, 50px);
+        }
+
+        .about-final-cta p {
+            max-width: 650px;
+            margin: 0 auto 28px;
+            color: #cbd5e1;
+            line-height: 1.8;
+        }
+
+        .about-final-cta .about-btn-primary {
+            background: #fff;
+            color: #0f172a;
+        }
+
+        .about-final-cta .about-btn-primary:hover {
+            background: #2563eb;
+            color: #fff;
+        }
+
+        /* =========================================================
+           DARK MODE
+        ========================================================= */
+
+        body.dark-mode .about-hero {
+            background:
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(37, 99, 235, .18),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 90% 80%,
+                    rgba(30, 58, 138, .16),
+                    transparent 30%
+                );
+        }
+
+        body.dark-mode .about-eyebrow {
+            background: rgba(59,130,246,.14);
+            color: #60a5fa;
+        }
+
+        body.dark-mode .about-hero-description,
+        body.dark-mode .about-section-heading p,
+        body.dark-mode .about-story-text p,
+        body.dark-mode .about-service-card p,
+        body.dark-mode .about-style-card p,
+        body.dark-mode .about-process-step p {
+            color: #94a3b8;
+        }
+
+        body.dark-mode .about-btn-secondary {
+            color: #f8fafc;
+            border-color: #334155;
+        }
+
+        body.dark-mode .about-btn-secondary:hover {
+            color: #60a5fa;
+            border-color: #60a5fa;
+        }
+
+        body.dark-mode .about-signature-card {
+            background: rgba(17,24,39,.95);
+            color: #fff;
+        }
+
+        body.dark-mode .about-signature-card span {
+            color: #94a3b8;
+        }
+
+        body.dark-mode .about-section-alt {
+            background: #0b1120;
+        }
+
+        body.dark-mode .about-timeline::before {
+            background: #334155;
+        }
+
+        body.dark-mode .about-timeline-dot {
+            background: #172554;
+            border-color: #0b1120;
+        }
+
+        body.dark-mode .about-timeline-content,
+        body.dark-mode .about-style-card,
+        body.dark-mode .about-service-card,
+        body.dark-mode .about-stat {
+            background: #111827;
+            border-color: #263244;
+        }
+
+        body.dark-mode .about-timeline-content p,
+        body.dark-mode .about-stat span {
+            color: #94a3b8;
+        }
+
+        body.dark-mode .about-style-icon,
+        body.dark-mode .about-service-icon {
+            background: rgba(37,99,235,.14);
+            color: #60a5fa;
+        }
+
+        body.dark-mode .about-stat strong {
+            color: #f8fafc;
+        }
+
+        body.dark-mode .about-quote cite {
+            color: #94a3b8;
+        }
+
+        /* =========================================================
+           TABLET
+        ========================================================= */
+
+        @media (max-width: 1000px) {
+
+            .about-hero-grid,
+            .about-story-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-portrait-wrap {
+                margin: 0 auto;
+                width: min(470px, 100%);
+            }
+
+            .about-style-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-themes {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-process,
+            .about-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-voice {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+        }
+
+        /* =========================================================
+           MOBILE
+        ========================================================= */
+
+        @media (max-width: 700px) {
+
+            .about-container {
+                width: min(100% - 32px, 1180px);
+            }
+
+            .about-hero {
+                padding: 90px 0 65px;
+            }
+
+            .about-hero-grid {
+                gap: 45px;
+            }
+
+            .about-hero h1 {
+                font-size: 43px;
+                letter-spacing: -1px;
+            }
+
+            .about-hero-description {
+                font-size: 15px;
+            }
+
+            .about-hero-actions {
+                flex-direction: column;
+            }
+
+            .about-btn {
+                width: 100%;
+            }
+
+            .about-signature-card {
+                left: 15px;
+                bottom: 15px;
+            }
+
+            .about-section {
+                padding: 70px 0;
+            }
+
+            .about-story-grid {
+                gap: 30px;
+            }
+
+            .about-style-grid,
+            .about-themes,
+            .about-services,
+            .about-process,
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .about-voice {
+                padding: 35px 22px;
+                border-radius: 22px;
+            }
+
+            .about-voice-content h2 {
+                font-size: 31px;
+            }
+
+            .about-quote {
+                padding: 45px 10px;
+            }
+
+            .about-final-cta {
+                padding: 55px 20px;
+                border-radius: 22px;
+            }
+
+        }
+
+        /* =========================================================
+           SMALL PHONES
+        ========================================================= */
+
+        @media (max-width: 380px) {
+
+            .about-hero h1 {
+                font-size: 37px;
+            }
+
+            .about-section-heading h2 {
+                font-size: 31px;
+            }
+
+            .about-service-card {
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================================================
+         HEADER
+    ========================================================= -->
+
+    <header class="site-header" id="siteHeader">
+
+        <div class="header-container">
+
+            <!-- Brand -->
+            <a href="index.html" class="site-brand">
+
+                <span class="mobile-menu-logo">
+                    IH
+                </span>
+
+                <span class="mobile-menu-brand">
+                    <strong>Ibn Haico</strong>
+                    <small>Poetry Platform</small>
+                </span>
+
+            </a>
+
+
+            <!-- Desktop Navigation -->
+            <nav class="main-nav">
+
+                <a href="index.html">
+                    <i class="fa-solid fa-house"></i>
+                    Home
+                </a>
+
+                <a href="poems.html">
+                    <i class="fa-solid fa-book-open"></i>
+                    Poems
+                </a>
+
+                <a href="categories.html">
+                    <i class="fa-solid fa-layer-group"></i>
+                    Categories
+                </a>
+
+                <a href="collections.html">
+                    <i class="fa-solid fa-folder-open"></i>
+                    Collections
+                </a>
+
+                <a
+                    href="about.html"
+                    class="active"
+                >
+                    <i class="fa-solid fa-user"></i>
+                    About
+                </a>
+
+                <a href="contact.html">
+                    <i class="fa-solid fa-envelope"></i>
+                    Contact
+                </a>
+
+            </nav>
+
+
+            <!-- Header Actions -->
+            <div class="header-actions">
+
+                <button
+                    type="button"
+                    class="icon-button"
+                    id="searchButton"
+                    aria-label="Search"
+                >
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+                <button
+                    type="button"
+                    class="icon-button"
+                    id="themeButton"
+                    aria-label="Toggle theme"
+                >
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <a
+                    href="favorites.html"
+                    class="icon-button"
+                    aria-label="Favorites"
+                >
+                    <i class="fa-solid fa-heart"></i>
+                </a>
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuButton"
+                    aria-label="Open menu"
+                >
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================================
+         SEARCH OVERLAY
+    ========================================================= -->
+
+    <div
+        class="search-overlay"
+        id="searchOverlay"
+        aria-hidden="true"
+    >
+
+        <div class="search-overlay-inner">
+
+            <button
+                type="button"
+                class="search-close"
+                id="closeSearch"
+                aria-label="Close search"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="search-overlay-content">
+
+                <span class="search-label">
+                    Search Ibn Haico Poetry
+                </span>
+
+                <form id="homeSearchForm">
+
+                    <div class="search-input-wrap">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            type="search"
+                            id="homeSearchInput"
+                            placeholder="Search poems..."
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         MOBILE MENU
+    ========================================================= -->
+
+    <div
+        class="mobile-menu-overlay"
+        id="mobileMenuOverlay"
+    ></div>
+
+
+    <aside
+        class="mobile-menu"
+        id="mobileMenu"
+    >
+
+        <div class="mobile-menu-header">
+
+            <div class="mobile-menu-brand">
+
+                <span class="mobile-menu-logo">
+                    IH
+                </span>
+
+                <div>
+                    <strong>Ibn Haico</strong>
+                    <small>Poetry Platform</small>
+                </div>
+
+            </div>
+
+            <button
+                type="button"
+                class="mobile-menu-close"
+                id="closeMenu"
+                aria-label="Close menu"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+
+        <div class="mobile-menu-body">
+
+            <nav class="mobile-nav">
+
+                <a
+                    href="index.html"
+                    class="mobile-nav-link"
+                >
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </a>
+
+                <a
+                    href="poems.html"
+                    class="mobile-nav-link"
+                >
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Poems</span>
+                </a>
+
+                <a
+                    href="categories.html"
+                    class="mobile-nav-link"
+                >
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Categories</span>
+                </a>
+
+                <a
+                    href="collections.html"
+                    class="mobile-nav-link"
+                >
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span>Collections</span>
+                </a>
+
+                <a
+                    href="about.html"
+                    class="mobile-nav-link active"
+                >
+                    <i class="fa-solid fa-user"></i>
+                    <span>About Ibn Haico</span>
+                </a>
+
+                <a
+                    href="contact.html"
+                    class="mobile-nav-link"
+                >
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>Contact</span>
+                </a>
+
+                <a
+                    href="favorites.html"
+                    class="mobile-nav-link"
+                >
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Favorites</span>
+                </a>
+
+            </nav>
+
+
+            <div class="mobile-menu-actions">
+
+                <button
+                    type="button"
+                    class="mobile-action"
+                    id="mobileSearchButton"
+                >
+
+                    <span>
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        Search
+                    </span>
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="mobile-action"
+                    id="mobileThemeButton"
+                >
+
+                    <span>
+
+                        <i
+                            class="fa-solid fa-moon"
+                            id="mobileThemeIcon"
+                        ></i>
+
+                        <span id="mobileThemeText">
+                            Dark Mode
+                        </span>
+
+                    </span>
+
+                    <span
+                        class="theme-status"
+                        id="mobileThemeStatus"
+                    >
+                        Off
+                    </span>
+
+                </button>
+
+            </div>
+
+
+            <div class="mobile-contact-box">
+
+                <small>
+                    Connect with Ibn Haico
+                </small>
+
+                <a
+                    href="https://wa.me/255718170176"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    <i class="fa-brands fa-whatsapp"></i>
+                    WhatsApp
+                </a>
+
+                <a href="mailto:ayoubhafidhi1@gmail.com">
+                    <i class="fa-solid fa-envelope"></i>
+                    Email
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="mobile-menu-footer">
+
+            <span>
+                © <span id="mobileYear"></span> Ibn Haico
+            </span>
+
+            <span>
+                Poetry • Words • Life
+            </span>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================================================
+         MAIN
+    ========================================================= -->
+
+    <main class="about-page">
+
+
+        <!-- =====================================================
+             HERO
+        ===================================================== -->
+
+        <section class="about-hero">
+
+            <div class="about-container">
+
+                <div class="about-hero-grid">
+
+
+                    <div class="about-hero-content">
+
+                        <span class="about-eyebrow">
+                            <i class="fa-solid fa-feather-pointed"></i>
+                            Meet the Poet
+                        </span>
+
+
+                        <h1>
+                            Words from
+                            <span>Ibn Haico.</span>
+                        </h1>
+
+
+                        <p class="about-hero-description">
+                            I write to turn thoughts into words,
+                            emotions into poetry, and everyday
+                            experiences into stories that people
+                            can feel, remember and connect with.
+                        </p>
+
+
+                        <div class="about-hero-actions">
+
+                            <a
+                                href="poems.html"
+                                class="about-btn about-btn-primary"
+                            >
+                                Explore My Poems
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+
+                            <a
+                                href="#custom-writing"
+                                class="about-btn about-btn-secondary"
+                            >
+                                Work With Me
+                                <i class="fa-solid fa-pen-nib"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Portrait -->
+
+                    <div class="about-portrait-wrap">
+
+                        <div class="about-portrait-frame">
+
+                            <img
+                                src="assets/images/ibn-haico.jpeg"
+                                alt="Ibn Haico"
+                                loading="eager"
+                                onerror="this.style.display='none';"
+                            >
+
+                            <div class="about-portrait-overlay"></div>
+
+                        </div>
+
+
+                        <div class="about-signature-card">
+
+                            <strong>
+                                Ibn Haico
+                            </strong>
+
+                            <span>
+                                Poet • Writer • Creative
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             ABOUT / STORY
+        ===================================================== -->
+
+        <section class="about-section">
+
+            <div class="about-container">
+
+                <div class="about-story-grid">
+
+
+                    <div>
+
+                        <div class="about-section-heading">
+
+                            <span class="about-section-label">
+                                About the Poet
+                            </span>
+
+                            <h2>
+                                More Than Words.
+                                A Way of Seeing Life.
+                            </h2>
+
+                        </div>
+
+
+                        <div class="about-story-text">
+
+                            <p>
+                                Ibn Haico is a poet and creative writer
+                                who uses poetry as a way to explore
+                                emotions, relationships, life,
+                                dreams, society and the experiences
+                                that shape us.
+                            </p>
+
+                            <p>
+                                His writing is built around a simple
+                                belief: sometimes a few carefully chosen
+                                words can express what an entire
+                                conversation cannot.
+                            </p>
+
+                            <p>
+                                Through this platform, his poems are
+                                brought together in one place so readers
+                                can discover, read, listen and connect
+                                with the ideas behind each piece.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="about-story-highlight">
+
+                        <i class="fa-solid fa-quote-left"></i>
+
+                        <p>
+                            I don't only write poems.
+                            I write feelings, memories,
+                            dreams and moments that deserve
+                            to be remembered.
+                        </p>
+
+                        <span>
+                            — Ibn Haico
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             WRITING JOURNEY
+        ===================================================== -->
+
+        <section class="about-section about-section-alt">
+
+            <div class="about-container">
+
+                <div class="about-section-heading center">
+
+                    <span class="about-section-label">
+                        The Journey
+                    </span>
+
+                    <h2>
+                        The Poet's Journey
+                    </h2>
+
+                    <p>
+                        Every writer has a journey. Every poem
+                        becomes part of that story.
+                    </p>
+
+                </div>
+
+
+                <div class="about-timeline">
+
+
+                    <div class="about-timeline-item">
+
+                        <div class="about-timeline-dot">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+
+                        <div class="about-timeline-content">
+
+                            <small>
+                                THE BEGINNING
+                            </small>
+
+                            <h3>
+                                Discovering the Power of Words
+                            </h3>
+
+                            <p>
+                                A growing interest in expression,
+                                observation and the ability of words
+                                to communicate emotions and ideas.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="about-timeline-item">
+
+                        <div class="about-timeline-dot">
+                            <i class="fa-solid fa-pen"></i>
+                        </div>
+
+                        <div class="about-timeline-content">
+
+                            <small>
+                                THE CRAFT
+                            </small>
+
+                            <h3>
+                                Turning Thoughts Into Poetry
+                            </h3>
+
+                            <p>
+                                Learning to transform personal thoughts,
+                                observations and experiences into
+                                meaningful written pieces.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="about-timeline-item">
+
+                        <div class="about-timeline-dot">
+                            <i class="fa-solid fa-microphone"></i>
+                        </div>
+
+                        <div class="about-timeline-content">
+
+                            <small>
+                                THE VOICE
+                            </small>
+
+                            <h3>
+                                Giving Poetry a Voice
+                            </h3>
+
+                            <p>
+                                Bringing poems to life through spoken
+                                word and recorded readings through
+                                Ibn Haico Voice.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="about-timeline-item">
+
+                        <div class="about-timeline-dot">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+
+                        <div class="about-timeline-content">
+
+                            <small>
+                                TODAY
+                            </small>
+
+                            <h3>
+                                Building a Poetry Platform
+                            </h3>
+
+                            <p>
+                                Creating a professional digital space
+                                where poetry can be read, heard,
+                                discovered and shared.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             WRITING STYLE
+        ===================================================== -->
+
+        <section class="about-section">
+
+            <div class="about-container">
+
+                <div class="about-section-heading center">
+
+                    <span class="about-section-label">
+                        My Style
+                    </span>
+
+                    <h2>
+                        How I Write
+                    </h2>
+
+                    <p>
+                        Different emotions call for different
+                        words, tones and perspectives.
+                    </p>
+
+                </div>
+
+
+                <div class="about-style-grid">
+
+
+                    <div class="about-style-card">
+
+                        <div class="about-style-icon">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+
+                        <h3>
+                            Emotional
+                        </h3>
+
+                        <p>
+                            Writing that explores feelings,
+                            memories, relationships and the
+                            quiet language of the heart.
+                        </p>
+
+                    </div>
+
+
+                    <div class="about-style-card">
+
+                        <div class="about-style-icon">
+                            <i class="fa-solid fa-fire"></i>
+                        </div>
+
+                        <h3>
+                            Inspirational
+                        </h3>
+
+                        <p>
+                            Words designed to encourage courage,
+                            resilience, hope and another step forward.
+                        </p>
+
+                    </div>
+
+
+                    <div class="about-style-card">
+
+                        <div class="about-style-icon">
+                            <i class="fa-solid fa-moon"></i>
+                        </div>
+
+                        <h3>
+                            Reflective
+                        </h3>
+
+                        <p>
+                            Poetry that invites readers to pause,
+                            think deeply and look at life differently.
+                        </p>
+
+                    </div>
+
+
+                    <div class="about-style-card">
+
+                        <div class="about-style-icon">
+                            <i class="fa-solid fa-pen-nib"></i>
+                        </div>
+
+                        <h3>
+                            Creative
+                        </h3>
+
+                        <p>
+                            Original expression shaped through
+                            imagery, storytelling and carefully
+                            selected words.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             POETRY THEMES
+        ===================================================== -->
+
+        <section class="about-section about-section-alt">
+
+            <div class="about-container">
+
+                <div class="about-section-heading center">
+
+                    <span class="about-section-label">
+                        Explore
+                    </span>
+
+                    <h2>
+                        What I Write About
+                    </h2>
+
+                    <p>
+                        Different subjects. Different emotions.
+                        One love for meaningful words.
+                    </p>
+
+                </div>
+
+
+                <div class="about-themes">
+
+
+                    <a
+                        href="poems.html?category=Mapenzi"
+                        class="about-theme"
+                    >
+
+                        <i class="fa-solid fa-heart"></i>
+
+                        <h3>
+                            Love
+                        </h3>
+
+                        <span>
+                            Love, relationships and affection
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="poems.html?category=Maisha"
+                        class="about-theme"
+                    >
+
+                        <i class="fa-solid fa-road"></i>
+
+                        <h3>
+                            Life
+                        </h3>
+
+                        <span>
+                            Growth, choices and life's journey
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="poems.html?category=Hamasa"
+                        class="about-theme"
+                    >
+
+                        <i class="fa-solid fa-fire"></i>
+
+                        <h3>
+                            Motivation
+                        </h3>
+
+                        <span>
+                            Dreams, courage and resilience
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="poems.html?category=Hisia"
+                        class="about-theme"
+                    >
+
+                        <i class="fa-solid fa-heart-pulse"></i>
+
+                        <h3>
+                            Emotions
+                        </h3>
+
+                        <span>
+                            Feelings, silence and memories
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="poems.html?category=Jamii"
+                        class="about-theme"
+                    >
+
+                        <i class="fa-solid fa-people-group"></i>
+
+                        <h3>
+                            Society
+                        </h3>
+
+                        <span>
+                            People, communities and reality
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="poems.html?category=Imani"
+                        class="about-theme"
+                    >
+
+                        <i class="fa-solid fa-star-and-crescent"></i>
+
+                        <h3>
+                            Faith
+                        </h3>
+
+                        <span>
+                            Hope, faith and reflection
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             IBN HAICO VOICE
+        ===================================================== -->
+
+        <section class="about-section">
+
+            <div class="about-container">
+
+                <div class="about-voice">
+
+                    <div>
+
+                        <div class="about-voice-icon">
+
+                            <i class="fa-solid fa-microphone-lines"></i>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="about-voice-content">
+
+                        <span class="about-section-label">
+                            Ibn Haico Voice
+                        </span>
+
+                        <h2>
+                            Hear the Poet.
+                        </h2>
+
+                        <p>
+                            Some poems are meant to be read.
+                            Others are meant to be heard.
+                            Through Ibn Haico Voice, selected poems
+                            can be experienced in the poet's own voice,
+                            bringing rhythm, emotion and personality
+                            closer to the listener.
+                        </p>
+
+                        <a
+                            href="poems.html"
+                            class="about-btn about-btn-primary"
+                        >
+                            Listen to Poems
+                            <i class="fa-solid fa-headphones"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             CUSTOM POETRY SERVICES
+        ===================================================== -->
+
+        <section
+            class="about-section about-section-alt"
+            id="custom-writing"
+        >
+
+            <div class="about-container">
+
+                <div class="about-section-heading center">
+
+                    <span class="about-section-label">
+                        Custom Writing
+                    </span>
+
+                    <h2>
+                        Need a Poem Written Just for You?
+                    </h2>
+
+                    <p>
+                        Your story, occasion, person or brand can
+                        become an original piece of writing crafted
+                        specifically around your idea.
+                    </p>
+
+                </div>
+
+
+                <div class="about-services">
+
+
+                    <div class="about-service-card">
+
+                        <div class="about-service-icon">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Personal & Romantic
+                            </h3>
+
+                            <p>
+                                Love poems, birthday messages,
+                                anniversaries, friendship,
+                                appreciation and special moments.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="about-service-card">
+
+                        <div class="about-service-icon">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Graduation & Academic Events
+                            </h3>
+
+                            <p>
+                                Graduation poems, farewell pieces,
+                                appreciation messages, class memories
+                                and student events.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="about-service-card">
+
+                        <div class="about-service-icon">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Business & Brand Writing
+                            </h3>
+
+                            <p>
+                                Creative brand poetry, corporate
+                                appreciation, campaigns, events and
+                                original writing aligned with your brand.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="about-service-card">
+
+                        <div class="about-service-icon">
+                            <i class="fa-solid fa-calendar-days"></i>
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Events & Occasions
+                            </h3>
+
+                            <p>
+                                Weddings, birthdays, celebrations,
+                                anniversaries, Valentine's Day,
+                                farewells and special occasions.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="about-service-card">
+
+                        <div class="about-service-icon">
+                            <i class="fa-solid fa-people-group"></i>
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Social & Community
+                            </h3>
+
+                            <p>
+                                Inspirational pieces, social awareness,
+                                community messages, youth themes and
+                                meaningful public occasions.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="about-service-card">
+
+                        <div class="about-service-icon">
+                            <i class="fa-solid fa-pen-fancy"></i>
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Creative Writing
+                            </h3>
+
+                            <p>
+                                Original creative pieces developed
+                                around your concept, message, tone
+                                and intended audience.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             HOW IT WORKS
+        ===================================================== -->
+
+        <section class="about-section">
+
+            <div class="about-container">
+
+                <div class="about-section-heading center">
+
+                    <span class="about-section-label">
+                        Simple Process
+                    </span>
+
+                    <h2>
+                        How Custom Writing Works
+                    </h2>
+
+                    <p>
+                        From your idea to a finished piece,
+                        the process stays simple and personal.
+                    </p>
+
+                </div>
+
+
+                <div class="about-process">
+
+
+                    <div class="about-process-step">
+
+                        <div class="about-process-number">
+                            01
+                        </div>
+
+                        <h3>
+                            Share Your Idea
+                        </h3>
+
+                        <p>
+                            Tell me about the person, occasion,
+                            story, brand or message.
+                        </p>
+
+                    </div>
+
+
+                    <div class="about-process-step">
+
+                        <div class="about-process-number">
+                            02
+                        </div>
+
+                        <h3>
+                            Creative Writing
+                        </h3>
+
+                        <p>
+                            Your idea is transformed into an
+                            original piece crafted around your needs.
+                        </p>
+
+                    </div>
+
+
+                    <div class="about-process-step">
+
+                        <div class="about-process-number">
+                            03
+                        </div>
+
+                        <h3>
+                            Refinement
+                        </h3>
+
+                        <p>
+                            The piece can be refined according
+                            to the agreed requirements.
+                        </p>
+
+                    </div>
+
+
+                    <div class="about-process-step">
+
+                        <div class="about-process-number">
+                            04
+                        </div>
+
+                        <h3>
+                            Final Delivery
+                        </h3>
+
+                        <p>
+                            Receive your completed poem or
+                            creative writing piece.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             POET'S DESK
+        ===================================================== -->
+
+        <section class="about-section about-section-alt">
+
+            <div class="about-container">
+
+                <div class="about-quote">
+
+                    <div class="about-quote-mark">
+                        <i class="fa-solid fa-quote-left"></i>
+                    </div>
+
+                    <blockquote>
+                        Sometimes the heart speaks best
+                        through a pen.
+                    </blockquote>
+
+                    <cite>
+                        — Ibn Haico
+                    </cite>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             STATS
+        ===================================================== -->
+
+        <section class="about-section">
+
+            <div class="about-container">
+
+                <div class="about-section-heading center">
+
+                    <span class="about-section-label">
+                        The Platform
+                    </span>
+
+                    <h2>
+                        A Growing Collection of Words
+                    </h2>
+
+                </div>
+
+
+                <div class="about-stats">
+
+                    <div class="about-stat">
+
+                        <strong id="aboutPoemCount">
+                            0
+                        </strong>
+
+                        <span>
+                            Published Poems
+                        </span>
+
+                    </div>
+
+
+                    <div class="about-stat">
+
+                        <strong id="aboutCategoryCount">
+                            0
+                        </strong>
+
+                        <span>
+                            Categories
+                        </span>
+
+                    </div>
+
+
+                    <div class="about-stat">
+
+                        <strong id="aboutCollectionCount">
+                            7
+                        </strong>
+
+                        <span>
+                            Collections
+                        </span>
+
+                    </div>
+
+
+                    <div class="about-stat">
+
+                        <strong>
+                            1
+                        </strong>
+
+                        <span>
+                            Poet's Voice
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             FINAL CTA
+        ===================================================== -->
+
+        <section class="about-section">
+
+            <div class="about-container">
+
+                <div class="about-final-cta">
+
+                    <h2>
+                        Have a Story Worth Turning Into Words?
+                    </h2>
+
+                    <p>
+                        Whether it is a personal feeling, a special
+                        occasion, a message for someone you love,
+                        or a creative idea for your business,
+                        let's turn your idea into something memorable.
+                    </p>
+
+                    <a
+                        href="contact.html"
+                        class="about-btn about-btn-primary"
+                    >
+                        Request Custom Writing
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================= -->
+
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+
+            <div class="footer-brand">
+
+                <a
+                    href="index.html"
+                    class="site-brand"
+                >
+
+                    <span class="brand-logo">
+                        IH
+                    </span>
+
+                    <span class="brand-text">
+
+                        <strong>
+                            Ibn Haico
+                        </strong>
+
+                        <small>
+                            Poetry Platform
+                        </small>
+
+                    </span>
+
+                </a>
+
+                <p>
+                    Poetry, words and reflections from
+                    the heart of Ibn Haico.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>
+                    Explore
+                </h3>
+
+                <a href="poems.html">
+                    Poems
+                </a>
+
+                <a href="categories.html">
+                    Categories
+                </a>
+
+                <a href="collections.html">
+                    Collections
+                </a>
+
+                <a href="favorites.html">
+                    Favorites
+                </a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>
+                    About
+                </h3>
+
+                <a href="about.html">
+                    Ibn Haico
+                </a>
+
+                <a href="about-platform.html">
+                    Platform
+                </a>
+
+                <a href="contact.html">
+                    Contact
+                </a>
+
+                <a href="privacy.html">
+                    Privacy
+                </a>
+
+            </div>
+
+
+            <div class="footer-contact">
+
+                <h3>
+                    Connect
+                </h3>
+
+                <a href="tel:+255718170176">
+                    <i class="fa-solid fa-phone"></i>
+                    +255 718 170 176
+                </a>
+
+                <a href="mailto:ayoubhafidhi1@gmail.com">
+                    <i class="fa-solid fa-envelope"></i>
+                    ayoubhafidhi1@gmail.com
+                </a>
+
+                <a
+                    href="https://wa.me/255718170176"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    <i class="fa-brands fa-whatsapp"></i>
+                    WhatsApp
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <span>
+                © <span id="footerYear"></span>
+                Ibn Haico. All rights reserved.
+            </span>
+
+            <span>
+                Poetry • Words • Life
+            </span>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================================================
+         SCRIPTS
+    ========================================================= -->
+
+    <script src="js/poems.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/search.js"></script>
+
+
+    <!-- =========================================================
+         ABOUT PAGE SCRIPT
+    ========================================================= -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            "use strict";
+
+
+            /* =====================================================
+               YEAR
+            ===================================================== */
+
+            const year =
+                new Date().getFullYear();
+
+
+            const footerYear =
+                document.getElementById("footerYear");
+
+            const mobileYear =
+                document.getElementById("mobileYear");
+
+
+            if (footerYear) {
+                footerYear.textContent = year;
+            }
+
+            if (mobileYear) {
+                mobileYear.textContent = year;
+            }
+
+
+            /* =====================================================
+               GET POEMS
+            ===================================================== */
+
+            function getPoems() {
+
+                if (
+                    window.IbnHaicoPoems &&
+                    typeof window.IbnHaicoPoems.getPublished === "function"
+                ) {
+
+                    return window.IbnHaicoPoems.getPublished();
+
+                }
+
+                if (
+                    Array.isArray(window.POEMS)
+                ) {
+
+                    return window.POEMS.filter(function (poem) {
+
+                        return (
+                            !poem.status ||
+                            poem.status === "published"
+                        );
+
+                    });
+
+                }
+
+                if (
+                    Array.isArray(window.poems)
+                ) {
+
+                    return window.poems.filter(function (poem) {
+
+                        return (
+                            !poem.status ||
+                            poem.status === "published"
+                        );
+
+                    });
+
+                }
+
+                return [];
+
+            }
+
+
+            /* =====================================================
+               UPDATE STATISTICS
+            ===================================================== */
+
+            const poems =
+                getPoems();
+
+
+            const poemCount =
+                document.getElementById("aboutPoemCount");
+
+
+            const categoryCount =
+                document.getElementById("aboutCategoryCount");
+
+
+            if (poemCount) {
+
+                poemCount.textContent =
+                    poems.length;
+
+            }
+
+
+            if (categoryCount) {
+
+                const categories =
+                    new Set(
+                        poems
+                            .map(function (poem) {
+                                return poem.category;
+                            })
+                            .filter(Boolean)
+                    );
+
+                categoryCount.textContent =
+                    categories.size;
+
+            }
+
+
+            /* =====================================================
+               SMOOTH ANCHOR SCROLL
+            ===================================================== */
+
+            document
+                .querySelectorAll('a[href^="#"]')
+                .forEach(function (link) {
+
+                    link.addEventListener(
+                        "click",
+                        function (event) {
+
+                            const targetId =
+                                this.getAttribute("href");
+
+
+                            if (
+                                !targetId ||
+                                targetId === "#"
+                            ) {
+                                return;
+                            }
+
+
+                            const target =
+                                document.querySelector(targetId);
+
+
+                            if (!target) {
+                                return;
+                            }
+
+
+                            event.preventDefault();
+
+
+                            target.scrollIntoView({
+                                behavior: "smooth",
+                                block: "start"
+                            });
+
+                        }
+                    );
+
+                });
+
+        });
+
+    </script>
+
+
+<!-- Supabase integration: configure js/supabase-config.js first -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/supabase-integration.js"></script>
+</body>
+</html>

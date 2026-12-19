@@ -1,0 +1,2591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Read and listen to poetry by Ibn Haico.">
+
+    <meta name="author"
+          content="Ibn Haico">
+
+    <title>Poem | Ibn Haico Poetry</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Responsive CSS -->
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        /* =====================================================
+           POEM PAGE
+        ===================================================== */
+
+        .poem-page {
+            min-height: 100vh;
+        }
+
+        .poem-container {
+            width: min(1180px, 92%);
+            margin: 0 auto;
+            padding: 35px 0 80px;
+        }
+
+        /* Breadcrumb */
+        .poem-breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+            font-size: 14px;
+            color: var(--text-muted, #777);
+        }
+
+        .poem-breadcrumb a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .poem-breadcrumb a:hover {
+            color: #2563eb;
+        }
+
+        .poem-breadcrumb i {
+            font-size: 10px;
+        }
+
+        #breadcrumbTitle {
+            color: var(--text-primary, #111827);
+            font-weight: 600;
+        }
+
+        /* Main poem layout */
+        .poem-layout {
+            display: grid;
+            grid-template-columns: 390px 1fr;
+            gap: 55px;
+            align-items: start;
+        }
+
+        /* Cover */
+        .poem-cover-wrapper {
+            position: sticky;
+            top: 100px;
+        }
+
+        .poem-cover {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            border-radius: 24px;
+            display: block;
+            background: #e5e7eb;
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, 0.13);
+        }
+
+        .poem-cover-placeholder {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                linear-gradient(135deg, #111827, #374151);
+            color: white;
+            font-size: 70px;
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, 0.13);
+        }
+
+        /* Poem header */
+        .poem-category {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 13px;
+            border-radius: 999px;
+            background: rgba(37, 99, 235, 0.1);
+            color: #2563eb;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+        }
+
+        .poem-title {
+            margin: 16px 0 12px;
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: clamp(38px, 5vw, 64px);
+            line-height: 1.08;
+            color: var(--text-primary, #111827);
+            letter-spacing: -1px;
+        }
+
+        .poem-meta {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            color: var(--text-muted, #6b7280);
+            font-size: 14px;
+        }
+
+        .poem-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        /* Actions */
+        .poem-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 26px 0;
+        }
+
+        .poem-action-btn {
+            border: 1px solid rgba(128, 128, 128, .2);
+            background: var(--card-bg, #fff);
+            color: var(--text-primary, #111827);
+            min-height: 44px;
+            padding: 0 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            transition: .25s ease;
+        }
+
+        .poem-action-btn:hover {
+            transform: translateY(-2px);
+            border-color: #2563eb;
+            color: #2563eb;
+        }
+
+        .poem-action-btn.favorite-active {
+            color: #e11d48;
+            border-color: rgba(225, 29, 72, .3);
+            background: rgba(225, 29, 72, .06);
+        }
+
+        /* =====================================================
+           PREMIUM AUDIO PLAYER
+        ===================================================== */
+
+        .voice-player {
+            margin: 30px 0;
+            padding: 22px;
+            border-radius: 22px;
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(37, 99, 235, .09),
+                    rgba(99, 102, 241, .04)
+                );
+            border: 1px solid rgba(37, 99, 235, .14);
+        }
+
+        .voice-player-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .voice-player-title {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .voice-player-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #2563eb;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .voice-player-title strong {
+            display: block;
+            color: var(--text-primary, #111827);
+            font-size: 15px;
+        }
+
+        .voice-player-title small {
+            display: block;
+            margin-top: 3px;
+            color: var(--text-muted, #6b7280);
+            font-size: 12px;
+        }
+
+        .player-speed {
+            border: 1px solid rgba(128, 128, 128, .25);
+            background: var(--card-bg, #fff);
+            color: var(--text-primary, #111827);
+            border-radius: 9px;
+            padding: 8px 10px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .player-main {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .player-play-btn {
+            width: 54px;
+            height: 54px;
+            flex: 0 0 54px;
+            border: none;
+            border-radius: 50%;
+            background: #111827;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+            transition: .25s ease;
+        }
+
+        .player-play-btn:hover {
+            transform: scale(1.06);
+            background: #2563eb;
+        }
+
+        .player-track-area {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .player-times {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-muted, #6b7280);
+            margin-bottom: 7px;
+        }
+
+        .player-progress {
+            width: 100%;
+            height: 7px;
+            appearance: none;
+            -webkit-appearance: none;
+            background: rgba(128, 128, 128, .22);
+            border-radius: 999px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .player-progress::-webkit-slider-thumb {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #2563eb;
+            border: 3px solid #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,.18);
+        }
+
+        .player-progress::-moz-range-thumb {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #2563eb;
+            border: 3px solid #fff;
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .player-small-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(128,128,128,.2);
+            border-radius: 10px;
+            background: var(--card-bg, #fff);
+            color: var(--text-primary, #111827);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .player-small-btn:hover {
+            color: #2563eb;
+            border-color: #2563eb;
+        }
+
+        .player-volume {
+            width: 85px;
+            accent-color: #2563eb;
+        }
+
+        .player-download {
+            margin-top: 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: rgba(37, 99, 235, .1);
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .player-download:hover {
+            background: #2563eb;
+            color: #fff;
+        }
+
+        .background-music-status {
+            margin-top: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted, #6b7280);
+            font-size: 12px;
+        }
+
+        .background-music-status i {
+            color: #7c3aed;
+        }
+
+        /* Poem text */
+        .poem-reading-area {
+            margin-top: 38px;
+        }
+
+        .poem-reading-label {
+            margin-bottom: 15px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            color: var(--text-muted, #6b7280);
+            font-weight: 700;
+        }
+
+        .poem-text {
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 20px;
+            line-height: 2;
+            color: var(--text-primary, #1f2937);
+        }
+
+        .poem-text p {
+            margin: 0 0 24px;
+        }
+
+        /* Tags */
+        .poem-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 35px;
+        }
+
+        .poem-tag {
+            padding: 7px 11px;
+            border-radius: 999px;
+            background: rgba(128,128,128,.1);
+            color: var(--text-muted, #6b7280);
+            font-size: 12px;
+        }
+
+        /* Share */
+        .poem-share {
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(128,128,128,.16);
+        }
+
+        .poem-share-title {
+            margin-bottom: 12px;
+            font-weight: 700;
+            color: var(--text-primary, #111827);
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        .share-btn {
+            width: 42px;
+            height: 42px;
+            border: 1px solid rgba(128,128,128,.2);
+            border-radius: 10px;
+            background: var(--card-bg, #fff);
+            color: var(--text-primary, #111827);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: .2s ease;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-2px);
+            color: #2563eb;
+            border-color: #2563eb;
+        }
+
+        /* Loading */
+        .poem-loading {
+            min-height: 55vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            color: var(--text-muted, #6b7280);
+        }
+
+        .loading-spinner {
+            width: 42px;
+            height: 42px;
+            border: 4px solid rgba(37,99,235,.15);
+            border-top-color: #2563eb;
+            border-radius: 50%;
+            animation: spin .8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Not found */
+        .poem-not-found {
+            min-height: 55vh;
+            display: none;
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .poem-not-found-icon {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: rgba(239,68,68,.1);
+            color: #ef4444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .poem-not-found h2 {
+            margin: 0;
+            color: var(--text-primary, #111827);
+        }
+
+        .back-poems-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 17px;
+            border-radius: 10px;
+            background: #2563eb;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Toast */
+        .poem-toast {
+            position: fixed;
+            left: 50%;
+            bottom: 25px;
+            transform: translate(-50%, 30px);
+            opacity: 0;
+            pointer-events: none;
+            background: #111827;
+            color: #fff;
+            padding: 11px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            z-index: 9999;
+            transition: .3s ease;
+        }
+
+        .poem-toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        /* Dark mode */
+        body.dark-mode .voice-player {
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(37,99,235,.15),
+                    rgba(99,102,241,.08)
+                );
+        }
+
+        body.dark-mode .player-play-btn {
+            background: #f9fafb;
+            color: #111827;
+        }
+
+        body.dark-mode .poem-cover-placeholder {
+            background: linear-gradient(135deg,#030712,#1f2937);
+        }
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 900px) {
+
+            .poem-container {
+                width: min(94%, 680px);
+                padding-top: 25px;
+            }
+
+            .poem-layout {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .poem-cover-wrapper {
+                position: static;
+                max-width: 480px;
+                width: 100%;
+                margin: 0 auto;
+            }
+
+            .poem-title {
+                font-size: clamp(36px, 10vw, 54px);
+            }
+
+            .poem-text {
+                font-size: 18px;
+                line-height: 1.9;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .poem-container {
+                width: 94%;
+                padding-bottom: 50px;
+            }
+
+            .poem-cover,
+            .poem-cover-placeholder {
+                border-radius: 18px;
+            }
+
+            .poem-title {
+                font-size: 38px;
+            }
+
+            .poem-meta {
+                gap: 10px 15px;
+            }
+
+            .poem-actions {
+                width: 100%;
+            }
+
+            .poem-action-btn {
+                flex: 1;
+                justify-content: center;
+                min-width: 0;
+                padding: 0 10px;
+            }
+
+            .voice-player {
+                padding: 16px;
+                border-radius: 18px;
+            }
+
+            .voice-player-top {
+                align-items: flex-start;
+            }
+
+            .player-main {
+                flex-wrap: wrap;
+            }
+
+            .player-track-area {
+                order: 2;
+                width: 100%;
+                flex-basis: 100%;
+            }
+
+            .player-controls {
+                margin-left: auto;
+            }
+
+            .player-volume {
+                width: 65px;
+            }
+
+            .player-small-btn {
+                width: 38px;
+                height: 38px;
+            }
+
+            .poem-text {
+                font-size: 17px;
+                line-height: 1.85;
+            }
+        }
+
+        @media (max-width: 420px) {
+
+            .poem-title {
+                font-size: 34px;
+            }
+
+            .voice-player-title strong {
+                font-size: 14px;
+            }
+
+            .player-play-btn {
+                width: 48px;
+                height: 48px;
+                flex-basis: 48px;
+            }
+
+            .player-volume {
+                display: none;
+            }
+
+            .player-controls {
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =====================================================
+         HEADER
+    ===================================================== -->
+
+    <header class="site-header" id="siteHeader">
+
+        <div class="header-inner">
+
+            <a href="index.html" class="brand">
+                <span class="brand-mark">IH</span>
+
+                <span class="brand-text">
+                    <strong>Ibn Haico</strong>
+                    <small>Poetry Platform</small>
+                </span>
+            </a>
+
+            <nav class="main-nav">
+
+                <a href="index.html">Home</a>
+                <a href="poems.html" class="active">Poems</a>
+                <a href="categories.html">Categories</a>
+                <a href="collections.html">Collections</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+
+            </nav>
+
+            <div class="header-actions">
+
+                <button type="button"
+                        class="header-action"
+                        id="searchButton"
+                        aria-label="Search">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                </button>
+
+                <button type="button"
+                        class="header-action"
+                        id="themeButton"
+                        aria-label="Toggle theme">
+
+                    <i class="fa-solid fa-moon"></i>
+
+                </button>
+
+                <a href="favorites.html"
+                   class="header-action"
+                   aria-label="Favorites">
+
+                    <i class="fa-solid fa-heart"></i>
+
+                </a>
+
+                <button type="button"
+                        class="menu-button"
+                        id="menuButton"
+                        aria-label="Open menu">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         SEARCH OVERLAY
+    ===================================================== -->
+
+    <div class="search-overlay" id="searchOverlay">
+
+        <div class="search-overlay-inner">
+
+            <button type="button"
+                    class="search-close"
+                    id="closeSearch"
+                    aria-label="Close search">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+            <form id="homeSearchForm">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input type="search"
+                       id="homeSearchInput"
+                       placeholder="Search poems..."
+                       autocomplete="off">
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         MOBILE MENU
+    ===================================================== -->
+
+    <div class="mobile-menu-overlay"
+         id="mobileMenuOverlay"></div>
+
+    <aside class="mobile-menu" id="mobileMenu">
+
+        <div class="mobile-menu-header">
+
+            <div class="mobile-menu-brand">
+
+                <span class="mobile-menu-logo">IH</span>
+
+                <div>
+                    <strong>Ibn Haico</strong>
+                    <small>Poetry Platform</small>
+                </div>
+
+            </div>
+
+            <button type="button"
+                    class="mobile-menu-close"
+                    id="closeMenu"
+                    aria-label="Close menu">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <div class="mobile-menu-body">
+
+            <nav class="mobile-nav">
+
+                <a href="index.html"
+                   class="mobile-nav-link">
+
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+
+                </a>
+
+                <a href="poems.html"
+                   class="mobile-nav-link">
+
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Poems</span>
+
+                </a>
+
+                <a href="categories.html"
+                   class="mobile-nav-link">
+
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Categories</span>
+
+                </a>
+
+                <a href="collections.html"
+                   class="mobile-nav-link">
+
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span>Collections</span>
+
+                </a>
+
+                <a href="about.html"
+                   class="mobile-nav-link">
+
+                    <i class="fa-solid fa-user"></i>
+                    <span>About Ibn Haico</span>
+
+                </a>
+
+                <a href="contact.html"
+                   class="mobile-nav-link">
+
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>Contact</span>
+
+                </a>
+
+                <a href="favorites.html"
+                   class="mobile-nav-link">
+
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Favorites</span>
+
+                </a>
+
+            </nav>
+
+            <div class="mobile-menu-actions">
+
+                <button type="button"
+                        class="mobile-action"
+                        id="mobileSearchButton">
+
+                    <span>
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        Search
+                    </span>
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                </button>
+
+                <button type="button"
+                        class="mobile-action"
+                        id="mobileThemeButton">
+
+                    <span>
+
+                        <i class="fa-solid fa-moon"
+                           id="mobileThemeIcon"></i>
+
+                        <span id="mobileThemeText">
+                            Dark Mode
+                        </span>
+
+                    </span>
+
+                    <span class="theme-status"
+                          id="mobileThemeStatus">
+
+                        Off
+
+                    </span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="mobile-menu-footer">
+
+            <span>
+                © <span id="mobileYear"></span> Ibn Haico
+            </span>
+
+            <span>
+                Poetry • Words • Life
+            </span>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN
+    ===================================================== -->
+
+    <main class="poem-page">
+
+        <div class="poem-container">
+
+            <!-- Breadcrumb -->
+
+            <div class="poem-breadcrumb">
+
+                <a href="index.html">Home</a>
+
+                <i class="fa-solid fa-chevron-right"></i>
+
+                <a href="poems.html">Poems</a>
+
+                <i class="fa-solid fa-chevron-right"></i>
+
+                <span id="breadcrumbTitle">
+                    Poem
+                </span>
+
+            </div>
+
+
+            <!-- Loading -->
+
+            <section class="poem-loading"
+                     id="poemLoading">
+
+                <div class="loading-spinner"></div>
+
+                <span>
+                    Loading poem...
+                </span>
+
+            </section>
+
+
+            <!-- Not Found -->
+
+            <section class="poem-not-found"
+                     id="poemNotFound">
+
+                <div class="poem-not-found-icon">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                </div>
+
+                <h2>
+                    Poem Not Found
+                </h2>
+
+                <p>
+                    The poem you are looking for does not exist
+                    or is not currently published.
+                </p>
+
+                <a href="poems.html"
+                   class="back-poems-btn">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back to Poems
+
+                </a>
+
+            </section>
+
+
+            <!-- =================================================
+                 POEM CONTENT
+            ================================================= -->
+
+            <section id="poemContent"
+                     style="display:none;">
+
+                <div class="poem-layout">
+
+                    <!-- COVER -->
+
+                    <div class="poem-cover-wrapper">
+
+                        <img id="poemCover"
+                             class="poem-cover"
+                             src=""
+                             alt="Poem cover"
+                             loading="eager">
+
+                        <div id="poemCoverPlaceholder"
+                             class="poem-cover-placeholder"
+                             style="display:none;">
+
+                            <i class="fa-solid fa-feather-pointed"></i>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DETAILS -->
+
+                    <article class="poem-details">
+
+                        <div class="poem-category"
+                             id="poemCategory">
+
+                            <i class="fa-solid fa-feather"></i>
+
+                            <span>Poetry</span>
+
+                        </div>
+
+
+                        <h1 class="poem-title"
+                            id="poemTitle">
+
+                            Poem Title
+
+                        </h1>
+
+
+                        <div class="poem-meta">
+
+                            <span>
+
+                                <i class="fa-regular fa-calendar"></i>
+
+                                <span id="poemDate">
+                                    —
+                                </span>
+
+                            </span>
+
+                            <span>
+
+                                <i class="fa-regular fa-eye"></i>
+
+                                <span id="poemViews">
+                                    0
+                                </span>
+
+                                views
+
+                            </span>
+
+                            <span id="poemMoodWrapper"
+                                  style="display:none;">
+
+                                <i class="fa-solid fa-heart"></i>
+
+                                <span id="poemMood">
+                                    —
+                                </span>
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- ACTIONS -->
+
+                        <div class="poem-actions">
+
+                            <button type="button"
+                                    class="poem-action-btn"
+                                    id="favoriteButton">
+
+                                <i class="fa-regular fa-heart"></i>
+
+                                <span>
+                                    Favorite
+                                </span>
+
+                            </button>
+
+                            <button type="button"
+                                    class="poem-action-btn"
+                                    id="copyLinkButton">
+
+                                <i class="fa-solid fa-link"></i>
+
+                                <span>
+                                    Copy Link
+                                </span>
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- =================================================
+                             PREMIUM AUDIO PLAYER
+                        ================================================= -->
+
+                        <section class="voice-player"
+                                 id="audioSection"
+                                 style="display:none;">
+
+                            <div class="voice-player-top">
+
+                                <div class="voice-player-title">
+
+                                    <div class="voice-player-icon">
+
+                                        <i class="fa-solid fa-microphone"></i>
+
+                                    </div>
+
+                                    <div>
+
+                                        <strong>
+                                            Listen to Ibn Haico
+                                        </strong>
+
+                                        <small>
+                                            Voice reading of this poem
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+
+                                <select class="player-speed"
+                                        id="playerSpeed"
+                                        aria-label="Playback speed">
+
+                                    <option value="0.75">
+                                        0.75x
+                                    </option>
+
+                                    <option value="1"
+                                            selected>
+                                        1x
+                                    </option>
+
+                                    <option value="1.25">
+                                        1.25x
+                                    </option>
+
+                                    <option value="1.5">
+                                        1.5x
+                                    </option>
+
+                                    <option value="2">
+                                        2x
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="player-main">
+
+                                <button type="button"
+                                        class="player-play-btn"
+                                        id="playerPlayButton"
+                                        data-player-play
+                                        aria-label="Play poem">
+
+                                    <i class="fa-solid fa-play"
+                                       id="playerPlayIcon"></i>
+
+                                </button>
+
+
+                                <div class="player-track-area">
+
+                                    <div class="player-times">
+
+                                        <span id="playerCurrent">
+                                            00:00
+                                        </span>
+
+                                        <span id="playerDuration">
+                                            00:00
+                                        </span>
+
+                                    </div>
+
+                                    <input type="range"
+                                           class="player-progress"
+                                           id="playerProgress"
+                                           data-player-progress
+                                           min="0"
+                                           max="100"
+                                           value="0"
+                                           step="0.1"
+                                           aria-label="Audio progress">
+
+                                </div>
+
+
+                                <div class="player-controls">
+
+                                    <button type="button"
+                                            class="player-small-btn"
+                                            id="playerMuteButton"
+                                            aria-label="Mute">
+
+                                        <i class="fa-solid fa-volume-high"
+                                           id="playerVolumeIcon"></i>
+
+                                    </button>
+
+                                    <input type="range"
+                                           class="player-volume"
+                                           id="playerVolume"
+                                           data-player-volume
+                                           min="0"
+                                           max="1"
+                                           step="0.01"
+                                           value="1"
+                                           aria-label="Volume">
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Hidden native audio -->
+
+                            <audio id="voiceAudio"
+                                   preload="metadata"></audio>
+
+
+                            <!-- Download -->
+
+                            <a href="#"
+                               id="downloadAudioLink"
+                               class="player-download"
+                               style="display:none;">
+
+                                <i class="fa-solid fa-download"></i>
+
+                                <span>
+                                    Download Voice
+                                </span>
+
+                            </a>
+
+
+                            <!-- Background music -->
+
+                            <div class="background-music-status"
+                                 id="backgroundMusicStatus"
+                                 style="display:none;">
+
+                                <i class="fa-solid fa-music"></i>
+
+                                <span>
+                                    Soft background music enabled
+                                </span>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- POEM TEXT -->
+
+                        <div class="poem-reading-area">
+
+                            <div class="poem-reading-label">
+                                The Poem
+                            </div>
+
+                            <div class="poem-text"
+                                 id="poemText">
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- TAGS -->
+
+                        <div class="poem-tags"
+                             id="poemTags">
+
+                        </div>
+
+
+                        <!-- SHARE -->
+
+                        <div class="poem-share">
+
+                            <div class="poem-share-title">
+                                Share this poem
+                            </div>
+
+                            <div class="share-buttons">
+
+                                <button type="button"
+                                        class="share-btn"
+                                        id="shareWhatsApp"
+                                        aria-label="Share on WhatsApp">
+
+                                    <i class="fa-brands fa-whatsapp"></i>
+
+                                </button>
+
+                                <button type="button"
+                                        class="share-btn"
+                                        id="shareFacebook"
+                                        aria-label="Share on Facebook">
+
+                                    <i class="fa-brands fa-facebook-f"></i>
+
+                                </button>
+
+                                <button type="button"
+                                        class="share-btn"
+                                        id="shareTwitter"
+                                        aria-label="Share on X">
+
+                                    <i class="fa-brands fa-x-twitter"></i>
+
+                                </button>
+
+                                <button type="button"
+                                        class="share-btn"
+                                        id="nativeShareButton"
+                                        aria-label="Share">
+
+                                    <i class="fa-solid fa-share-nodes"></i>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+    ===================================================== -->
+
+    <footer class="site-footer">
+
+        <div class="footer-inner">
+
+            <div class="footer-brand">
+
+                <div class="brand">
+
+                    <span class="brand-mark">
+                        IH
+                    </span>
+
+                    <span class="brand-text">
+
+                        <strong>
+                            Ibn Haico
+                        </strong>
+
+                        <small>
+                            Poetry Platform
+                        </small>
+
+                    </span>
+
+                </div>
+
+                <p>
+                    Poetry, words and stories from
+                    the heart of Ibn Haico.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h4>
+                    Explore
+                </h4>
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="poems.html">
+                    Poems
+                </a>
+
+                <a href="categories.html">
+                    Categories
+                </a>
+
+                <a href="collections.html">
+                    Collections
+                </a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h4>
+                    Connect
+                </h4>
+
+                <a href="about.html">
+                    About Ibn Haico
+                </a>
+
+                <a href="contact.html">
+                    Contact
+                </a>
+
+                <a href="favorites.html">
+                    Favorites
+                </a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h4>
+                    Contact
+                </h4>
+
+                <a href="mailto:ayoubhafidhi1@gmail.com">
+                    ayoubhafidhi1@gmail.com
+                </a>
+
+                <a href="https://wa.me/255718170176"
+                   target="_blank"
+                   rel="noopener">
+
+                    WhatsApp
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <span>
+                © <span id="footerYear"></span>
+                Ibn Haico. All rights reserved.
+            </span>
+
+            <span>
+                Poetry • Words • Life
+            </span>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Toast -->
+
+    <div class="poem-toast"
+         id="poemToast">
+
+        Link copied successfully.
+
+    </div>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ===================================================== -->
+
+    <script src="js/poems.js"></script>
+
+    <script src="js/app.js"></script>
+
+    <script src="js/player.js"></script>
+
+    <script src="js/search.js"></script>
+
+
+    <!-- =====================================================
+         POEM PAGE SCRIPT
+    ===================================================== -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const loading = document.getElementById("poemLoading");
+            const notFound = document.getElementById("poemNotFound");
+            const content = document.getElementById("poemContent");
+
+            const title = document.getElementById("poemTitle");
+            const category = document.getElementById("poemCategory");
+            const date = document.getElementById("poemDate");
+            const views = document.getElementById("poemViews");
+            const moodWrapper = document.getElementById("poemMoodWrapper");
+            const mood = document.getElementById("poemMood");
+
+            const cover = document.getElementById("poemCover");
+            const placeholder = document.getElementById("poemCoverPlaceholder");
+
+            const poemText = document.getElementById("poemText");
+            const tags = document.getElementById("poemTags");
+
+            const breadcrumbTitle =
+                document.getElementById("breadcrumbTitle");
+
+            const favoriteButton =
+                document.getElementById("favoriteButton");
+
+            const copyLinkButton =
+                document.getElementById("copyLinkButton");
+
+            const audioSection =
+                document.getElementById("audioSection");
+
+            const voiceAudio =
+                document.getElementById("voiceAudio");
+
+            const downloadAudioLink =
+                document.getElementById("downloadAudioLink");
+
+            const backgroundStatus =
+                document.getElementById("backgroundMusicStatus");
+
+            const playButton =
+                document.getElementById("playerPlayButton");
+
+            const playIcon =
+                document.getElementById("playerPlayIcon");
+
+            const currentTime =
+                document.getElementById("playerCurrent");
+
+            const duration =
+                document.getElementById("playerDuration");
+
+            const progress =
+                document.getElementById("playerProgress");
+
+            const volume =
+                document.getElementById("playerVolume");
+
+            const muteButton =
+                document.getElementById("playerMuteButton");
+
+            const volumeIcon =
+                document.getElementById("playerVolumeIcon");
+
+            const speed =
+                document.getElementById("playerSpeed");
+
+            const toast =
+                document.getElementById("poemToast");
+
+
+            /* =================================================
+               HELPERS
+            ================================================= */
+
+            function showToast(message) {
+
+                toast.textContent = message;
+
+                toast.classList.add("show");
+
+                clearTimeout(window.poemToastTimer);
+
+                window.poemToastTimer =
+                    setTimeout(function () {
+
+                        toast.classList.remove("show");
+
+                    }, 2200);
+
+            }
+
+
+            function escapeHTML(value) {
+
+                return String(value || "")
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#039;");
+
+            }
+
+
+            function formatDate(value) {
+
+                if (!value) return "—";
+
+                const d = new Date(value);
+
+                if (isNaN(d.getTime())) {
+                    return value;
+                }
+
+                return d.toLocaleDateString(
+                    "en-US",
+                    {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric"
+                    }
+                );
+
+            }
+
+
+            function formatTime(seconds) {
+
+                if (!isFinite(seconds) || seconds < 0) {
+                    return "00:00";
+                }
+
+                const mins =
+                    Math.floor(seconds / 60);
+
+                const secs =
+                    Math.floor(seconds % 60);
+
+                return String(mins).padStart(2, "0")
+                    + ":"
+                    + String(secs).padStart(2, "0");
+
+            }
+
+
+            /* =================================================
+               GET POEM ID
+            ================================================= */
+
+            const params =
+                new URLSearchParams(
+                    window.location.search
+                );
+
+            const poemId =
+                params.get("id");
+
+
+            /* =================================================
+               GET POEM
+            ================================================= */
+
+            let poem = null;
+
+            if (
+                window.IbnHaicoPoems &&
+                typeof window.IbnHaicoPoems.getById === "function"
+            ) {
+
+                poem =
+                    window.IbnHaicoPoems.getById(poemId);
+
+            } else if (Array.isArray(window.POEMS)) {
+
+                poem =
+                    window.POEMS.find(
+                        item =>
+                            String(item.id) ===
+                            String(poemId)
+                    );
+
+            }
+
+
+            /* =================================================
+               CHECK POEM
+            ================================================= */
+
+            if (
+                !poem ||
+                poem.status !== "published"
+            ) {
+
+                loading.style.display = "none";
+
+                notFound.style.display = "flex";
+
+                return;
+
+            }
+
+
+            /* =================================================
+               RENDER BASIC INFO
+            ================================================= */
+
+            loading.style.display = "none";
+
+            content.style.display = "block";
+
+
+            document.title =
+                poem.title +
+                " | Ibn Haico Poetry";
+
+
+            title.textContent =
+                poem.title || "Untitled Poem";
+
+
+            breadcrumbTitle.textContent =
+                poem.title || "Poem";
+
+
+            category.innerHTML = `
+                <i class="fa-solid fa-feather"></i>
+                <span>${escapeHTML(
+                    poem.category || "Poetry"
+                )}</span>
+            `;
+
+
+            date.textContent =
+                formatDate(
+                    poem.publishedAt ||
+                    poem.createdAt
+                );
+
+
+            views.textContent =
+                Number(poem.views || 0)
+                    .toLocaleString();
+
+
+            /* =================================================
+               MOOD
+            ================================================= */
+
+            if (poem.mood) {
+
+                moodWrapper.style.display =
+                    "inline-flex";
+
+                mood.textContent =
+                    poem.mood;
+
+            }
+
+
+            /* =================================================
+               COVER
+            ================================================= */
+
+            if (poem.coverImage) {
+
+                cover.src =
+                    poem.coverImage;
+
+                cover.alt =
+                    poem.title || "Poem cover";
+
+                cover.style.display =
+                    "block";
+
+                cover.onerror =
+                    function () {
+
+                        cover.style.display =
+                            "none";
+
+                        placeholder.style.display =
+                            "flex";
+
+                    };
+
+            } else {
+
+                cover.style.display =
+                    "none";
+
+                placeholder.style.display =
+                    "flex";
+
+            }
+
+
+            /* =================================================
+               POEM CONTENT
+            ================================================= */
+
+            const rawContent =
+                poem.content || poem.excerpt || "";
+
+
+            const paragraphs =
+                rawContent
+                    .split(/\n\s*\n/)
+                    .filter(Boolean);
+
+
+            if (paragraphs.length) {
+
+                poemText.innerHTML =
+                    paragraphs
+                        .map(function (paragraph) {
+
+                            return `
+                                <p>
+                                    ${escapeHTML(
+                                        paragraph
+                                    ).replace(
+                                        /\n/g,
+                                        "<br>"
+                                    )}
+                                </p>
+                            `;
+
+                        })
+                        .join("");
+
+            } else {
+
+                poemText.innerHTML =
+                    "<p>No poem content available.</p>";
+
+            }
+
+
+            /* =================================================
+               TAGS
+            ================================================= */
+
+            if (
+                Array.isArray(poem.tags) &&
+                poem.tags.length
+            ) {
+
+                tags.innerHTML =
+                    poem.tags
+                        .map(function (tag) {
+
+                            return `
+                                <span class="poem-tag">
+                                    #${escapeHTML(tag)}
+                                </span>
+                            `;
+
+                        })
+                        .join("");
+
+            }
+
+
+            /* =================================================
+               FAVORITE
+            ================================================= */
+
+            function updateFavoriteUI() {
+
+                let favorite = false;
+
+                if (
+                    window.IbnHaicoPoems &&
+                    typeof window.IbnHaicoPoems.isFavorite ===
+                    "function"
+                ) {
+
+                    favorite =
+                        window.IbnHaicoPoems
+                            .isFavorite(poem.id);
+
+                } else {
+
+                    const favorites =
+                        JSON.parse(
+                            localStorage.getItem(
+                                "ibnHaicoFavorites"
+                            ) || "[]"
+                        );
+
+                    favorite =
+                        favorites.map(String)
+                            .includes(
+                                String(poem.id)
+                            );
+
+                }
+
+
+                if (favorite) {
+
+                    favoriteButton.classList.add(
+                        "favorite-active"
+                    );
+
+                    favoriteButton.innerHTML = `
+                        <i class="fa-solid fa-heart"></i>
+                        <span>Favorited</span>
+                    `;
+
+                } else {
+
+                    favoriteButton.classList.remove(
+                        "favorite-active"
+                    );
+
+                    favoriteButton.innerHTML = `
+                        <i class="fa-regular fa-heart"></i>
+                        <span>Favorite</span>
+                    `;
+
+                }
+
+            }
+
+
+            updateFavoriteUI();
+
+
+            favoriteButton.addEventListener(
+                "click",
+                function () {
+
+                    if (
+                        window.IbnHaicoPoems &&
+                        typeof window.IbnHaicoPoems.toggleFavorite ===
+                        "function"
+                    ) {
+
+                        window.IbnHaicoPoems
+                            .toggleFavorite(poem.id);
+
+                    } else {
+
+                        let favorites =
+                            JSON.parse(
+                                localStorage.getItem(
+                                    "ibnHaicoFavorites"
+                                ) || "[]"
+                            );
+
+                        const id =
+                            String(poem.id);
+
+                        if (
+                            favorites
+                                .map(String)
+                                .includes(id)
+                        ) {
+
+                            favorites =
+                                favorites.filter(
+                                    item =>
+                                        String(item) !== id
+                                );
+
+                        } else {
+
+                            favorites.push(
+                                poem.id
+                            );
+
+                        }
+
+                        localStorage.setItem(
+                            "ibnHaicoFavorites",
+                            JSON.stringify(favorites)
+                        );
+
+                    }
+
+                    updateFavoriteUI();
+
+                }
+            );
+
+
+            /* =================================================
+               AUDIO
+            ================================================= */
+
+            if (poem.voiceAudio) {
+
+                audioSection.style.display =
+                    "block";
+
+                voiceAudio.src =
+                    poem.voiceAudio;
+
+                voiceAudio.preload =
+                    "metadata";
+
+
+                if (poem.backgroundAudio) {
+
+                    backgroundStatus.style.display =
+                        "flex";
+
+                }
+
+
+                if (poem.allowDownload) {
+
+                    downloadAudioLink.style.display =
+                        "inline-flex";
+
+                    downloadAudioLink.href =
+                        poem.voiceAudio;
+
+                    downloadAudioLink.download =
+                        poem.title +
+                        " - Ibn Haico.mp3";
+
+                }
+
+            }
+
+
+            /* =================================================
+               CUSTOM PLAYER
+            ================================================= */
+
+            playButton.addEventListener(
+                "click",
+                function () {
+
+                    if (!voiceAudio.src) {
+                        return;
+                    }
+
+                    if (voiceAudio.paused) {
+
+                        voiceAudio.play()
+                            .catch(function () {
+
+                                showToast(
+                                    "Unable to play this audio."
+                                );
+
+                            });
+
+                    } else {
+
+                        voiceAudio.pause();
+
+                    }
+
+                }
+            );
+
+
+            voiceAudio.addEventListener(
+                "play",
+                function () {
+
+                    playIcon.className =
+                        "fa-solid fa-pause";
+
+                    playButton.setAttribute(
+                        "aria-label",
+                        "Pause poem"
+                    );
+
+                }
+            );
+
+
+            voiceAudio.addEventListener(
+                "pause",
+                function () {
+
+                    playIcon.className =
+                        "fa-solid fa-play";
+
+                    playButton.setAttribute(
+                        "aria-label",
+                        "Play poem"
+                    );
+
+                }
+            );
+
+
+            voiceAudio.addEventListener(
+                "ended",
+                function () {
+
+                    playIcon.className =
+                        "fa-solid fa-play";
+
+                    progress.value = 0;
+
+                }
+            );
+
+
+            voiceAudio.addEventListener(
+                "loadedmetadata",
+                function () {
+
+                    duration.textContent =
+                        formatTime(
+                            voiceAudio.duration
+                        );
+
+                }
+            );
+
+
+            voiceAudio.addEventListener(
+                "timeupdate",
+                function () {
+
+                    currentTime.textContent =
+                        formatTime(
+                            voiceAudio.currentTime
+                        );
+
+                    if (
+                        voiceAudio.duration &&
+                        isFinite(voiceAudio.duration)
+                    ) {
+
+                        progress.value =
+                            (
+                                voiceAudio.currentTime /
+                                voiceAudio.duration
+                            ) * 100;
+
+                    }
+
+                }
+            );
+
+
+            progress.addEventListener(
+                "input",
+                function () {
+
+                    if (
+                        voiceAudio.duration &&
+                        isFinite(voiceAudio.duration)
+                    ) {
+
+                        voiceAudio.currentTime =
+                            (
+                                Number(progress.value) /
+                                100
+                            ) *
+                            voiceAudio.duration;
+
+                    }
+
+                }
+            );
+
+
+            volume.addEventListener(
+                "input",
+                function () {
+
+                    voiceAudio.volume =
+                        Number(volume.value);
+
+                    voiceAudio.muted =
+                        voiceAudio.volume === 0;
+
+                    updateVolumeIcon();
+
+                }
+            );
+
+
+            muteButton.addEventListener(
+                "click",
+                function () {
+
+                    voiceAudio.muted =
+                        !voiceAudio.muted;
+
+                    updateVolumeIcon();
+
+                }
+            );
+
+
+            function updateVolumeIcon() {
+
+                if (
+                    voiceAudio.muted ||
+                    voiceAudio.volume === 0
+                ) {
+
+                    volumeIcon.className =
+                        "fa-solid fa-volume-xmark";
+
+                } else if (
+                    voiceAudio.volume < 0.5
+                ) {
+
+                    volumeIcon.className =
+                        "fa-solid fa-volume-low";
+
+                } else {
+
+                    volumeIcon.className =
+                        "fa-solid fa-volume-high";
+
+                }
+
+            }
+
+
+            speed.addEventListener(
+                "change",
+                function () {
+
+                    voiceAudio.playbackRate =
+                        Number(speed.value);
+
+                }
+            );
+
+
+            /* =================================================
+               KEYBOARD SHORTCUTS
+            ================================================= */
+
+            document.addEventListener(
+                "keydown",
+                function (event) {
+
+                    const tag =
+                        document.activeElement.tagName;
+
+                    if (
+                        tag === "INPUT" ||
+                        tag === "SELECT" ||
+                        tag === "TEXTAREA"
+                    ) {
+                        return;
+                    }
+
+
+                    if (event.code === "Space") {
+
+                        event.preventDefault();
+
+                        if (
+                            voiceAudio.paused
+                        ) {
+
+                            voiceAudio.play();
+
+                        } else {
+
+                            voiceAudio.pause();
+
+                        }
+
+                    }
+
+
+                    if (
+                        event.key === "ArrowRight"
+                    ) {
+
+                        voiceAudio.currentTime =
+                            Math.min(
+                                voiceAudio.currentTime + 10,
+                                voiceAudio.duration || 0
+                            );
+
+                    }
+
+
+                    if (
+                        event.key === "ArrowLeft"
+                    ) {
+
+                        voiceAudio.currentTime =
+                            Math.max(
+                                voiceAudio.currentTime - 10,
+                                0
+                            );
+
+                    }
+
+                }
+            );
+
+
+            /* =================================================
+               COPY LINK
+            ================================================= */
+
+            copyLinkButton.addEventListener(
+                "click",
+                async function () {
+
+                    try {
+
+                        await navigator.clipboard.writeText(
+                            window.location.href
+                        );
+
+                        showToast(
+                            "Poem link copied."
+                        );
+
+                    } catch (error) {
+
+                        showToast(
+                            "Unable to copy link."
+                        );
+
+                    }
+
+                }
+            );
+
+
+            /* =================================================
+               SOCIAL SHARING
+            ================================================= */
+
+            const shareText =
+                `"${poem.title}" — Ibn Haico`;
+
+
+            document.getElementById(
+                "shareWhatsApp"
+            ).addEventListener(
+                "click",
+                function () {
+
+                    const url =
+                        "https://wa.me/?text=" +
+                        encodeURIComponent(
+                            shareText +
+                            "\n\n" +
+                            window.location.href
+                        );
+
+                    window.open(
+                        url,
+                        "_blank"
+                    );
+
+                }
+            );
+
+
+            document.getElementById(
+                "shareFacebook"
+            ).addEventListener(
+                "click",
+                function () {
+
+                    const url =
+                        "https://www.facebook.com/sharer/sharer.php?u=" +
+                        encodeURIComponent(
+                            window.location.href
+                        );
+
+                    window.open(
+                        url,
+                        "_blank"
+                    );
+
+                }
+            );
+
+
+            document.getElementById(
+                "shareTwitter"
+            ).addEventListener(
+                "click",
+                function () {
+
+                    const url =
+                        "https://twitter.com/intent/tweet?text=" +
+                        encodeURIComponent(
+                            shareText
+                        ) +
+                        "&url=" +
+                        encodeURIComponent(
+                            window.location.href
+                        );
+
+                    window.open(
+                        url,
+                        "_blank"
+                    );
+
+                }
+            );
+
+
+            document.getElementById(
+                "nativeShareButton"
+            ).addEventListener(
+                "click",
+                async function () {
+
+                    if (
+                        navigator.share
+                    ) {
+
+                        try {
+
+                            await navigator.share({
+                                title:
+                                    poem.title,
+                                text:
+                                    shareText,
+                                url:
+                                    window.location.href
+                            });
+
+                        } catch (error) {
+                            // User cancelled sharing.
+                        }
+
+                    } else {
+
+                        try {
+
+                            await navigator.clipboard.writeText(
+                                window.location.href
+                            );
+
+                            showToast(
+                                "Link copied."
+                            );
+
+                        } catch (error) {
+
+                            showToast(
+                                "Sharing is not supported."
+                            );
+
+                        }
+
+                    }
+
+                }
+            );
+
+
+            /* =================================================
+               VIEW COUNTER
+            ================================================= */
+
+            try {
+
+                const viewedKey =
+                    "ibnHaicoViewed_" +
+                    poem.id;
+
+                if (
+                    !sessionStorage.getItem(
+                        viewedKey
+                    )
+                ) {
+
+                    sessionStorage.setItem(
+                        viewedKey,
+                        "true"
+                    );
+
+                }
+
+            } catch (error) {
+                // Ignore storage errors.
+            }
+
+
+            /* =================================================
+               YEAR
+            ================================================= */
+
+            const year =
+                new Date().getFullYear();
+
+            const footerYear =
+                document.getElementById(
+                    "footerYear"
+                );
+
+            if (footerYear) {
+                footerYear.textContent = year;
+            }
+
+
+            const mobileYear =
+                document.getElementById(
+                    "mobileYear"
+                );
+
+            if (mobileYear) {
+                mobileYear.textContent = year;
+            }
+
+        });
+
+    </script>
+
+
+<!-- Supabase integration: configure js/supabase-config.js first -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/supabase-integration.js"></script>
+</body>
+</html>

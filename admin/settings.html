@@ -1,0 +1,2766 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="HAICO POETRY Admin Settings">
+
+    <title>Settings | HAICO POETRY ADMIN</title>
+
+
+    <!-- GOOGLE FONT -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+
+    <!-- FONT AWESOME -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <style>
+
+        /* =====================================================
+           GLOBAL
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            font-family: "Inter", sans-serif;
+
+            background: #f6f7fb;
+
+            color: #111827;
+
+            min-height: 100vh;
+
+            overflow-x: hidden;
+        }
+
+
+        button,
+        input,
+        textarea,
+        select {
+
+            font-family: inherit;
+        }
+
+
+        a {
+
+            text-decoration: none;
+
+            color: inherit;
+        }
+
+
+        /* =====================================================
+           SIDEBAR
+        ===================================================== */
+
+        .sidebar {
+
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 250px;
+
+            height: 100vh;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #111827,
+                    #171329
+                );
+
+            color: #ffffff;
+
+            z-index: 1000;
+
+            display: flex;
+
+            flex-direction: column;
+
+            transition:
+                transform 0.3s ease;
+        }
+
+
+        /* =====================================================
+           SIDEBAR BRAND
+        ===================================================== */
+
+        .sidebar-brand {
+
+            height: 76px;
+
+            display: flex;
+
+            align-items: center;
+
+            padding: 0 22px;
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.08);
+        }
+
+
+        .brand-icon {
+
+            width: 40px;
+            height: 40px;
+
+            border-radius: 11px;
+
+            background: #7c3aed;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin-right: 11px;
+
+            font-size: 18px;
+        }
+
+
+        .brand-text strong {
+
+            display: block;
+
+            font-size: 15px;
+
+            font-weight: 800;
+
+            letter-spacing: 0.2px;
+        }
+
+
+        .brand-text span {
+
+            display: block;
+
+            font-size: 9px;
+
+            margin-top: 2px;
+
+            color: #a1a1aa;
+
+            letter-spacing: 1px;
+        }
+
+
+        /* =====================================================
+           NAVIGATION
+        ===================================================== */
+
+        .sidebar-nav {
+
+            flex: 1;
+
+            padding: 20px 12px;
+
+            overflow-y: auto;
+        }
+
+
+        .nav-label {
+
+            color: #71717a;
+
+            font-size: 9px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1.2px;
+
+            font-weight: 700;
+
+            padding: 10px 12px 8px;
+        }
+
+
+        .nav-link {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 11px 13px;
+
+            margin-bottom: 4px;
+
+            border-radius: 9px;
+
+            color: #c4c4cc;
+
+            font-size: 12px;
+
+            font-weight: 500;
+
+            transition: 0.2s ease;
+        }
+
+
+        .nav-link i {
+
+            width: 18px;
+
+            text-align: center;
+
+            font-size: 13px;
+        }
+
+
+        .nav-link:hover {
+
+            background:
+                rgba(255,255,255,0.07);
+
+            color: #ffffff;
+        }
+
+
+        .nav-link.active {
+
+            background: #7c3aed;
+
+            color: #ffffff;
+
+            box-shadow:
+                0 5px 15px
+                rgba(124,58,237,0.25);
+        }
+
+
+        /* =====================================================
+           SIDEBAR PROFILE
+        ===================================================== */
+
+        .sidebar-profile {
+
+            padding: 14px;
+
+            border-top:
+                1px solid rgba(255,255,255,0.08);
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+
+        .sidebar-profile img {
+
+            width: 38px;
+            height: 38px;
+
+            border-radius: 50%;
+
+            object-fit: cover;
+
+            border:
+                2px solid rgba(255,255,255,0.15);
+        }
+
+
+        .profile-info {
+
+            min-width: 0;
+        }
+
+
+        .profile-info strong {
+
+            display: block;
+
+            color: #ffffff;
+
+            font-size: 11px;
+
+            white-space: nowrap;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+        }
+
+
+        .profile-info span {
+
+            display: block;
+
+            color: #a1a1aa;
+
+            font-size: 9px;
+
+            margin-top: 3px;
+        }
+
+
+        /* =====================================================
+           SIDEBAR OVERLAY
+        ===================================================== */
+
+        .sidebar-overlay {
+
+            display: none;
+
+            position: fixed;
+
+            inset: 0;
+
+            background:
+                rgba(0,0,0,0.58);
+
+            z-index: 999;
+        }
+
+
+        .sidebar-overlay.show {
+
+            display: block;
+        }
+
+
+        /* =====================================================
+           MAIN
+        ===================================================== */
+
+        .main {
+
+            margin-left: 250px;
+
+            min-height: 100vh;
+        }
+
+
+        /* =====================================================
+           TOPBAR
+        ===================================================== */
+
+        .topbar {
+
+            height: 76px;
+
+            background: #ffffff;
+
+            border-bottom:
+                1px solid #e5e7eb;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 28px;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+        }
+
+
+        .topbar-left {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 14px;
+        }
+
+
+        /* =====================================================
+           MOBILE MENU BUTTON
+        ===================================================== */
+
+        .menu-button {
+
+            width: 42px;
+
+            height: 42px;
+
+            border: 1px solid #e5e7eb;
+
+            background: #ffffff;
+
+            color: #111827;
+
+            border-radius: 9px;
+
+            cursor: pointer;
+
+            display: none;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 17px;
+
+            transition: 0.2s ease;
+
+            position: relative;
+
+            z-index: 1100;
+        }
+
+
+        .menu-button:hover {
+
+            background: #f3f4f6;
+
+            color: #7c3aed;
+        }
+
+
+        /*
+           When sidebar is open,
+           the X remains visible above the overlay.
+        */
+
+        .menu-button.menu-open {
+
+            position: fixed;
+
+            top: 17px;
+
+            left: 265px;
+
+            z-index: 2000;
+
+            background: #ffffff;
+
+            color: #111827;
+
+            border-color: #e5e7eb;
+
+            box-shadow:
+                0 5px 20px
+                rgba(0,0,0,0.20);
+        }
+
+
+        .page-title h1 {
+
+            font-size: 20px;
+
+            font-weight: 800;
+
+            color: #111827;
+        }
+
+
+        .page-title p {
+
+            color: #6b7280;
+
+            font-size: 11px;
+
+            margin-top: 4px;
+        }
+
+
+        .view-site {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            padding: 9px 13px;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 8px;
+
+            font-size: 11px;
+
+            color: #6b7280;
+
+            transition: 0.2s ease;
+        }
+
+
+        .view-site:hover {
+
+            background: #f3f4f6;
+
+            color: #7c3aed;
+        }
+
+
+        /* =====================================================
+           CONTENT
+        ===================================================== */
+
+        .content {
+
+            padding: 28px;
+        }
+
+
+        /* =====================================================
+           ADMIN PROFILE HEADER
+        ===================================================== */
+
+        .admin-profile-header {
+
+            max-width: 1200px;
+
+            background: #ffffff;
+
+            border:
+                1px solid #e5e7eb;
+
+            border-radius: 16px;
+
+            padding: 24px;
+
+            margin-bottom: 22px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 20px;
+
+            box-shadow:
+                0 8px 30px
+                rgba(15,23,42,0.06);
+        }
+
+
+        .admin-profile-photo {
+
+            position: relative;
+
+            flex-shrink: 0;
+        }
+
+
+        .admin-profile-photo img {
+
+            width: 88px;
+
+            height: 88px;
+
+            border-radius: 50%;
+
+            object-fit: cover;
+
+            display: block;
+
+            border:
+                4px solid #7c3aed;
+
+            box-shadow:
+                0 6px 20px
+                rgba(124,58,237,0.22);
+        }
+
+
+        .online-dot {
+
+            position: absolute;
+
+            width: 17px;
+
+            height: 17px;
+
+            background: #22c55e;
+
+            border:
+                3px solid #ffffff;
+
+            border-radius: 50%;
+
+            right: 1px;
+
+            bottom: 5px;
+        }
+
+
+        .admin-profile-details {
+
+            min-width: 0;
+
+            flex: 1;
+        }
+
+
+        .admin-profile-name-row {
+
+            display: flex;
+
+            align-items: center;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+        }
+
+
+        .admin-profile-name-row h2 {
+
+            font-size: 21px;
+
+            font-weight: 800;
+
+            color: #111827;
+        }
+
+
+        .admin-badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            background: #faf5ff;
+
+            color: #7c3aed;
+
+            border-radius: 20px;
+
+            padding: 6px 10px;
+
+            font-size: 9px;
+
+            font-weight: 700;
+        }
+
+
+        .admin-badge i {
+
+            font-size: 9px;
+        }
+
+
+        .admin-profile-details > p {
+
+            color: #6b7280;
+
+            font-size: 10px;
+
+            line-height: 1.7;
+
+            margin-top: 8px;
+
+            max-width: 700px;
+        }
+
+
+        .admin-profile-meta {
+
+            display: flex;
+
+            align-items: center;
+
+            flex-wrap: wrap;
+
+            gap: 18px;
+
+            margin-top: 11px;
+        }
+
+
+        .admin-profile-meta span {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            color: #6b7280;
+
+            font-size: 9px;
+        }
+
+
+        .admin-profile-meta i {
+
+            color: #7c3aed;
+
+            font-size: 10px;
+        }
+
+
+        /* =====================================================
+           SETTINGS GRID
+        ===================================================== */
+
+        .settings-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                minmax(0, 1fr)
+                300px;
+
+            gap: 20px;
+
+            max-width: 1200px;
+        }
+
+
+        /* =====================================================
+           CARD
+        ===================================================== */
+
+        .card {
+
+            background: #ffffff;
+
+            border:
+                1px solid #e5e7eb;
+
+            border-radius: 14px;
+
+            box-shadow:
+                0 8px 30px
+                rgba(15,23,42,0.06);
+
+            margin-bottom: 20px;
+
+            overflow: hidden;
+        }
+
+
+        .card-header {
+
+            padding: 20px;
+
+            border-bottom:
+                1px solid #e5e7eb;
+        }
+
+
+        .card-header h2 {
+
+            font-size: 14px;
+
+            color: #111827;
+
+            font-weight: 700;
+        }
+
+
+        .card-header p {
+
+            color: #6b7280;
+
+            font-size: 10px;
+
+            margin-top: 5px;
+
+            line-height: 1.6;
+        }
+
+
+        .card-body {
+
+            padding: 20px;
+        }
+
+
+        /* =====================================================
+           FORM
+        ===================================================== */
+
+        .form-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 16px;
+        }
+
+
+        .form-group {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 7px;
+        }
+
+
+        .form-group label {
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            color: #111827;
+        }
+
+
+        .form-control {
+
+            width: 100%;
+
+            padding: 11px 12px;
+
+            border:
+                1px solid #e5e7eb;
+
+            background: #ffffff;
+
+            color: #111827;
+
+            border-radius: 8px;
+
+            outline: none;
+
+            font-size: 11px;
+
+            transition: 0.2s ease;
+        }
+
+
+        .form-control:focus {
+
+            border-color: #7c3aed;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(124,58,237,0.08);
+        }
+
+
+        /* =====================================================
+           INFO ROW
+        ===================================================== */
+
+        .info-row {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 20px;
+
+            padding: 13px 0;
+
+            border-bottom:
+                1px solid #e5e7eb;
+        }
+
+
+        .info-row:last-child {
+
+            border-bottom: none;
+
+            padding-bottom: 0;
+        }
+
+
+        .info-row:first-child {
+
+            padding-top: 0;
+        }
+
+
+        .info-label strong {
+
+            display: block;
+
+            color: #111827;
+
+            font-size: 11px;
+        }
+
+
+        .info-label span {
+
+            display: block;
+
+            color: #6b7280;
+
+            font-size: 9px;
+
+            margin-top: 4px;
+        }
+
+
+        .info-value {
+
+            color: #111827;
+
+            font-size: 10px;
+
+            font-weight: 600;
+
+            text-align: right;
+        }
+
+
+        /* =====================================================
+           SECURITY
+        ===================================================== */
+
+        .security-item {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 15px;
+
+            padding: 14px 0;
+
+            border-bottom:
+                1px solid #e5e7eb;
+        }
+
+
+        .security-item:last-child {
+
+            border-bottom: none;
+
+            padding-bottom: 0;
+        }
+
+
+        .security-item:first-child {
+
+            padding-top: 0;
+        }
+
+
+        .security-info strong {
+
+            display: block;
+
+            color: #111827;
+
+            font-size: 11px;
+        }
+
+
+        .security-info span {
+
+            display: block;
+
+            color: #6b7280;
+
+            font-size: 9px;
+
+            margin-top: 4px;
+        }
+
+
+        /* =====================================================
+           BUTTONS
+        ===================================================== */
+
+        .btn {
+
+            border: none;
+
+            padding: 9px 13px;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            font-size: 10px;
+
+            font-weight: 600;
+
+            transition: 0.2s ease;
+        }
+
+
+        .btn-primary {
+
+            background: #7c3aed;
+
+            color: #ffffff;
+        }
+
+
+        .btn-primary:hover {
+
+            background: #6d28d9;
+        }
+
+
+        .btn-danger {
+
+            background: #fef2f2;
+
+            color: #dc2626;
+
+            border:
+                1px solid
+                rgba(220,38,38,0.15);
+        }
+
+
+        .btn-danger:hover {
+
+            background: #fee2e2;
+        }
+
+
+        /* =====================================================
+           SAVE BAR
+        ===================================================== */
+
+        .save-bar {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            background: #ffffff;
+
+            border:
+                1px solid #e5e7eb;
+
+            border-radius: 12px;
+
+            padding: 14px 18px;
+
+            margin-top: 5px;
+        }
+
+
+        .save-text strong {
+
+            display: block;
+
+            color: #111827;
+
+            font-size: 11px;
+        }
+
+
+        .save-text span {
+
+            display: block;
+
+            color: #6b7280;
+
+            font-size: 9px;
+
+            margin-top: 3px;
+        }
+
+
+        /* =====================================================
+           DANGER ZONE
+        ===================================================== */
+
+        .danger-card {
+
+            border-color:
+                rgba(220,38,38,0.25);
+        }
+
+
+        .danger-card
+        .card-header h2 {
+
+            color: #dc2626;
+        }
+
+
+        /* =====================================================
+           TOAST
+        ===================================================== */
+
+        .toast {
+
+            position: fixed;
+
+            right: 25px;
+
+            bottom: 25px;
+
+            background: #111827;
+
+            color: #ffffff;
+
+            padding: 12px 16px;
+
+            border-radius: 9px;
+
+            font-size: 10px;
+
+            box-shadow:
+                0 10px 30px
+                rgba(0,0,0,0.2);
+
+            transform:
+                translateY(100px);
+
+            opacity: 0;
+
+            pointer-events: none;
+
+            transition: 0.3s ease;
+
+            z-index: 3000;
+        }
+
+
+        .toast.show {
+
+            transform:
+                translateY(0);
+
+            opacity: 1;
+        }
+
+
+        /* =====================================================
+           TABLET
+        ===================================================== */
+
+        @media (max-width: 1000px) {
+
+            .settings-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 800px) {
+
+            .sidebar {
+
+                transform:
+                    translateX(-100%);
+            }
+
+
+            .sidebar.open {
+
+                transform:
+                    translateX(0);
+            }
+
+
+            .main {
+
+                margin-left: 0;
+            }
+
+
+            .menu-button {
+
+                display: flex;
+            }
+
+
+            .topbar {
+
+                padding: 0 16px;
+            }
+
+
+            .content {
+
+                padding: 18px;
+            }
+
+
+            /*
+               When sidebar opens, the X button
+               moves outside the sidebar and stays visible.
+            */
+
+            .menu-button.menu-open {
+
+                left: 265px;
+
+                top: 17px;
+            }
+
+        }
+
+
+        /* =====================================================
+           SMALL MOBILE
+        ===================================================== */
+
+        @media (max-width: 600px) {
+
+            .page-title h1 {
+
+                font-size: 16px;
+            }
+
+
+            .page-title p {
+
+                font-size: 9px;
+            }
+
+
+            .view-site span {
+
+                display: none;
+            }
+
+
+            .view-site {
+
+                width: 35px;
+
+                height: 35px;
+
+                padding: 0;
+
+                justify-content: center;
+            }
+
+
+            .form-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .security-item {
+
+                align-items: flex-start;
+
+                flex-direction: column;
+            }
+
+
+            .save-bar {
+
+                align-items: stretch;
+
+                flex-direction: column;
+            }
+
+
+            .save-bar .btn {
+
+                width: 100%;
+            }
+
+
+            .info-row {
+
+                align-items: flex-start;
+
+                flex-direction: column;
+
+                gap: 5px;
+            }
+
+
+            .info-value {
+
+                text-align: left;
+            }
+
+
+            /* PROFILE HEADER */
+
+            .admin-profile-header {
+
+                align-items: center;
+
+                flex-direction: column;
+
+                text-align: center;
+
+                padding: 22px 16px;
+            }
+
+
+            .admin-profile-photo img {
+
+                width: 82px;
+
+                height: 82px;
+            }
+
+
+            .admin-profile-name-row {
+
+                justify-content: center;
+            }
+
+
+            .admin-profile-name-row h2 {
+
+                font-size: 18px;
+            }
+
+
+            .admin-profile-details > p {
+
+                font-size: 9px;
+            }
+
+
+            .admin-profile-meta {
+
+                justify-content: center;
+
+                flex-direction: column;
+
+                gap: 7px;
+            }
+
+
+            /* MOBILE X */
+
+            .menu-button.menu-open {
+
+                left: auto;
+
+                right: 15px;
+
+                top: 17px;
+
+                width: 42px;
+
+                height: 42px;
+
+                border-radius: 50%;
+
+                background: #ffffff;
+
+                color: #111827;
+
+                box-shadow:
+                    0 5px 20px
+                    rgba(0,0,0,0.25);
+            }
+
+
+            .toast {
+
+                left: 18px;
+
+                right: 18px;
+
+                bottom: 18px;
+
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         SIDEBAR OVERLAY
+    ====================================================== -->
+
+    <div class="sidebar-overlay"
+         id="sidebarOverlay">
+    </div>
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar"
+           id="sidebar">
+
+
+        <!-- BRAND -->
+
+        <div class="sidebar-brand">
+
+            <div class="brand-icon">
+
+                <i class="fa-solid fa-feather"></i>
+
+            </div>
+
+
+            <div class="brand-text">
+
+                <strong>
+                    HAICO POETRY
+                </strong>
+
+                <span>
+                    ADMIN PANEL
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="sidebar-nav">
+
+
+            <div class="nav-label">
+                Main
+            </div>
+
+
+            <a href="dashboard.html"
+               class="nav-link">
+
+                <i class="fa-solid fa-grid-2"></i>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+
+            <div class="nav-label">
+                Content
+            </div>
+
+
+            <a href="poems.html"
+               class="nav-link">
+
+                <i class="fa-solid fa-feather"></i>
+
+                <span>
+                    Poems
+                </span>
+
+            </a>
+
+
+            <a href="categories.html"
+               class="nav-link">
+
+                <i class="fa-solid fa-folder"></i>
+
+                <span>
+                    Categories
+                </span>
+
+            </a>
+
+
+            <a href="authors.html"
+               class="nav-link">
+
+                <i class="fa-solid fa-pen-nib"></i>
+
+                <span>
+                    Authors
+                </span>
+
+            </a>
+
+
+            <a href="featured.html"
+               class="nav-link">
+
+                <i class="fa-solid fa-star"></i>
+
+                <span>
+                    Featured Poems
+                </span>
+
+            </a>
+
+
+            <div class="nav-label">
+                System
+            </div>
+
+
+            <a href="settings.html"
+               class="nav-link active">
+
+                <i class="fa-solid fa-gear"></i>
+
+                <span>
+                    Settings
+                </span>
+
+            </a>
+
+
+        </nav>
+
+
+        <!-- SIDEBAR PROFILE -->
+
+        <div class="sidebar-profile">
+
+            <img
+                src="assets/images/ibn-haico.jpeg"
+                alt="Hafidhi Iddi"
+            >
+
+
+            <div class="profile-info">
+
+                <strong>
+                    Hafidhi Iddi
+                </strong>
+
+                <span>
+                    Super Admin
+                </span>
+
+            </div>
+
+        </div>
+
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="main">
+
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="topbar">
+
+
+            <div class="topbar-left">
+
+
+                <!-- MOBILE MENU BUTTON -->
+
+                <button
+                    class="menu-button"
+                    id="menuButton"
+                    aria-label="Open menu"
+                    title="Open menu"
+                >
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+
+                <div class="page-title">
+
+                    <h1>
+                        Settings
+                    </h1>
+
+                    <p>
+                        Manage your HAICO POETRY admin settings.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- VIEW SITE -->
+
+            <a
+                href="../index.html"
+                class="view-site"
+            >
+
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                <span>
+                    View Site
+                </span>
+
+            </a>
+
+
+        </header>
+
+
+        <!-- =================================================
+             CONTENT
+        ================================================== -->
+
+        <section class="content">
+
+
+            <!-- =================================================
+                 ADMIN PROFILE HEADER
+            ================================================== -->
+
+            <div class="admin-profile-header">
+
+
+                <div class="admin-profile-photo">
+
+                    <img
+                        src="assets/images/ibn-haico.jpeg"
+                        alt="Hafidhi Iddi"
+                    >
+
+                    <span class="online-dot"></span>
+
+                </div>
+
+
+                <div class="admin-profile-details">
+
+
+                    <div class="admin-profile-name-row">
+
+                        <h2>
+                            Hafidhi Iddi
+                        </h2>
+
+
+                        <span class="admin-badge">
+
+                            <i class="fa-solid fa-shield-halved"></i>
+
+                            Super Admin
+
+                        </span>
+
+                    </div>
+
+
+                    <p>
+
+                        Welcome back, Hafidhi.
+                        Manage and maintain the HAICO POETRY
+                        platform from your administrator panel.
+
+                    </p>
+
+
+                    <div class="admin-profile-meta">
+
+
+                        <span>
+
+                            <i class="fa-solid fa-envelope"></i>
+
+                            ayoubhafidhi1@gmail.com
+
+                        </span>
+
+
+                        <span>
+
+                            <i class="fa-solid fa-phone"></i>
+
+                            +255 718 170 176
+
+                        </span>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 SETTINGS GRID
+            ================================================== -->
+
+            <div class="settings-grid">
+
+
+                <!-- =================================================
+                     LEFT COLUMN
+                ================================================== -->
+
+                <div>
+
+
+                    <!-- ADMIN PROFILE -->
+
+                    <div class="card">
+
+
+                        <div class="card-header">
+
+                            <h2>
+                                Admin Profile
+                            </h2>
+
+                            <p>
+                                Basic information about the administrator.
+                            </p>
+
+                        </div>
+
+
+                        <div class="card-body">
+
+
+                            <div class="form-grid">
+
+
+                                <div class="form-group">
+
+                                    <label>
+                                        Full Name
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        value="Hafidhi Iddi"
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label>
+                                        Role
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        value="Super Admin"
+                                        readonly
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label>
+                                        Email
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        class="form-control"
+                                        value="ayoubhafidhi1@gmail.com"
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label>
+                                        Phone
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        value="+255 718 170 176"
+                                    >
+
+                                </div>
+
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- PLATFORM INFORMATION -->
+
+                    <div class="card">
+
+
+                        <div class="card-header">
+
+                            <h2>
+                                Platform Information
+                            </h2>
+
+                            <p>
+                                General information about HAICO POETRY.
+                            </p>
+
+                        </div>
+
+
+                        <div class="card-body">
+
+
+                            <div class="info-row">
+
+
+                                <div class="info-label">
+
+                                    <strong>
+                                        Platform Name
+                                    </strong>
+
+                                    <span>
+                                        Official poetry platform name.
+                                    </span>
+
+                                </div>
+
+
+                                <div class="info-value">
+                                    HAICO POETRY
+                                </div>
+
+
+                            </div>
+
+
+                            <div class="info-row">
+
+
+                                <div class="info-label">
+
+                                    <strong>
+                                        Platform Type
+                                    </strong>
+
+                                    <span>
+                                        Main purpose of the platform.
+                                    </span>
+
+                                </div>
+
+
+                                <div class="info-value">
+                                    Poetry Platform
+                                </div>
+
+
+                            </div>
+
+
+                            <div class="info-row">
+
+
+                                <div class="info-label">
+
+                                    <strong>
+                                        Administrator
+                                    </strong>
+
+                                    <span>
+                                        Current system administrator.
+                                    </span>
+
+                                </div>
+
+
+                                <div class="info-value">
+                                    Hafidhi Iddi
+                                </div>
+
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- POETRY SETTINGS -->
+
+                    <div class="card">
+
+
+                        <div class="card-header">
+
+                            <h2>
+                                Poetry Settings
+                            </h2>
+
+                            <p>
+                                Configure basic poetry content preferences.
+                            </p>
+
+                        </div>
+
+
+                        <div class="card-body">
+
+
+                            <div class="form-grid">
+
+
+                                <div class="form-group">
+
+                                    <label>
+                                        Default Language
+                                    </label>
+
+                                    <select
+                                        class="form-control"
+                                    >
+
+                                        <option selected>
+                                            Kiswahili
+                                        </option>
+
+                                        <option>
+                                            English
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label>
+                                        Poems Per Page
+                                    </label>
+
+                                    <select
+                                        class="form-control"
+                                    >
+
+                                        <option>
+                                            10
+                                        </option>
+
+                                        <option selected>
+                                            20
+                                        </option>
+
+                                        <option>
+                                            30
+                                        </option>
+
+                                        <option>
+                                            50
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- SECURITY -->
+
+                    <div class="card">
+
+
+                        <div class="card-header">
+
+                            <h2>
+                                Security
+                            </h2>
+
+                            <p>
+                                Manage your administrator security settings.
+                            </p>
+
+                        </div>
+
+
+                        <div class="card-body">
+
+
+                            <div class="security-item">
+
+
+                                <div class="security-info">
+
+                                    <strong>
+                                        Administrator Password
+                                    </strong>
+
+                                    <span>
+                                        Change the password used to access
+                                        the admin panel.
+                                    </span>
+
+                                </div>
+
+
+                                <button
+                                    class="btn btn-primary"
+                                    id="changePasswordBtn"
+                                >
+
+                                    Change Password
+
+                                </button>
+
+
+                            </div>
+
+
+                            <div class="security-item">
+
+
+                                <div class="security-info">
+
+                                    <strong>
+                                        Admin Session
+                                    </strong>
+
+                                    <span>
+                                        Sign out from this administrator
+                                        session.
+                                    </span>
+
+                                </div>
+
+
+                                <button
+                                    class="btn btn-danger"
+                                    id="logoutBtn"
+                                >
+
+                                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                                    Logout
+
+                                </button>
+
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- DANGER ZONE -->
+
+                    <div class="card danger-card">
+
+
+                        <div class="card-header">
+
+                            <h2>
+                                Danger Zone
+                            </h2>
+
+                            <p>
+                                Actions in this section should be used
+                                carefully.
+                            </p>
+
+                        </div>
+
+
+                        <div class="card-body">
+
+
+                            <div class="security-item">
+
+
+                                <div class="security-info">
+
+                                    <strong>
+                                        Admin Data Reset
+                                    </strong>
+
+                                    <span>
+                                        This option will be connected
+                                        to the database later.
+                                    </span>
+
+                                </div>
+
+
+                                <button
+                                    class="btn btn-danger"
+                                    id="resetBtn"
+                                >
+
+                                    Reset
+
+                                </button>
+
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- SAVE BAR -->
+
+                    <div class="save-bar">
+
+
+                        <div class="save-text">
+
+                            <strong>
+                                Save Settings
+                            </strong>
+
+                            <span>
+                                Save your administrator profile changes.
+                            </span>
+
+                        </div>
+
+
+                        <button
+                            class="btn btn-primary"
+                            id="saveBtn"
+                        >
+
+                            <i class="fa-solid fa-floppy-disk"></i>
+
+                            Save Changes
+
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- =================================================
+                     RIGHT COLUMN
+                ================================================== -->
+
+                <div>
+
+
+                    <!-- ADMIN OVERVIEW -->
+
+                    <div class="card">
+
+
+                        <div class="card-header">
+
+                            <h2>
+                                Admin Overview
+                            </h2>
+
+                            <p>
+                                Current administrator information.
+                            </p>
+
+                        </div>
+
+
+                        <div class="card-body">
+
+
+                            <div class="info-row">
+
+
+                                <div class="info-label">
+
+                                    <strong>
+                                        Account
+                                    </strong>
+
+                                    <span>
+                                        Administrator
+                                    </span>
+
+                                </div>
+
+
+                                <div class="info-value">
+                                    Active
+                                </div>
+
+
+                            </div>
+
+
+                            <div class="info-row">
+
+
+                                <div class="info-label">
+
+                                    <strong>
+                                        Role
+                                    </strong>
+
+                                    <span>
+                                        Access level
+                                    </span>
+
+                                </div>
+
+
+                                <div class="info-value">
+                                    Super Admin
+                                </div>
+
+
+                            </div>
+
+
+                            <div class="info-row">
+
+
+                                <div class="info-label">
+
+                                    <strong>
+                                        Platform
+                                    </strong>
+
+                                    <span>
+                                        Managed platform
+                                    </span>
+
+                                </div>
+
+
+                                <div class="info-value">
+                                    HAICO POETRY
+                                </div>
+
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- IMPORTANT -->
+
+                    <div class="card">
+
+
+                        <div class="card-header">
+
+                            <h2>
+                                Important
+                            </h2>
+
+                        </div>
+
+
+                        <div class="card-body">
+
+                            <p style="
+                                color:#6b7280;
+                                font-size:10px;
+                                line-height:1.8;
+                            ">
+
+                                This panel is designed for
+                                managing HAICO POETRY content,
+                                authors, categories and featured
+                                poems.
+
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =====================================================
+         TOAST
+    ====================================================== -->
+
+    <div
+        class="toast"
+        id="toast"
+    >
+        Settings updated successfully.
+    </div>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script>
+
+
+        /* =====================================================
+           SIDEBAR ELEMENTS
+        ===================================================== */
+
+        const sidebar =
+            document.getElementById("sidebar");
+
+
+        const menuButton =
+            document.getElementById("menuButton");
+
+
+        const sidebarOverlay =
+            document.getElementById(
+                "sidebarOverlay"
+            );
+
+
+        /* =====================================================
+           OPEN SIDEBAR
+        ===================================================== */
+
+        function openSidebar() {
+
+
+            sidebar.classList.add("open");
+
+
+            sidebarOverlay.classList.add("show");
+
+
+            /*
+               Change hamburger to X
+            */
+
+            menuButton.innerHTML =
+                '<i class="fa-solid fa-xmark"></i>';
+
+
+            /*
+               Make X visible in front
+            */
+
+            menuButton.classList.add(
+                "menu-open"
+            );
+
+
+            menuButton.setAttribute(
+                "aria-label",
+                "Close menu"
+            );
+
+
+            menuButton.setAttribute(
+                "title",
+                "Close menu"
+            );
+
+
+        }
+
+
+        /* =====================================================
+           CLOSE SIDEBAR
+        ===================================================== */
+
+        function closeSidebar() {
+
+
+            sidebar.classList.remove(
+                "open"
+            );
+
+
+            sidebarOverlay.classList.remove(
+                "show"
+            );
+
+
+            /*
+               Change X back to hamburger
+            */
+
+            menuButton.innerHTML =
+                '<i class="fa-solid fa-bars"></i>';
+
+
+            menuButton.classList.remove(
+                "menu-open"
+            );
+
+
+            menuButton.setAttribute(
+                "aria-label",
+                "Open menu"
+            );
+
+
+            menuButton.setAttribute(
+                "title",
+                "Open menu"
+            );
+
+
+        }
+
+
+        /* =====================================================
+           MENU BUTTON
+        ===================================================== */
+
+        menuButton.addEventListener(
+            "click",
+            function() {
+
+
+                if (
+                    sidebar.classList.contains(
+                        "open"
+                    )
+                ) {
+
+                    closeSidebar();
+
+                } else {
+
+                    openSidebar();
+
+                }
+
+
+            }
+        );
+
+
+        /* =====================================================
+           OVERLAY CLOSE
+        ===================================================== */
+
+        sidebarOverlay.addEventListener(
+            "click",
+            function() {
+
+                closeSidebar();
+
+            }
+        );
+
+
+        /* =====================================================
+           CLOSE MENU AFTER NAVIGATION
+        ===================================================== */
+
+        document
+            .querySelectorAll(".nav-link")
+            .forEach(function(link) {
+
+
+                link.addEventListener(
+                    "click",
+                    function() {
+
+
+                        if (
+                            window.innerWidth <= 800
+                        ) {
+
+                            closeSidebar();
+
+                        }
+
+
+                    }
+                );
+
+
+            });
+
+
+        /* =====================================================
+           TOAST
+        ===================================================== */
+
+        const toast =
+            document.getElementById(
+                "toast"
+            );
+
+
+        let toastTimer;
+
+
+        function showToast(message) {
+
+
+            toast.textContent =
+                message;
+
+
+            toast.classList.add(
+                "show"
+            );
+
+
+            clearTimeout(
+                toastTimer
+            );
+
+
+            toastTimer =
+                setTimeout(
+                    function() {
+
+                        toast.classList.remove(
+                            "show"
+                        );
+
+                    },
+                    2500
+                );
+
+
+        }
+
+
+        /* =====================================================
+           SAVE
+        ===================================================== */
+
+        document
+            .getElementById(
+                "saveBtn"
+            )
+            .addEventListener(
+                "click",
+                function() {
+
+
+                    showToast(
+                        "Settings saved successfully."
+                    );
+
+
+                }
+            );
+
+
+        /* =====================================================
+           CHANGE PASSWORD
+        ===================================================== */
+
+        document
+            .getElementById(
+                "changePasswordBtn"
+            )
+            .addEventListener(
+                "click",
+                function() {
+
+
+                    showToast(
+                        "Password management will be connected to Supabase."
+                    );
+
+
+                }
+            );
+
+
+        /* =====================================================
+           LOGOUT
+        ===================================================== */
+
+        document
+            .getElementById(
+                "logoutBtn"
+            )
+            .addEventListener(
+                "click",
+                function() {
+
+
+                    const confirmLogout =
+                        confirm(
+                            "Are you sure you want to logout?"
+                        );
+
+
+                    if (
+                        confirmLogout
+                    ) {
+
+
+                        showToast(
+                            "Logout will be connected to admin authentication."
+                        );
+
+
+                    }
+
+
+                }
+            );
+
+
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        document
+            .getElementById(
+                "resetBtn"
+            )
+            .addEventListener(
+                "click",
+                function() {
+
+
+                    const confirmReset =
+                        confirm(
+                            "Are you sure you want to reset admin data?"
+                        );
+
+
+                    if (
+                        confirmReset
+                    ) {
+
+
+                        showToast(
+                            "Reset function will be connected to Supabase."
+                        );
+
+
+                    }
+
+
+                }
+            );
+
+
+        /* =====================================================
+           RESPONSIVE SIDEBAR
+        ===================================================== */
+
+        window.addEventListener(
+            "resize",
+            function() {
+
+
+                if (
+                    window.innerWidth > 800
+                ) {
+
+                    closeSidebar();
+
+                }
+
+
+            }
+        );
+
+
+    </script>
+
+
+
+<!-- Supabase integration: configure js/supabase-config.js first -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-config.js"></script>
+<script src="../js/supabase-integration.js"></script>
+</body>
+
+</html>
