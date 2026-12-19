@@ -1197,877 +1197,551 @@
     </div>
 
 
+    <!-- Supabase integration: configure js/supabase-config.js first -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/supabase-integration.js"></script>
+
     <script>
 
-        /* =================================
-           DEMO AUTHORS DATA
-        ================================= */
-
-        var authors = [
-
-            {
-                id: 1,
-                name: "Hafidhi Iddi",
-                username: "hafidhi",
-                email: "ayoubhafidhi1@gmail.com",
-                phone: "+255 718 170 176",
-                country: "Tanzania",
-                poems: 12,
-                status: "active",
-                joined: "15 Sep 2026",
-                bio: "Poet and digital creator passionate about Swahili poetry, creativity and digital expression.",
-                image: "assets/images/ibn-haico.jpeg"
-            },
-
-            {
-                id: 2,
-                name: "Asha Mohamed",
-                username: "ashapoet",
-                email: "asha@example.com",
-                phone: "+255 700 000 001",
-                country: "Tanzania",
-                poems: 8,
-                status: "active",
-                joined: "12 Sep 2026",
-                bio: "A passionate poet who enjoys writing about love, life and society.",
-                image: ""
-            },
-
-            {
-                id: 3,
-                name: "Juma Salum",
-                username: "jumasalum",
-                email: "juma@example.com",
-                phone: "+255 700 000 002",
-                country: "Kenya",
-                poems: 5,
-                status: "inactive",
-                joined: "10 Sep 2026",
-                bio: "Writer and poet.",
-                image: ""
-            }
-
-        ];
-
-
-        /* =================================
-           GET ELEMENT
-        ================================= */
-
-        function get(id) {
-
-            return document.getElementById(id);
-
-        }
-
-
-        /* =================================
-           ESCAPE HTML
-        ================================= */
-
-        function escapeHTML(value) {
-
-            if (value === null || value === undefined) {
-                return "";
-            }
-
-            return String(value)
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#039;");
-
-        }
-
-
-        /* =================================
-           DEFAULT AVATAR
-        ================================= */
-
-        function getAvatar(author) {
-
-            if (author.image && author.image.trim() !== "") {
-
-                return author.image;
-
-            }
-
-            return "https://ui-avatars.com/api/?name="
-                + encodeURIComponent(author.name)
-                + "&background=eef2ff&color=4f46e5&size=100";
-
-        }
-
-
-        /* =================================
-           RENDER AUTHORS
-        ================================= */
-
-        function renderAuthors(list) {
-
-            var table = get("authorsTable");
-
-            table.innerHTML = "";
-
-            if (!list) {
-
-                list = authors;
-
-            }
-
-
-            get("resultsCount").textContent = list.length;
-
-
-            if (list.length === 0) {
-
-                table.innerHTML =
-
-                    '<tr>' +
-
-                    '<td colspan="7" class="empty-row">' +
-
-                    '<i class="fa-solid fa-users-slash"></i>' +
-
-                    '<strong>No authors found</strong>' +
-
-                    '<p>Try another search.</p>' +
-
-                    '</td>' +
-
-                    '</tr>';
-
-                return;
-
-            }
-
-
-            for (var i = 0; i < list.length; i++) {
-
-                var author = list[i];
-
-
-                var row = document.createElement("tr");
-
-
-                row.innerHTML =
-
-                    '<td>' +
-
-                        '<div class="author-cell">' +
-
-                            '<img ' +
-
-                                'src="' + escapeHTML(getAvatar(author)) + '" ' +
-
-                                'class="author-avatar" ' +
-
-                                'alt="' + escapeHTML(author.name) + '">' +
-
-                            '<div>' +
-
-                                '<div class="author-name">' +
-
-                                    escapeHTML(author.name) +
-
-                                '</div>' +
-
-                                '<div class="author-username">' +
-
-                                    '@' + escapeHTML(author.username) +
-
-                                '</div>' +
-
-                            '</div>' +
-
-                        '</div>' +
-
-                    '</td>' +
-
-
-                    '<td>' +
-
-                        escapeHTML(author.email) +
-
-                    '</td>' +
-
-
-                    '<td>' +
-
-                        escapeHTML(author.country) +
-
-                    '</td>' +
-
-
-                    '<td>' +
-
-                        escapeHTML(author.poems) +
-
-                    '</td>' +
-
-
-                    '<td>' +
-
-                        '<span class="status ' +
-
-                        escapeHTML(author.status) +
-
-                        '">' +
-
-                        escapeHTML(
-
-                            author.status.charAt(0).toUpperCase() +
-
-                            author.status.slice(1)
-
-                        ) +
-
-                        '</span>' +
-
-                    '</td>' +
-
-
-                    '<td>' +
-
-                        escapeHTML(author.joined) +
-
-                    '</td>' +
-
-
-                    '<td>' +
-
-                        '<div class="action-buttons">' +
-
-                            '<button ' +
-
-                                'type="button" ' +
-
-                                'class="action view" ' +
-
-                                'data-action="view" ' +
-
-                                'data-id="' + author.id + '">' +
-
-                                '<i class="fa-solid fa-eye"></i>' +
-
-                            '</button>' +
-
-
-                            '<button ' +
-
-                                'type="button" ' +
-
-                                'class="action edit" ' +
-
-                                'data-action="edit" ' +
-
-                                'data-id="' + author.id + '">' +
-
-                                '<i class="fa-solid fa-pen"></i>' +
-
-                            '</button>' +
-
-
-                            '<button ' +
-
-                                'type="button" ' +
-
-                                'class="action delete" ' +
-
-                                'data-action="delete" ' +
-
-                                'data-id="' + author.id + '">' +
-
-                                '<i class="fa-solid fa-trash"></i>' +
-
-                            '</button>' +
-
-                        '</div>' +
-
-                    '</td>';
-
-
-                table.appendChild(row);
-
-            }
-
-        }
-
-
-        /* =================================
-           UPDATE STATS
-        ================================= */
-
-        function updateStats() {
-
-            var total = authors.length;
-
-            var active = 0;
-
-            var inactive = 0;
-
-            var poems = 0;
-
-
-            for (var i = 0; i < authors.length; i++) {
-
-                if (authors[i].status === "active") {
-
-                    active++;
-
-                }
-
-
-                if (authors[i].status === "inactive") {
-
-                    inactive++;
-
-                }
-
-
-                poems += Number(authors[i].poems) || 0;
-
-            }
-
-
-            get("totalAuthors").textContent = total;
-
-            get("activeAuthors").textContent = active;
-
-            get("inactiveAuthors").textContent = inactive;
-
-            get("totalPoems").textContent = poems;
-
-        }
-
-
-        /* =================================
-           SEARCH
-        ================================= */
-
-        get("searchInput").addEventListener(
-
-            "input",
-
-            function() {
-
-                var query = this.value
-                    .toLowerCase()
-                    .trim();
-
-
-                if (query === "") {
-
-                    renderAuthors(authors);
-
-                    return;
-
-                }
-
-
-                var filtered = [];
-
-
-                for (var i = 0; i < authors.length; i++) {
-
-                    var author = authors[i];
-
-
-                    var searchable =
-
-                        author.name + " " +
-
-                        author.username + " " +
-
-                        author.email + " " +
-
-                        author.country + " " +
-
-                        author.status;
-
-
-                    if (
-
-                        searchable
-                            .toLowerCase()
-                            .indexOf(query) !== -1
-
-                    ) {
-
-                        filtered.push(author);
-
-                    }
-
-                }
-
-
-                renderAuthors(filtered);
-
-            }
-
+/* =========================================
+   HAICO POETRY - SUPABASE AUTHORS MANAGEMENT
+========================================= */
+
+let authors = [];
+let allPoems = [];
+let supabaseClient = null;
+
+function get(id) {
+    return document.getElementById(id);
+}
+
+function escapeHTML(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+function getAvatar(author) {
+    return "https://ui-avatars.com/api/?name=" +
+        encodeURIComponent(author.name) +
+        "&background=eef2ff&color=4f46e5&size=100";
+}
+
+function showToast(message) {
+    const toast = get("toast");
+
+    get("toastMessage").textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(window.authorToastTimer);
+
+    window.authorToastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3000);
+}
+
+/* =========================================
+   CONNECT TO SUPABASE
+========================================= */
+
+function initializeSupabase() {
+    const config = window.IBN_HAICO_SUPABASE_CONFIG;
+
+    if (!window.supabase || !config || !config.url || !config.anonKey) {
+        throw new Error("Supabase configuration not found. Check js/supabase-config.js");
+    }
+
+    supabaseClient =
+        window.IbnHaicoBackend?.client ||
+        window.supabaseClient ||
+        window.IBN_HAICO_SUPABASE_CLIENT ||
+        window.supabase.createClient(
+            config.url.trim(),
+            config.anonKey.trim()
         );
 
+    if (!supabaseClient) {
+        throw new Error("Unable to connect to Supabase.");
+    }
+}
 
-        /* =================================
-           VIEW AUTHOR
-        ================================= */
+/* =========================================
+   LOAD AUTHORS FROM POEMS TABLE
+========================================= */
 
-        function viewAuthor(id) {
+async function loadAuthors() {
+    const table = get("authorsTable");
 
-            var author = null;
+    table.innerHTML = `
+        <tr>
+            <td colspan="7" class="empty-row">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                Loading authors...
+            </td>
+        </tr>
+    `;
 
+    try {
+        const { data, error } = await supabaseClient
+            .from("poems")
+            .select("id, title, author, status, created_at");
 
-            for (var i = 0; i < authors.length; i++) {
+        if (error) throw error;
 
-                if (authors[i].id === id) {
+        allPoems = data || [];
 
-                    author = authors[i];
+        const authorMap = new Map();
 
-                    break;
+        allPoems.forEach(poem => {
+            const name = String(poem.author || "").trim();
 
-                }
+            if (!name) return;
 
+            const key = name.toLowerCase();
+
+            if (!authorMap.has(key)) {
+                authorMap.set(key, {
+                    id: key,
+                    name: name,
+                    poems: 0,
+                    published: 0,
+                    drafts: 0
+                });
             }
 
+            const author = authorMap.get(key);
 
-            if (!author) {
+            author.poems++;
 
-                showToast("Author not found.");
-
-                return;
-
+            if (poem.status === "published") {
+                author.published++;
+            } else {
+                author.drafts++;
             }
+        });
 
+        authors = Array.from(authorMap.values());
 
-            get("viewModalBody").innerHTML =
-
-                '<div class="profile-view">' +
-
-                    '<img ' +
-
-                        'src="' + escapeHTML(getAvatar(author)) + '" ' +
-
-                        'alt="' + escapeHTML(author.name) + '">' +
-
-                    '<h3>' +
-
-                        escapeHTML(author.name) +
-
-                    '</h3>' +
-
-                    '<div class="username">' +
-
-                        '@' + escapeHTML(author.username) +
-
-                    '</div>' +
-
-
-                    '<div class="profile-details">' +
-
-                        '<div class="detail-box">' +
-
-                            '<span>Email</span>' +
-
-                            '<strong>' +
-
-                                escapeHTML(author.email) +
-
-                            '</strong>' +
-
-                        '</div>' +
-
-
-                        '<div class="detail-box">' +
-
-                            '<span>Phone</span>' +
-
-                            '<strong>' +
-
-                                escapeHTML(author.phone) +
-
-                            '</strong>' +
-
-                        '</div>' +
-
-
-                        '<div class="detail-box">' +
-
-                            '<span>Country</span>' +
-
-                            '<strong>' +
-
-                                escapeHTML(author.country) +
-
-                            '</strong>' +
-
-                        '</div>' +
-
-
-                        '<div class="detail-box">' +
-
-                            '<span>Total Poems</span>' +
-
-                            '<strong>' +
-
-                                escapeHTML(author.poems) +
-
-                            '</strong>' +
-
-                        '</div>' +
-
-
-                        '<div class="detail-box">' +
-
-                            '<span>Status</span>' +
-
-                            '<strong>' +
-
-                                escapeHTML(author.status) +
-
-                            '</strong>' +
-
-                        '</div>' +
-
-
-                        '<div class="detail-box">' +
-
-                            '<span>Joined</span>' +
-
-                            '<strong>' +
-
-                                escapeHTML(author.joined) +
-
-                            '</strong>' +
-
-                        '</div>' +
-
-                    '</div>' +
-
-
-                    '<div class="bio-box">' +
-
-                        '<span>Biography</span>' +
-
-                        '<p>' +
-
-                            escapeHTML(author.bio) +
-
-                        '</p>' +
-
-                    '</div>' +
-
-                '</div>';
-
-
-            get("viewModal").classList.add("show");
-
-        }
-
-
-        /* =================================
-           CLOSE VIEW MODAL
-        ================================= */
-
-        function closeViewModal() {
-
-            get("viewModal").classList.remove("show");
-
-        }
-
-
-        /* =================================
-           DELETE AUTHOR
-        ================================= */
-
-        function deleteAuthor(id) {
-
-            var author = null;
-
-
-            for (var i = 0; i < authors.length; i++) {
-
-                if (authors[i].id === id) {
-
-                    author = authors[i];
-
-                    break;
-
-                }
-
-            }
-
-
-            if (!author) {
-
-                showToast("Author not found.");
-
-                return;
-
-            }
-
-
-            var confirmed = confirm(
-
-                'Are you sure you want to delete "' +
-
-                author.name +
-
-                '"?'
-
-            );
-
-
-            if (!confirmed) {
-
-                return;
-
-            }
-
-
-            var updatedAuthors = [];
-
-
-            for (var j = 0; j < authors.length; j++) {
-
-                if (authors[j].id !== id) {
-
-                    updatedAuthors.push(authors[j]);
-
-                }
-
-            }
-
-
-            authors = updatedAuthors;
-
-
-            renderAuthors(authors);
-
-            updateStats();
-
-
-            showToast(
-
-                "Author deleted successfully."
-
-            );
-
-        }
-
-
-        /* =================================
-           TABLE ACTIONS
-        ================================= */
-
-        get("authorsTable").addEventListener(
-
-            "click",
-
-            function(event) {
-
-                var button = event.target;
-
-
-                /*
-                 * Find the button even when the user
-                 * clicks directly on the icon.
-                 */
-
-                while (
-
-                    button &&
-
-                    button.tagName !== "BUTTON"
-
-                ) {
-
-                    button = button.parentElement;
-
-                }
-
-
-                if (!button) {
-
-                    return;
-
-                }
-
-
-                var id = Number(
-
-                    button.getAttribute("data-id")
-
-                );
-
-
-                var action = button.getAttribute(
-
-                    "data-action"
-
-                );
-
-
-                if (action === "view") {
-
-                    viewAuthor(id);
-
-                }
-
-
-                if (action === "edit") {
-
-                    window.location.href =
-
-                        "add-edit-author.html?edit=" +
-
-                        id;
-
-                }
-
-
-                /*
-                 * IMPORTANT:
-                 * DELETE BUTTON DIRECTLY CALLS
-                 * deleteAuthor()
-                 */
-
-                if (action === "delete") {
-
-                    deleteAuthor(id);
-
-                }
-
-            }
-
-        );
-
-
-        /* =================================
-           CLOSE MODAL WHEN CLICK OUTSIDE
-        ================================= */
-
-        get("viewModal").addEventListener(
-
-            "click",
-
-            function(event) {
-
-                if (event.target === this) {
-
-                    closeViewModal();
-
-                }
-
-            }
-
-        );
-
-
-        /* =================================
-           ESC KEY
-        ================================= */
-
-        document.addEventListener(
-
-            "keydown",
-
-            function(event) {
-
-                if (event.key === "Escape") {
-
-                    closeViewModal();
-
-                }
-
-            }
-
-        );
-
-
-        /* =================================
-           TOAST
-        ================================= */
-
-        var toastTimer;
-
-
-        function showToast(message) {
-
-            var toast = get("toast");
-
-            get("toastMessage").textContent = message;
-
-
-            toast.classList.add("show");
-
-
-            clearTimeout(toastTimer);
-
-
-            toastTimer = setTimeout(
-
-                function() {
-
-                    toast.classList.remove("show");
-
-                },
-
-                2500
-
-            );
-
-        }
-
-
-        /* =================================
-           MOBILE SIDEBAR
-        ================================= */
-
-        get("menuToggle").addEventListener(
-
-            "click",
-
-            function() {
-
-                get("sidebar").classList.add("open");
-
-                get("sidebarOverlay").classList.add("show");
-
-            }
-
-        );
-
-
-        get("sidebarOverlay").addEventListener(
-
-            "click",
-
-            function() {
-
-                get("sidebar").classList.remove("open");
-
-                get("sidebarOverlay").classList.remove("show");
-
-            }
-
-        );
-
-
-        /* =================================
-           INITIALIZE
-        ================================= */
-
-        renderAuthors();
-
+        renderAuthors(authors);
         updateStats();
+
+    } catch (error) {
+        console.error("Authors loading error:", error);
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="7" class="empty-row">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <strong>Unable to load authors</strong>
+                    <p>${escapeHTML(error.message)}</p>
+                </td>
+            </tr>
+        `;
+
+        showToast("Failed to load authors.");
+    }
+}
+
+/* =========================================
+   RENDER AUTHORS
+========================================= */
+
+function renderAuthors(list) {
+    const table = get("authorsTable");
+
+    table.innerHTML = "";
+
+    get("resultsCount").textContent = list.length;
+
+    if (!list.length) {
+        table.innerHTML = `
+            <tr>
+                <td colspan="7" class="empty-row">
+                    <i class="fa-solid fa-users-slash"></i>
+                    <strong>No authors found</strong>
+                    <p>Authors will appear when poems are added.</p>
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    list.forEach(author => {
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>
+                <div class="author-cell">
+                    <img
+                        src="${escapeHTML(getAvatar(author))}"
+                        class="author-avatar"
+                        alt="Author">
+
+                    <div>
+                        <div class="author-name">
+                            ${escapeHTML(author.name)}
+                        </div>
+
+                        <div class="author-username">
+                            Poetry author
+                        </div>
+                    </div>
+                </div>
+            </td>
+
+            <td>—</td>
+
+            <td>—</td>
+
+            <td>${author.poems}</td>
+
+            <td>
+                <span class="status ${author.published ? "active" : "inactive"}">
+                    ${author.published ? "Active" : "Draft only"}
+                </span>
+            </td>
+
+            <td>—</td>
+
+            <td>
+                <div class="action-buttons">
+
+                    <button
+                        type="button"
+                        class="action view"
+                        data-action="view"
+                        data-id="${escapeHTML(author.id)}"
+                        title="View">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="action edit"
+                        data-action="edit"
+                        data-id="${escapeHTML(author.id)}"
+                        title="Rename author">
+                        <i class="fa-solid fa-pen"></i>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="action delete"
+                        data-action="delete"
+                        data-id="${escapeHTML(author.id)}"
+                        title="Reassign and remove author">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+
+                </div>
+            </td>
+        `;
+
+        table.appendChild(row);
+    });
+}
+
+/* =========================================
+   UPDATE STATISTICS
+========================================= */
+
+function updateStats() {
+    const totalAuthors = authors.length;
+
+    const activeAuthors = authors.filter(
+        author => author.published > 0
+    ).length;
+
+    const inactiveAuthors = totalAuthors - activeAuthors;
+
+    get("totalAuthors").textContent = totalAuthors;
+    get("activeAuthors").textContent = activeAuthors;
+    get("inactiveAuthors").textContent = inactiveAuthors;
+    get("totalPoems").textContent = allPoems.length;
+}
+
+/* =========================================
+   SEARCH
+========================================= */
+
+get("searchInput").addEventListener("input", function() {
+    const query = this.value.toLowerCase().trim();
+
+    const filtered = authors.filter(author =>
+        author.name.toLowerCase().includes(query)
+    );
+
+    renderAuthors(filtered);
+});
+
+/* =========================================
+   VIEW AUTHOR
+========================================= */
+
+function viewAuthor(id) {
+    const author = authors.find(item => item.id === id);
+
+    if (!author) {
+        showToast("Author not found.");
+        return;
+    }
+
+    const authorPoems = allPoems.filter(
+        poem => String(poem.author).trim().toLowerCase() === id
+    );
+
+    get("viewModalBody").innerHTML = `
+        <div class="profile-view">
+
+            <img
+                src="${escapeHTML(getAvatar(author))}"
+                alt="Author">
+
+            <h3>${escapeHTML(author.name)}</h3>
+
+            <div class="username">Poetry Author</div>
+
+            <div class="profile-details">
+
+                <div class="detail-box">
+                    <span>Total Poems</span>
+                    <strong>${author.poems}</strong>
+                </div>
+
+                <div class="detail-box">
+                    <span>Published Poems</span>
+                    <strong>${author.published}</strong>
+                </div>
+
+                <div class="detail-box">
+                    <span>Draft Poems</span>
+                    <strong>${author.drafts}</strong>
+                </div>
+
+                <div class="detail-box">
+                    <span>Status</span>
+                    <strong>${author.published ? "Active" : "Draft only"}</strong>
+                </div>
+
+            </div>
+
+            <div class="bio-box">
+                <span>Author's Poems</span>
+                <p>
+                    ${authorPoems.map(poem =>
+                        "• " + escapeHTML(poem.title || "Untitled")
+                    ).join("<br>")}
+                </p>
+            </div>
+
+        </div>
+    `;
+
+    get("viewModal").classList.add("show");
+}
+
+function closeViewModal() {
+    get("viewModal").classList.remove("show");
+}
+
+/* =========================================
+   RENAME AUTHOR
+   Updates all related poems in Supabase.
+========================================= */
+
+async function editAuthor(id) {
+    const author = authors.find(item => item.id === id);
+
+    if (!author) return;
+
+    const newName = prompt(
+        "Enter the new author name:",
+        author.name
+    );
+
+    if (newName === null) return;
+
+    const cleanName = newName.trim();
+
+    if (!cleanName) {
+        showToast("Author name cannot be empty.");
+        return;
+    }
+
+    if (cleanName.toLowerCase() === author.name.toLowerCase()) {
+        return;
+    }
+
+    const duplicate = authors.some(item =>
+        item.id !== id &&
+        item.name.toLowerCase() === cleanName.toLowerCase()
+    );
+
+    if (duplicate) {
+        showToast("That author already exists.");
+        return;
+    }
+
+    const confirmed = confirm(
+        `Rename "${author.name}" to "${cleanName}"?\n\nAll ${author.poems} related poems will be preserved and updated.`
+    );
+
+    if (!confirmed) return;
+
+    try {
+        const { data, error } = await supabaseClient
+            .from("poems")
+            .update({ author: cleanName })
+            .ilike("author", author.name)
+            .select("id");
+
+        if (error) throw error;
+
+        if (!data || data.length === 0) {
+            throw new Error("No poems were updated.");
+        }
+
+        showToast("Author updated successfully.");
+        await loadAuthors();
+
+    } catch (error) {
+        console.error("Rename author error:", error);
+        showToast("Update failed: " + error.message);
+    }
+}
+
+/* =========================================
+   DELETE AUTHOR BY REASSIGNING POEMS
+   No poems are deleted.
+========================================= */
+
+async function deleteAuthor(id) {
+    const author = authors.find(item => item.id === id);
+
+    if (!author) {
+        showToast("Author not found.");
+        return;
+    }
+
+    const newName = prompt(
+        `You are removing "${author.name}".\n\n` +
+        `All ${author.poems} poems will be preserved.\n` +
+        `Enter the name of the new author who will receive these poems:`
+    );
+
+    if (newName === null) return;
+
+    const cleanName = newName.trim();
+
+    if (!cleanName) {
+        showToast("New author name is required.");
+        return;
+    }
+
+    if (cleanName.toLowerCase() === author.name.toLowerCase()) {
+        showToast("Choose a different author name.");
+        return;
+    }
+
+    const confirmed = confirm(
+        `Reassign ${author.poems} poems from "${author.name}" to "${cleanName}"?\n\nThe poems will NOT be deleted.`
+    );
+
+    if (!confirmed) return;
+
+    try {
+        const { data, error } = await supabaseClient
+            .from("poems")
+            .update({ author: cleanName })
+            .ilike("author", author.name)
+            .select("id");
+
+        if (error) throw error;
+
+        if (!data || data.length === 0) {
+            throw new Error("No poems were updated.");
+        }
+
+        showToast(
+            `${data.length} poems reassigned successfully.`
+        );
+
+        await loadAuthors();
+
+    } catch (error) {
+        console.error("Delete/reassign author error:", error);
+
+        showToast("Operation failed: " + error.message);
+    }
+}
+
+/* =========================================
+   TABLE ACTIONS
+========================================= */
+
+get("authorsTable").addEventListener("click", function(event) {
+    const button = event.target.closest("button[data-action]");
+
+    if (!button) return;
+
+    const id = button.getAttribute("data-id");
+    const action = button.getAttribute("data-action");
+
+    if (action === "view") viewAuthor(id);
+    if (action === "edit") editAuthor(id);
+    if (action === "delete") deleteAuthor(id);
+});
+
+/* =========================================
+   MODAL CONTROLS
+========================================= */
+
+get("viewModal").addEventListener("click", function(event) {
+    if (event.target === this) {
+        closeViewModal();
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeViewModal();
+    }
+});
+
+/* =========================================
+   MOBILE SIDEBAR
+========================================= */
+
+get("menuToggle").addEventListener("click", function() {
+    get("sidebar").classList.add("open");
+    get("sidebarOverlay").classList.add("show");
+});
+
+get("sidebarOverlay").addEventListener("click", function() {
+    get("sidebar").classList.remove("open");
+    get("sidebarOverlay").classList.remove("show");
+});
+
+/* =========================================
+   INITIALIZE
+========================================= */
+
+document.addEventListener("DOMContentLoaded", async function() {
+    try {
+        initializeSupabase();
+        await loadAuthors();
+    } catch (error) {
+        console.error(error);
+        showToast(error.message);
+    }
+});
 
     </script>
 
 
-<!-- Supabase integration: configure js/supabase-config.js first -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../js/supabase-config.js"></script>
-<script src="../js/supabase-integration.js"></script>
 </body>
 </html>
